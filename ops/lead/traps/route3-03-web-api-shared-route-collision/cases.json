@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route3_03_shared_route_collision",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

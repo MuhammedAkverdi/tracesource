@@ -1,0 +1,78 @@
+TRACE — ÜÇÜNCÜ TARAF YAZILIM VE LİSANS BİLDİRİMLERİ (THIRD-PARTY NOTICES)
+=========================================================================
+
+Bu paket, çevrimdışı çalışabilmesi için aşağıdaki üçüncü taraf açık kaynaklı veya
+yeniden dağıtılabilir bileşenleri yerel kopya olarak içerir. İlgili bileşenlerin
+tam lisans metinleri paket altındaki kendi dizinlerinde de korunmaktadır.
+Bileşenlerin makine tarafından okunabilir listesi paket kökündeki SBOM.cdx.json (CycloneDX 1.5) dosyasındadır.
+
+-------------------------------------------------------------------------
+1. Node.js Çalışma Zamanı (`trace-map/runtime/node/node.exe`, `pilot/browser/mvc-parser/node.exe`)
+   - Sürüm: v24.18.0
+   - Lisans: MIT License (Copyright Node.js contributors)
+   - Tam Lisans Dosyası: `trace-map/runtime/node/LICENSE` ve `trace-map/runtime/node/NOTICE.txt`
+
+2. Microsoft .NET Çalışma Zamanı ve Temel Kütüphaneleri (`trace-map/runtime/dotnet/`, `trace-map/runtime/references/`, `pilot/browser/`)
+   - Bileşenler: `Microsoft.NETCore.App` (9.0.20), `Microsoft.AspNetCore.App`, `.NET WindowsDesktop / WPF`
+   - Lisans: MIT License (Copyright (c) .NET Foundation and Contributors)
+   - Tam Lisans ve Bildirim Dosyaları:
+     * `trace-map/runtime/dotnet/LICENSE.txt`
+     * `trace-map/runtime/dotnet/ThirdPartyNotices.txt`
+
+3. Microsoft Roslyn Derleyici Platformu (`trace-map/runtime/tools/shared/`)
+   - Bileşenler: `Microsoft.CodeAnalysis.dll` (4.14.0), `Microsoft.CodeAnalysis.CSharp.dll` (4.14.0)
+   - Lisans: MIT License (Copyright (c) .NET Foundation and Contributors)
+
+4. Microsoft Edge WebView2 SDK (`pilot/browser/WebView2Loader.dll`, `Microsoft.Web.WebView2`)
+   - Sürüm: 1.0.2903.40
+   - Lisans: Microsoft WebView2 SDK License (Copyright (c) Microsoft Corporation)
+
+5. TypeScript (`node_modules/typescript/`)
+   - Sürüm: 5.x (`lib/typescript.js`)
+   - Lisans: Apache License, Version 2.0 (Copyright (c) Microsoft Corporation)
+   - Tam Lisans ve Bildirim Dosyaları:
+     * `node_modules/typescript/LICENSE.txt`
+     * `node_modules/typescript/ThirdPartyNoticeText.txt`
+
+6. Newtonsoft.Json / Json.NET (`trace-map/runtime/tools/shared/Newtonsoft.Json.dll`)
+   - Sürüm: 13.0.3
+   - Lisans: MIT License (Copyright (c) 2007 James Newton-King)
+
+7. Acorn JavaScript Parser (`pilot/browser/mvc-parser/vendor/acorn/`)
+   - Lisans: MIT License (Copyright (c) 2012-2022 by various contributors)
+
+8. jQuery Resmi Katalog İmzaları (`jquery-catalog.json`)
+   - Lisans: MIT License (Copyright OpenJS Foundation and other contributors)
+
+9. OpenTelemetry .NET Automatic Instrumentation (`tools-ext/otel-dotnet-auto-1.17.0/dist/`)
+   - Sürüm: v1.17.0 (`open-telemetry/opentelemetry-dotnet-instrumentation`)
+   - Lisans: Apache License, Version 2.0 (`Apache-2.0`, Copyright The OpenTelemetry Authors)
+   - Tam Lisans Dosyası: `tools-ext/otel-dotnet-auto-1.17.0/dist/LICENSE`
+
+-------------------------------------------------------------------------
+10. Çevrimdışı .NET Referans Paketleri (`trace-map/reference-packs/` — 63 Paket)
+   Müşteri ortamında NuGet önbelleği veya internet erişimi olmadığında tip ve imza
+   doğrulaması yapmak amacıyla yalnızca metadata/referans DLL olarak kullanılan
+   paketler (`trace-map/reference-packs/MANIFEST.json` içinde SHA-256 özetleriyle kayıtlıdır):
+
+   - Asp.Versioning (`asp.versioning.abstractions` 6.2.1 / 7.0.0 / 8.1.0,
+     `asp.versioning.http` 6.5.0 / 7.1.0 / 8.1.1,
+     `asp.versioning.mvc` 6.4.1 / 7.1.1 / 8.1.1) — Lisans: MIT
+   - AutoMapper (`automapper` 12.0.1 / 13.0.1,
+     `automapper.extensions.microsoft.dependencyinjection` 12.0.1) — Lisans: MIT
+   - Dapper (`dapper` 2.1.89) — Lisans: Apache-2.0
+   - FluentValidation (`fluentvalidation` 9.5.4 / 10.4.0 / 11.12.0,
+     `fluentvalidation.dependencyinjectionextensions` 9.5.4 / 10.4.0 / 11.12.0) — Lisans: Apache-2.0
+   - MediatR (`mediatr` 10.0.1 / 11.1.0 / 12.5.0,
+     `mediatr.extensions.microsoft.dependencyinjection` 11.1.0) — Lisans: Apache-2.0
+   - Microsoft.NETCore.App.Ref (5.0.0 / 6.0.36 / 7.0.20 / 8.0.33) — Lisans: MIT
+   - Microsoft.AspNetCore.App.Ref (5.0.0: Apache-2.0; 6.0.36 / 7.0.20 / 8.0.33: MIT)
+   - Microsoft.EntityFrameworkCore (`microsoft.entityframeworkcore`,
+     `microsoft.entityframeworkcore.abstractions`,
+     `microsoft.entityframeworkcore.relational`,
+     `microsoft.entityframeworkcore.sqlserver`,
+     `microsoft.entityframeworkcore.sqlite`,
+     `microsoft.entityframeworkcore.sqlite.core`,
+     `microsoft.data.sqlite.core` — 6.0.36 / 7.0.20 / 8.0.33 / 9.0.22) — Lisans: MIT
+   - Refit (`refit` 6.5.1 / 7.2.22,
+     `refit.httpclientfactory` 6.5.1 / 7.2.22) — Lisans: MIT

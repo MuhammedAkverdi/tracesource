@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Unquoted</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header id="layoutHeader">
+        <nav class="layout-nav">
+            <a id="layoutHome" href="/">Home</a>
+        </nav>
+    </header>
+    <main id="layoutMain" role="main">
+<div class="unquoted-host">
+    <mark title=x class=mark-literal>Unquoted</mark>
+    <mark class="mark-literal" title="x">Literal twin</mark>
+    <kbd id=kbd-a class=kbd-literal>Id</kbd>
+    <kbd class="kbd-literal" id="kbd-a">Id twin</kbd>
+    <samp title= class="samp-swallowed">Empty</samp>
+    <samp title='class="samp-swallowed"'>Empty twin</samp>
+    <var data-x=d aria-hidden=true aria-label="v">Data</var>
+    <var data-x="d" aria-hidden="true" aria-label="v">Data twin</var>
+    <span title=plain class="unquoted-safe">Safe literal</span>
+    <cite title="x class=mark-literal" class="quoted-razor">Quoted</cite>
+    <q title='x class=mark-literal' class="single-quoted-razor">Single quoted</q>
+</div>
+    </main>
+    <footer id="layoutFooter"><span class="layout-footer-note">TRACE</span></footer>
+    <script src="/js/jquery-3.7.1.min.js"></script>
+</body>
+</html>

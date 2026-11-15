@@ -1,0 +1,21 @@
+{
+  "trapId": "route8b-02-conventional-route-order-precedence",
+  "description": "In ASP.NET Core Endpoint Routing, conventional routes registered via MapControllerRoute are assigned sequential Order values (1, 2, ...); OrderComparer evaluates Order before template precedence (PrecedenceComparer), so the earlier defined route generic (calc/{id}, Order=1) wins over the later defined route special (calc/special, Order=2) despite literal template specificity",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    { "kind": "UI" },
+    { "kind": "HANDLER" },
+    { "kind": "ACTION" },
+    { "kind": "ENDPOINT" },
+    { "kind": "WEB_ACTION", "symbol": "GenericController" }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "SpecialController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "econt5_02_task_factory",
+    "page": "/Order",
+    "selector": "#btn-run",
+    "interaction": "click"
+  }
+]

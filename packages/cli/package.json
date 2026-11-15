@@ -1,0 +1,29 @@
+{
+  "name": "@trace/cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "trace": "./bin/trace.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin/trace.js",
+    "src/index.js",
+    "src/init.js",
+    "src/validate.js",
+    "src/generate.js",
+    "src/analyze.js",
+    "src/pilot.js"
+  ],
+  "dependencies": {
+    "evidence-model": "1.0.0",
+    "project-config": "1.0.0"
+  },
+  "peerDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

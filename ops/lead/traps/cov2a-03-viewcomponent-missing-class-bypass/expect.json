@@ -1,0 +1,15 @@
+{
+  "trapId": "cov2a-03-viewcomponent-missing-class-bypass",
+  "description": "ViewComponent with missing C# class must not produce high confidence UI link or chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "symbol": "button #go"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

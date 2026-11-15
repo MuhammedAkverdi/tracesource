@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "id": "R50-S3",
+      "page": "/Kumbara/Gise",
+      "selector": "#sube-expand",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-S4",
+      "page": "/Kumbara/Gise",
+      "selector": "#sube-reset",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-S10",
+      "page": "/Kumbara/Gise",
+      "selector": "#sube-list",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-S11",
+      "page": "/Kumbara/Gise",
+      "selector": "#sube-history",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-S12",
+      "page": "/Kumbara/Gise",
+      "selector": "#sube-detail",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-S22",
+      "page": "/Kumbara/Gise",
+      "selector": "#sube-create",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-S23",
+      "page": "/Kumbara/Gise",
+      "selector": "#sube-release",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-S24",
+      "page": "/Kumbara/Gise",
+      "selector": "#sube-status",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-S25",
+      "page": "/Kumbara/Gise",
+      "selector": "#sube-procedure",
+      "interaction": "click"
+    }
+  ]
+}

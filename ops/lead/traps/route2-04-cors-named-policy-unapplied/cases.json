@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route2_04_cors_named_policy",
+    "page": "/home",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

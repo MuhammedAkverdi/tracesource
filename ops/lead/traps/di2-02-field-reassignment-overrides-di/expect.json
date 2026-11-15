@@ -1,0 +1,15 @@
+{
+  "trapId": "di2-02-field-reassignment-overrides-di",
+  "description": "Reassigned field of interface type must not be assumed to retain DI implementation producing chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "DatabaseStoreService.Read"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

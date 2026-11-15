@@ -1,0 +1,19 @@
+{
+  "trapId": "cov2d-02-dynamic-route-param-bypass",
+  "description": "Anchor tag targeting action with dynamic route expression in asp-route-id cannot be proven statically; must not produce high confidence chain or literal route proof",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "ENDPOINT",
+      "confidence": 0.96
+    },
+    {
+      "kind": "ACTION",
+      "confidence": 0.94
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

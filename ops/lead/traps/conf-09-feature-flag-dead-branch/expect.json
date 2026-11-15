@@ -1,0 +1,12 @@
+{
+  "trapId": "conf-09-feature-flag-dead-branch",
+  "description": "Feature flag runtime conditional dead branch FastCheckoutService cannot be statically proven with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "FastOrders"
+  ],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>A5 dynamic DOM</title>
+<style>button{min-width:48px;min-height:22px;margin:2px}section,div{min-height:4px}</style>
+</head>
+<body>
+<main id="main">
+<section id="host"></section>
+<section id="hostB"></section>
+<div id="box"></div>
+<div id="box14"></div>
+<div id="box55"></div>
+<div id="box56"><input id="inp56" type="text"></div>
+<section id="hostScript"></section>
+<div id="adj"><p id="anchor">anchor</p></div>
+<button id="p05" type="button">p05</button>
+<button id="p06" type="button">p06</button>
+<button id="p07" type="button">p07</button>
+<div id="p08"><button type="button" class="deep">p08</button></div>
+<button id="p09" type="button">p09</button>
+<button id="p30" type="button">p30</button>
+<button id="p46" type="button">p46</button>
+<template id="tpl29"><button type="button" class="tpl">T</button></template>
+<div id="refs"><span id="r22">r22</span><span id="r23">r23</span><span id="r24">r24</span></div>
+<div id="rc"><button id="rcold" type="button">rcold</button></div>
+<div id="rw"><button id="rwold" type="button">rwold</button></div>
+<div id="rch"><button id="rchold" type="button">rchold</button></div>
+<button id="static01" type="button">static01</button>
+</main>
+<script src="lib/jquery/jquery-3.7.1.min.js"></script>
+<script src="js/a5-dom.js"></script>
+<script src="js/a5-crlf.js"></script>
+<script src="js/a5-bom.js"></script>
+<script src="js/a5-ls.js"></script>
+<script src="js/a5-dup-a.js"></script>
+</body>
+</html>

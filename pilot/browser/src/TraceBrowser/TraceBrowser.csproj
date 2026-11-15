@@ -1,0 +1,140 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>TRACE_BROWSER</AssemblyName>
+    <RootNamespace>Trace.Browser</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <!-- WebView2 ships a native loader. Keeping native libraries beside the exe is
+         the supported single-file layout; self-extracting them is the unreliable
+         mode V10 section 2 warns about. -->
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+
+    <Company>TRACE</Company>
+    <Product>TRACE</Product>
+    <Copyright>Copyright (c) TRACE. Tum haklari saklidir.</Copyright>
+    <Version>2.0.0-dev</Version>
+    <InformationalVersion>2.0.0-dev</InformationalVersion>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.0.0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <!-- V10 section 29: deterministic package, no PDB, no machine paths, no timestamps. -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <PathMap>$(MSBuildProjectDirectory)=/_/</PathMap>
+
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RuntimeWitnessProductFixture" />
+    <ProjectReference Include="../../../runtime-witness/HostingStartup/HostingStartup.csproj" Aliases="G8Host" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Include="../../../runtime-witness/ControllerComposition/BrowserRequestContract.cs" Link="Trace/BrowserRequestContract.cs" />
+    <Compile Include="../../../runtime-witness/Shared/WindowsPeer.cs" Link="Trace/WindowsPeer.cs" />
+    <Compile Include="../../../runtime-witness/ControllerComposition/ControllerBrokerWire.cs" Link="Trace/ControllerBrokerWire.cs" />
+    <Compile Include="../../../runtime-witness/ReceivingRequestSpike/TcpProcessOwnership.cs" Link="Trace/TcpProcessOwnership.cs" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <!-- The WPF SDK's implicit using set omits these two. -->
+  <ItemGroup>
+    <!-- Offline interpreter/package paths are fixed and verified by the embedded
+         SHA256 manifest at runtime. Nothing is fetched or resolved via PATH. -->
+    <Content Include="$(ProgramFiles)/nodejs/node.exe" Link="mvc-parser/node.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../../runtime-witness/BrowserParserSpike/*.mjs" Link="mvc-parser/BrowserParserSpike/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../../runtime-witness/vendor/**/*" Link="mvc-parser/vendor/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+
+  <!-- A custom entry point is needed so the probe, self-test and test-suite command
+       line modes can run without starting the WPF application. App.xaml therefore
+       builds as a Page and Program.Main owns startup. -->
+  <ItemGroup>
+    <ApplicationDefinition Remove="App.xaml" />
+    <Page Include="App.xaml" SubType="Designer" Generator="MSBuild:Compile" />
+    <!-- A local test build leaves obj/ here. The package builder uses dist/browser/obj;
+         exclude the earlier generated C# files from that publish compile. -->
+    <Compile Remove="obj\**\*.cs" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <StartupObject>Trace.Browser.Program</StartupObject>
+  </PropertyGroup>
+
+  <!-- V10 section 11: the panel goldens travel inside the executable, so the parity
+       check also runs from a clean extracted package. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\tests\fixtures\jquery-runtime-catalog.json" LogicalName="TRACE_BROWSER.jquery-runtime-catalog.json" />
+    <EmbeddedResource Include="..\..\tests\fixtures\jquery-3.6.4.slim.min.js" LogicalName="TRACE_BROWSER.jq-runtime-slim.js" />
+    <EmbeddedResource Include="..\..\..\..\tools\bank-measure\fixtures\official\jquery-1.12.2.slim.min.js" LogicalName="TRACE_BROWSER.jq-runtime-ambiguous-slim.js" />
+    <EmbeddedResource Include="..\..\..\..\tools\bank-measure\fixtures\official\jquery-migrate-3.0.0.min.js" LogicalName="TRACE_BROWSER.jq-runtime-migrate.js" />
+    <EmbeddedResource Include="..\..\tests\panel-goldens.json" LogicalName="TRACE_BROWSER.panel-goldens.json" />
+    <EmbeddedResource Include="..\..\..\..\docs\design\browser-session-summary.schema.json" LogicalName="TRACE_BROWSER.session-summary.schema.json" />
+    <EmbeddedResource Include="Trace\event-registry.js" LogicalName="TRACE_BROWSER.event-registry.js" />
+    <EmbeddedResource Include="Trace\MvcParserPackageManifest.json" LogicalName="TRACE_BROWSER.mvc-parser-package.json" />
+    <EmbeddedResource Include="Trace\nav-causality.js" LogicalName="TRACE_BROWSER.nav-causality.js" />
+    <EmbeddedResource Include="Trace\nav-witness.js" LogicalName="TRACE_BROWSER.nav-witness.js" />
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a1-select\*" LogicalName="TRACE_BROWSER.v127-a1-select.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\tests\fixtures\jquery-3.7.1.min.js" LogicalName="TRACE_BROWSER.jquery-3.7.1.min.js" />
+    <EmbeddedResource Include="..\..\tests\fixtures\jquery-3.7.1-LICENSE.txt" LogicalName="TRACE_BROWSER.jquery-3.7.1-LICENSE.txt" />
+    <!-- V12.7-A2 self-test fixtures and the exact A1 observer (478442c) for the WebView2 overhead comparison. -->
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a2\*" LogicalName="TRACE_BROWSER.v127-a2.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\tests\fixtures\event-registry-a1-478442c.js" LogicalName="TRACE_BROWSER.event-registry-a1-478442c.js" />
+    <!-- V12.7-A2 FIX1: the exact original A2 observer (d836c07) for the same comparison. -->
+    <EmbeddedResource Include="..\..\tests\fixtures\event-registry-a2-d836c07.js" LogicalName="TRACE_BROWSER.event-registry-a2-d836c07.js" />
+    <!-- V12.7-A3 self-test: served pages, the generated template origin set and the fixture repository sources (ground truth). -->
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a3\*" LogicalName="TRACE_BROWSER.v127-a3.%(Filename)%(Extension)" />
+    <!-- V12.7-A3: the exact pre-A3 observer (84e9e26) for the WebView2 overhead comparison. -->
+    <EmbeddedResource Include="..\..\tests\fixtures\event-registry-a2-final-84e9e26.js" LogicalName="TRACE_BROWSER.event-registry-a2-final-84e9e26.js" />
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a3\src\**\*" LogicalName="TRACE_BROWSER.v127-a3-src.%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- V12.7-A4 self-test: served pages, the generated template/attribute origin sets and the fixture repository sources (ground truth). -->
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a4\*" LogicalName="TRACE_BROWSER.v127-a4.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a4\src\**\*" LogicalName="TRACE_BROWSER.v127-a4-src.%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- V12.7-A4: the exact pre-A4 observer (04c1ba4) for the WebView2 overhead comparison. -->
+    <EmbeddedResource Include="..\..\tests\fixtures\event-registry-a3-final-04c1ba4.js" LogicalName="TRACE_BROWSER.event-registry-a3-final-04c1ba4.js" />
+    <!-- V12.7-A5 self-test: the generated template / dynamic DOM callsite sets and the fixture repository (served pages and scripts, ground truth). -->
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a5\*" LogicalName="TRACE_BROWSER.v127-a5.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a5\src\**\*" LogicalName="TRACE_BROWSER.v127-a5-src.%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- V12.7-A5: the exact pre-A5 observer (2265304) for the WebView2 overhead comparison. -->
+    <EmbeddedResource Include="..\..\tests\fixtures\event-registry-a4-final-2265304.js" LogicalName="TRACE_BROWSER.event-registry-a4-final-2265304.js" />
+    <!-- V12.7-A6: exact fixture source and its generated whole-set receipt. -->
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a6\*.json" LogicalName="TRACE_BROWSER.v127-a6.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a6\src\**\*" LogicalName="TRACE_BROWSER.v127-a6-src.%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- V12.7 NAV: navigation-causality fixture pages and controls. -->
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-nav\*" LogicalName="TRACE_BROWSER.v127-nav.%(Filename)%(Extension)" />
+    <!-- V12.7-A7: browser-native verification fixture and its generated A6-format set. -->
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a7\*.json" LogicalName="TRACE_BROWSER.v127-a7.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a7\src\**\*" LogicalName="TRACE_BROWSER.v127-a7-src.%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- V12.7-A8: live source authority fixture repositories (bank-web, bank-admin) and their generated sets. -->
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-m2\*" LogicalName="TRACE_BROWSER.v127-m2.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a8\*.json" LogicalName="TRACE_BROWSER.v127-a8.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a8\src\**\*" LogicalName="TRACE_BROWSER.v127-a8-src.%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\tests\fixtures\v127-a8\admin\**\*" LogicalName="TRACE_BROWSER.v127-a8-admin.%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- XML documentation that ships with the WebView2 package is not a runtime file. -->
+  <PropertyGroup>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+</Project>

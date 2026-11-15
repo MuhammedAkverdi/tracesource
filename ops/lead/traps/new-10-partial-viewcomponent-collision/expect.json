@@ -1,0 +1,15 @@
+{
+  "trapId": "new-10-partial-viewcomponent-collision",
+  "description": "<partial name=\"Sidebar\" /> cannot resolve to ViewComponent template Views/Shared/Components/Sidebar/Default.cshtml",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "file": "Portal/Views/Shared/Components/Sidebar/Default.cshtml"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

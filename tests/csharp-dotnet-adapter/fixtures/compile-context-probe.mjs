@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync, rmSync, realpathSync } from 'node:fs';
+import { join, resolve, basename } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fixture, put } from './pkg-a2.mjs';
+import { buildPackageClosure } from '../../../packages/csharp-dotnet-adapter/src/package-closure.js';
+import { createCsharpAdapter, createCsharpVerifier } from '../../../packages/csharp-dotnet-adapter/src/index.js';
+import { locateDotnetSdk } from '../../../packages/csharp-dotnet-adapter/src/dotnet-sdk-backend.js';
+import { disposeSharedWorker } from '../../../packages/csharp-dotnet-adapter/src/worker.js';
+process.env.TEMP=realpathSync.native(tmpdir());
+const roots=[],sdk=locateDotnetSdk();
+const run=(cwd,args)=>{const r=spawnSync('dotnet',args,{cwd,encoding:'utf8',windowsHide:true,timeout:60000,maxBuffer:8*1024*1024,
+env:{...process.env,DOTNET_CLI_TELEMETRY_OPTOUT:'1',DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE:'1'}});assert.equal(r.status,0,(r.stdout||'')+(r.stderr||''));return r.stdout;};
+try{
+ const f=fixture(roots), actualRoot=realpathSync.native(f.root);
+ const escape=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;');
+ const originalProject=f.project.replace('</PropertyGroup>','<OutputType>Exe</OutputType></PropertyGroup>');
+ const conditionalProject=originalProject.replace('</Project>',
+ `<ItemGroup><Compile Remove="Extra.cs" Condition="'$(MSBuildProjectDirectory)' == '${escape(actualRoot)}'" /></ItemGroup></Project>`);
+ f.setProject(conditionalProject);
+ const app='public partial class Target { public static string Save(object value) => "SOURCE"; } public class Caller { public string Run() => Target.Save(1); } public class Program { public static void Main() { System.Console.WriteLine(new Caller().Run()); } }';
+ const extra='public partial class Target { public static string Save(int value) => "EXTRA"; }';
+ put(f.root,'App.cs',app);put(f.root,'Extra.cs',extra);
+ const native=JSON.parse(run(f.root,['msbuild','App.csproj','-getItem:Compile'])).Items.Compile.map(i=>i.Identity.replaceAll('\\','/')).sort();
+ assert.deepEqual(native,['App.cs']);
+ const closure=buildPackageClosure(f.root,f.projects),p=closure.plans[0];
+ console.log(JSON.stringify({case:'compile-context',status:p.status,reason:p.reason,actualCompile:native,traceCompile:p.compileFiles}));
+ assert.equal(p.status,'PACKAGE_CONTEXT_UNVERIFIED'); assert.equal(p.reason,'REFERENCE_PATH_RELOCATION_UNPROVEN');
+ assert.deepEqual(p.references,[]);
+ const actualReferences=JSON.parse(run(f.root,['msbuild','App.csproj','-t:ResolveReferences','-getItem:ReferencePath'])).Items.ReferencePath;
+ const output=join(f.root,'Actual.dll');
+ run(f.root,[join(sdk.roslynDir,'csc.dll'),'-noconfig','-nostdlib+','-target:exe',`-out:${output}`,...actualReferences.map(r=>`-r:${r.FullPath}`),...native.map(file=>join(f.root,file))]);
+ put(f.root,'Actual.runtimeconfig.json',JSON.stringify({runtimeOptions:{tfm:'net9.0',framework:{name:'Microsoft.NETCore.App',version:'9.0.0'}}}));
+ const runtime=run(f.root,[output]).trim();assert.equal(runtime,'SOURCE');
+ const context={...f.context(),configuration:{sourceFiles:['App.cs','Extra.cs'],projectFiles:['App.csproj']}};
+ f.setProject(originalProject);
+ const result=await createCsharpAdapter().analyze(context);
+ const nodes=new Map(result.candidates.filter(n=>n.candidateType==='NODE').map(n=>[n.candidateKey,n]));
+ const call=result.candidates.find(c=>c.relationKind==='calls'&&nodes.get(c.to)?.sourceAnchor?.file==='Extra.cs');
+ if(!call)console.log(JSON.stringify({case:'compile-call-shapes',calls:result.candidates.filter(c=>c.relationKind==='calls').map(c=>({to:nodes.get(c.to)?.sourceAnchor}))}));
+ assert.ok(call,'expected excluded Extra.cs call candidate');
+ const claim={...call,endpoints:{from:nodes.get(call.from),to:nodes.get(call.to)}};
+ assert.equal((await createCsharpVerifier().verifyClaim({claim},context)).verified,true);
+ f.setProject(conditionalProject);
+ const freshContext={...f.context(),configuration:context.configuration};
+ const next=buildPackageClosure(f.root,f.projects);
+ const rebuilt=await createCsharpAdapter().analyze(freshContext);
+ assert.equal(rebuilt.candidates.filter(c=>c.relationKind==='calls').length,0);
+ const v=await createCsharpVerifier().verifyClaim({claim:{...claim,metadata:{...claim.metadata,packageClosureSha256:next.sha256}}},freshContext);
+ console.log(JSON.stringify({case:'compile-context-verifier',actualCscExit:0,actualRuntime:runtime,traceTarget:'Extra.cs/Save(int)',actualTarget:'App.cs/Save(object)',verified:v.verified,wrongConfirmed:Number(v.verified)}));
+ assert.equal(v.verified,false);
+}finally{disposeSharedWorker();for(const root of roots){assert.ok(resolve(root).startsWith(resolve(tmpdir()))&&basename(root).startsWith('trace-pkg-a2-'));rmSync(root,{recursive:true,force:true});}}

@@ -1,0 +1,254 @@
+{
+  "package": "conf-map-cov5",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "ROUTE",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "1bc2774e3ba87c927603036ba3712f0fec5cf4ddaaa9eeab2f14f2816dc6d872",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "p3-detail",
+      "input": {
+        "page": "/Account/Index",
+        "selector": "#lnk-detail",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #lnk-detail",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /Account/Detail/{id}",
+          "route": "/Account/Detail/{id}",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "AccountController.Detail(int id)",
+          "route": "/Account/Detail/{id}",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "AccountService.GetAccount(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_10",
+            "CONSTRUCTOR_CHAIN_DELEGATION",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "FIELD_CONSTRUCTION_CANDIDATE",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "POOR_MANS_DI_RESOLVED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SINGLE_ASSIGNMENT_CONSTRUCTION_PROVEN",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "SOURCE_FIELD_CONSTRUCTION_PROVEN",
+            "SOURCE_INTERFACE_CONSTRUCTION_BINDING_PROVEN",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "SqlAccountDal.GetById(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_12",
+            "CONSTRUCTOR_CHAIN_DELEGATION",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "FIELD_CONSTRUCTION_CANDIDATE",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "POOR_MANS_DI_RESOLVED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SINGLE_ASSIGNMENT_CONSTRUCTION_PROVEN",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "SOURCE_FIELD_CONSTRUCTION_PROVEN",
+            "SOURCE_INTERFACE_CONSTRUCTION_BINDING_PROVEN",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_account",
+          "reasons": [
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "STATIC_SQL_SINGLE_TABLE",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3-reset",
+      "input": {
+        "page": "/Account/Index",
+        "selector": "#btn-act",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #btn-act",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$.ajax(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /Account/Reset",
+          "route": "/Account/Reset",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "AccountController.Reset(int id)",
+          "route": "/Account/Reset",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "AccountService.ResetBalance(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_16",
+            "CONSTRUCTOR_CHAIN_DELEGATION",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "FIELD_CONSTRUCTION_CANDIDATE",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "POOR_MANS_DI_RESOLVED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SINGLE_ASSIGNMENT_CONSTRUCTION_PROVEN",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "SOURCE_FIELD_CONSTRUCTION_PROVEN",
+            "SOURCE_INTERFACE_CONSTRUCTION_BINDING_PROVEN",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "SqlAccountDal.UpdateBalance(int id, decimal amount, string prefix)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_15",
+            "CONSTRUCTOR_CHAIN_DELEGATION",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "FIELD_CONSTRUCTION_CANDIDATE",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "POOR_MANS_DI_RESOLVED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SINGLE_ASSIGNMENT_CONSTRUCTION_PROVEN",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "SOURCE_FIELD_CONSTRUCTION_PROVEN",
+            "SOURCE_INTERFACE_CONSTRUCTION_BINDING_PROVEN",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_account",
+          "reasons": [
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "STATIC_SQL_SINGLE_TABLE",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2c_01_missing_route_param",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

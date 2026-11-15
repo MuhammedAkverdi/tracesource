@@ -1,0 +1,10 @@
+@model List<Bank.Core.Models.MenuItemViewModel>
+
+<nav class="sidebar-menu" id="main-navigation-menu">
+    @foreach (var item in Model)
+    {
+        <a href="@item.RouteUrl" class="nav-link @(item.IsActive ? "active" : "")" id="nav-link-@item.Controller.ToLowerInvariant()">
+            <span class="nav-title">@item.Title</span>
+        </a>
+    }
+</nav>

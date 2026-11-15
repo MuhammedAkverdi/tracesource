@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2e_04_generic_base_antiforgery",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

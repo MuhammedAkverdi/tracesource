@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_11_httpclient_named_baseaddress",
+    "page": "/reports-proxy",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

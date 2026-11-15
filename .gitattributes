@@ -1,0 +1,14 @@
+/.trace/pkg-a3-final-receipt.json text eol=lf
+/.trace/pkg-a4-final-receipt.json text eol=lf
+# Exact-byte M2 library fixture; changing checkout line endings changes its profile.
+pilot/browser/tests/fixtures/v127-m2/jquery.min.js -text
+
+# cmd.exe goto/label parsing is unreliable with LF endings.
+*.cmd text eol=crlf
+# A2 receipt includes these exact product inputs across Windows checkouts.
+.gitattributes text eol=lf
+packages/multi-repo-workspace/package.json text eol=lf
+packages/multi-repo-workspace/src/jquery-profile-binding.js text eol=lf
+tests/multi-repo-workspace/jquery-profile-binding.test.js text eol=lf
+# G8 embeds exact parser input hashes; Windows checkout must preserve them.
+pilot/runtime-witness/BrowserParserSpike/*.mjs text eol=lf

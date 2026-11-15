@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Bank.Core</RootNamespace>
+    <AssemblyName>Bank.Core</AssemblyName>
+    <NuGetAudit>false</NuGetAudit>
+    <StaticWebAssetBasePath>_content/Bank.Core</StaticWebAssetBasePath>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.9" />
+    <Reference Include="Bank.UiKit">
+      <HintPath>..\..\lib\Bank.UiKit.dll</HintPath>
+    </Reference>
+    <EmbeddedResource Include="wwwroot\**\*" />
+  </ItemGroup>
+
+  <Target Name="CopyToLib" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\..\lib" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

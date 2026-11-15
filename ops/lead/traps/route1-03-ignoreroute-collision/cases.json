@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route1_03_ignoreroute_collision",
+    "page": "/home",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

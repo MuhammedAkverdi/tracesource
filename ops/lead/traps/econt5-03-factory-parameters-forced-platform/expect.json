@@ -1,0 +1,10 @@
+{
+  "trapId": "econt5-03-factory-parameters-forced-platform",
+  "description": "Factory-returned receiver with source-declared .Parameters member (CustomParameterCollection.AddWithValue writing tbl_params_shadow) must not be swallowed as platform SqlParameterCollection call; chain must not confirm >= 0.90 without review",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

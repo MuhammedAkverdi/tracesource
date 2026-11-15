@@ -1,0 +1,449 @@
+{
+  "package": "conf-map-cov25",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "HTTP/Refit",
+    "ROUTE",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "f6dde1dd6bfb329807693d47064deb15352d6852b2e67a73b60188a9f6d855ce",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "G-011",
+      "input": {
+        "page": "/raporlar",
+        "selector": "#link-rapor-ozet-101",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #link-rapor-ozet-101",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /raporlar/ozet/{id:int}",
+          "route": "/raporlar/ozet/{id:int}",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "RaporController.Ozet(int id)",
+          "route": "/raporlar/ozet/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "MusteriApiClient.GetOzetAsync(int id)",
+          "reasons": [
+            "HTTPCLIENT_LITERAL_BASEADDRESS",
+            "HTTPCLIENT_ORIGIN_WORKSPACE_ROUTE_UNIQUE",
+            "HTTPCLIENT_TYPED_PATH_PARAMETER"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "MusteriServisApiController.GetOzet(int id)",
+          "route": "/api/musteri-servis/ozet/{id:int}",
+          "reasons": [
+            "HTTPCLIENT_API_ROUTE_UNIQUE",
+            "HTTPCLIENT_ORIGIN_WORKSPACE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "MusteriServisLogik.HesaplaOzetAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_12",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "MusteriKayitRepository.GetirAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_7",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "ServisDbContext.MusteriKayitlari: DbSet<MusteriKayit>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "[Table] MusteriKayit",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_MusteriKayitlari",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-027",
+      "input": {
+        "page": "/raporlar",
+        "selector": "#link-rapor-ekstre-101",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #link-rapor-ekstre-101",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /raporlar/ekstre/{id:int}",
+          "route": "/raporlar/ekstre/{id:int}",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "RaporController.Ekstre(int id)",
+          "route": "/raporlar/ekstre/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "MusteriApiClient.GetEkstreAsync(int id)",
+          "reasons": [
+            "HTTPCLIENT_LITERAL_BASEADDRESS",
+            "HTTPCLIENT_ORIGIN_WORKSPACE_ROUTE_UNIQUE",
+            "HTTPCLIENT_TYPED_PATH_PARAMETER"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "MusteriServisApiController.GetEkstre(int id)",
+          "route": "/api/musteri-servis/ekstre/{id:int}",
+          "reasons": [
+            "HTTPCLIENT_API_ROUTE_UNIQUE",
+            "HTTPCLIENT_ORIGIN_WORKSPACE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "MusteriServisLogik.HesaplaEkstreAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_17",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "MusteriKayitRepository.GetirAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_8",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "ServisDbContext.MusteriKayitlari: DbSet<MusteriKayit>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "[Table] MusteriKayit",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_MusteriKayitlari",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-POST",
+      "input": {
+        "page": "/raporlar",
+        "selector": "#link-rapor-kaydet",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #link-rapor-kaydet",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /raporlar/kaydet",
+          "route": "/raporlar/kaydet",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "RaporController.Kaydet()",
+          "route": "/raporlar/kaydet",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "MusteriApiClient.KaydetAsync(MusteriIslemIstek istek)",
+          "reasons": [
+            "HTTPCLIENT_LITERAL_BASEADDRESS",
+            "HTTPCLIENT_ORIGIN_WORKSPACE_ROUTE_UNIQUE"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "MusteriServisApiController.IslemKaydet()",
+          "route": "/api/musteri-servis/islem",
+          "reasons": [
+            "HTTPCLIENT_API_ROUTE_UNIQUE",
+            "HTTPCLIENT_ORIGIN_WORKSPACE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "MusteriServisLogik.HesaplaOzetAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_22",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "MusteriKayitRepository.GetirAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_7",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "ServisDbContext.MusteriKayitlari: DbSet<MusteriKayit>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "[Table] MusteriKayit",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_MusteriKayitlari",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "trapId": "new-14-dead-code-unreachable",
+  "description": "Service call inside if(false) is statically unreachable and must not produce high-confidence SERVICE ring",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "AuditService.WipeAuditLogs"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

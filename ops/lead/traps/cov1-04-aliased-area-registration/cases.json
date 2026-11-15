@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov1_04_aliased_area",
+    "page": "/Home/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

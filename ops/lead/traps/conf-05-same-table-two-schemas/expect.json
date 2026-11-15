@@ -1,0 +1,13 @@
+{
+  "trapId": "conf-05-same-table-two-schemas",
+  "description": "Same table name SystemEvents exists in multiple schemas (security, billing); unadorned SQL query cannot statically bind to specific schema table with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "security.SystemEvents",
+    "billing.SystemEvents"
+  ],
+  "forbiddenOperations": []
+}

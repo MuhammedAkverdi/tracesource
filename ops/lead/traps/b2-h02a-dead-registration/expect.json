@@ -1,0 +1,19 @@
+{
+  "trapId": "b2-h02a-dead-registration",
+  "description": "Dead jQuery registration inside if(false) must not produce high confidence chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "ACTION",
+      "symbol": "fetch(...)"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "BoardController.Action"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

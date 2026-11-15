@@ -1,0 +1,15 @@
+{
+  "trapId": "legacy-12-wcf-proxy-client",
+  "description": "WCF proxy RPC call must stop the trace chain; fabricating DB table from RPC method is strictly forbidden",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "LoanApprovalServiceClient",
+    "ApproveLoanApplication",
+    "LoanApplications",
+    "Loans"
+  ],
+  "forbiddenOperations": []
+}

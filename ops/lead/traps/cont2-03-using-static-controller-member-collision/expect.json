@@ -1,0 +1,10 @@
+{
+  "trapId": "cont2-03-using-static-controller-member-collision",
+  "description": "Application method imported via using static colliding with Controller member name (File) must not be swallowed as a framework action with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

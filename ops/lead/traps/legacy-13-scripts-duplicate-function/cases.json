@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_13_scripts_duplicate_function",
+    "page": "/approval",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

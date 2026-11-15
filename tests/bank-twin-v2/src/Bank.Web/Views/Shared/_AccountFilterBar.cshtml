@@ -1,0 +1,22 @@
+<div class="filter-bar" id="account-filter-bar" style="display:flex; gap:16px; align-items:center; margin-bottom:16px; background:#fff; padding:12px; border-radius:6px; border:1px solid #e2e8f0;">
+    <div>
+        <label for="select-currency-filter" style="font-size:12px; font-weight:600; color:#64748b;">Para Birimi:</label>
+        <select id="select-currency-filter" class="form-control" style="width:auto; display:inline-block;" onchange="location.href='/accounts?currency='+this.value">
+            <option value="">Tümü</option>
+            <option value="TRY">TRY</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+        </select>
+    </div>
+    <div>
+        <label for="select-status-filter" style="font-size:12px; font-weight:600; color:#64748b;">Durum:</label>
+        <select id="select-status-filter" class="form-control" style="width:auto; display:inline-block;">
+            <option value="ALL">Tümü</option>
+            <option value="Active">Aktif</option>
+            <option value="Inactive">Pasif</option>
+        </select>
+    </div>
+    <div style="flex:1; text-align:right;">
+        <button type="button" class="btn btn-outline" id="btn-toggle-details-accordion">Hesap Detaylarını Göster/Gizle</button>
+    </div>
+</div>

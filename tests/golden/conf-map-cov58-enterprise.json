@@ -1,0 +1,154 @@
+{
+  "package": "conf-map-cov58-enterprise",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "ROUTE",
+    "DATA/EF/Dapper",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "1f9da0bc73d802f3b4d3734e050b448849e2dadee40d7ea1b299af257f5dfa63",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "conf-map-cov58-enterprise-cov58",
+      "input": {
+        "page": "/probe",
+        "selector": "#refit",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "a #refit",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /probe/ozet",
+          "route": "/probe/ozet",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "ProbeController.Ozet()",
+          "route": "/probe/ozet",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "IRemote.Ozet()",
+          "route": "/api/Hesaplar/ozet",
+          "reasons": [
+            "CALL_SITE_LINE_9",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "HesaplarController.Ozet()",
+          "route": "/api/Hesaplar/ozet",
+          "reasons": [
+            "REFIT_API_ROUTE_UNIQUE",
+            "REFIT_CALL_Ozet",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "Store.Read(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_5",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "Repository.Read(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_3",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "ledger.Read",
+          "reasons": [
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "STORED_PROCEDURE_LITERAL_TARGET",
+            "STORED_PROCEDURE_TARGET",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

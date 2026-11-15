@@ -1,0 +1,15 @@
+{
+  "trapId": "b9-01-area-viewstart-null-layout",
+  "description": "Area _ViewStart with Layout = null must not inherit root _Layout scripts; must not link root scripts with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "AdminController.Detail()"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

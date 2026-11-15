@@ -1,0 +1,15 @@
+{
+  "trapId": "b11-01-relative-route-prefix-strip",
+  "description": "Relative action route template repeating controller prefix must not strip prefix; /api/users/active must not resolve to ApiUsersController.GetActive with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "ApiUsersController.GetActive()"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

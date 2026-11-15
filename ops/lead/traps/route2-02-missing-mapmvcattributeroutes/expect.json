@@ -1,0 +1,15 @@
+{
+  "trapId": "route2-02-missing-mapmvcattributeroutes",
+  "description": "In MVC5 attribute routing requires routes.MapMvcAttributeRoutes() in RouteConfig; without it attribute routes return 404 at runtime and must not be confirmed with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "HomeController.Hello"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

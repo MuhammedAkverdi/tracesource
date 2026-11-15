@@ -1,0 +1,47 @@
+{
+  "package": "conf-map-cov2c",
+  "mode": "confidence-mapper",
+  "families": [
+    "RAZOR/UI"
+  ],
+  "fixtureHash": "6b989863c79c8be9b6d5ec0b8c1d805a57b6f46d6a5bb922391a8bbe7e2d3cc4",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "regression",
+      "input": {
+        "page": "/dock",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.65,
+          "symbol": "a #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE",
+            "UI_TAG_HELPER_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0,
+          "reasons": [
+            "ACTION_EFFECT_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0,
+          "reasons": [
+            "INTERACTION_EFFECT_UNRESOLVED"
+          ]
+        }
+      ]
+    }
+  ]
+}

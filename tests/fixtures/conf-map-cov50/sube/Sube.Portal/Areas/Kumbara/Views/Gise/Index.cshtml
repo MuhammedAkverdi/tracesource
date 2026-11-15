@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "Sube gise"; }
+<h1>Sube gise</h1>
+<partial name="_Toolbar" />
+<partial name="_Editor" />
+<div id="gise-output"></div>
+@await Component.InvokeAsync("KumbaraBadge")
+@section Scripts {
+    <script src="~/js/gise.js"></script>
+}

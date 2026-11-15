@@ -1,0 +1,15 @@
+{
+  "trapId": "route3-02-cors-trailing-slash",
+  "description": "In ASP.NET Core, CORS origin with trailing slash (e.g. WithOrigins('http://localhost:5000/')) does not match browser Origin header without trailing slash; preflight fails and action must not be confirmed with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "ItemsController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

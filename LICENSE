@@ -1,0 +1,28 @@
+TRACE Source
+Telif Hakkı (c) 2026 Muhammed Akverdi. Tüm hakları saklıdır.
+
+Bu depodaki kaynak kod ve belgeler yalnızca inceleme ve değerlendirme amacıyla
+görüntülenebilir. Hak sahibinin önceden verilmiş yazılı izni olmadan kısmen ya da
+tamamen kopyalanamaz, değiştirilemez, dağıtılamaz, alt lisansı verilemez ve ticari
+ya da ticari olmayan bir üründe ya da hizmette kullanılamaz.
+
+Yazılım "olduğu gibi" sunulur; açık ya da zımni hiçbir garanti verilmez.
+
+Depoda bulunan üçüncü taraf bileşenler (örneğin pilot/runtime-witness/vendor ve
+tools/bank-measure/third-party altındakiler) kendi lisans metinlerine tabidir ve bu
+bildirimin kapsamı dışındadır.
+
+---
+
+TRACE Source
+Copyright (c) 2026 Muhammed Akverdi. All rights reserved.
+
+The source code and documentation in this repository may be viewed for review and
+evaluation purposes only. No part of it may be copied, modified, distributed,
+sublicensed, or used in any commercial or non-commercial product or service without
+the prior written permission of the copyright holder.
+
+The software is provided "as is", without warranty of any kind.
+
+Third-party components included in this repository remain under their own licenses
+and are not covered by this notice.

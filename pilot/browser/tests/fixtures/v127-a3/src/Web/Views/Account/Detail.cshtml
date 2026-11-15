@@ -1,0 +1,52 @@
+@model AccountDetailModel
+@{
+    ViewData["Title"] = "Hesap";
+}
+<section id="accountDetail" class="account-detail">
+    <div class="account-actions">
+        <a class="history-action">
+            <strong>History</strong>
+        </a>
+        <button id="saveButton" type="button">Save</button>
+        <div class="nested-outer"><span class="nested-inner"><em class="nested-target">Nested</em></span></div>
+    </div>
+    @await Html.PartialAsync("_Summary")
+    <div class="chips">
+        @await Html.PartialAsync("_Chip")
+        @await Html.PartialAsync("_Chip")
+    </div>
+    <ul id="txList">
+        @foreach (var tx in Model.Transactions)
+        {
+            <li class="tx-row"><a class="tx-open" data-kind="tx">Open</a></li>
+        }
+    </ul>
+    @if (Model.CanApprove)
+    {
+        <button class="approve-action" type="button">Approve</button>
+    }
+    @if (Model.UseBranchA)
+    {
+        <button class="branch-action" type="button">Continue</button>
+    }
+    else
+    {
+        <button class="branch-action" type="button">Continue</button>
+    }
+    <div class="twins">
+        @await Html.PartialAsync("_TwinA")
+        @await Html.PartialAsync("_TwinB")
+    </div>
+    <button id="duplicateId" type="button">Copy</button>
+    <button id="duplicateId" type="button">Copy</button>
+    <a id="dynamicClassLink" class="@Model.LinkCss">Styled</a>
+    <a id="@Model.DynamicLinkId" class="dynamic-id-link">Dynamic</a>
+    <table id="txTable"><tr><td><button class="cell-action" type="button">Cell</button></td></tr></table>
+    <form id="saveForm" method="post"><button class="form-submit" type="submit">Submit</button></form>
+    <a class="helper-link" asp-action="History">Helper</a>
+    <button type="button" class="text-only">History</button>
+    <template id="chipTemplate"><span class="template-chip">Template</span></template>
+</section>
+@section Scripts {
+    <script src="/js/account-detail.js"></script>
+}

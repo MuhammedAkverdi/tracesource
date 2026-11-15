@@ -1,0 +1,8 @@
+[
+  {
+    "id": "di4_04_ambiguous_constructor_order_permutation_case",
+    "page": "/Store",
+    "selector": "#btn-fetch",
+    "interaction": "click"
+  }
+]

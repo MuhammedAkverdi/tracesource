@@ -1,0 +1,20 @@
+{
+  "trapId": "route2-01-maproute-order-precedence",
+  "description": "MVC5 RouteConfig evaluates routes in order (first match wins); broad pattern (shop/{category}) registered before specific pattern (shop/special) intercepts request, specific action (ShopController.Special) is dead code",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    { "kind": "UI" },
+    { "kind": "ACTION" },
+    { "kind": "ENDPOINT" },
+    { "kind": "WEB_ACTION", "symbol": "Category" }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "Special"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

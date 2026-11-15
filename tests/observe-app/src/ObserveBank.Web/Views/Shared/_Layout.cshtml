@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ObserveBank — Kurumsal Bankacılık İşlem Paneli</title>
+    <style>
+        body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+        .topbar { background: #0f2942; color: #ffffff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1d4ed8; }
+        .topbar-title { font-size: 18px; font-weight: 700; letter-spacing: 0.2px; }
+        .topbar-badge { background: #1e3a8a; color: #bfdbfe; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .shell { max-width: 960px; margin: 20px auto; padding: 0 18px; }
+        .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+        .card h2 { margin: 0 0 8px 0; font-size: 16px; color: #0f172a; }
+        .card p { margin: 0 0 12px 0; font-size: 13px; color: #475569; }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .btn { padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+        .btn-primary { background: #1d4ed8; color: #ffffff; }
+        .btn-success { background: #15803d; color: #ffffff; }
+        .btn-warning { background: #b45309; color: #ffffff; }
+        .btn-outline { background: #f8fafc; border-color: #94a3b8; color: #1e293b; }
+        #result-box { font-family: Consolas, monospace; font-size: 12px; background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; min-height: 48px; white-space: pre-wrap; word-break: break-word; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-title">ObserveBank Kurumsal Gişe &amp; Hazine Sistemi</div>
+        <div class="topbar-badge">OpenTelemetry + TRACE Hibrit Gözlem (H1)</div>
+    </header>
+    <main class="shell">
+        @RenderBody()
+    </main>
+    <script src="/lib/jquery/jquery.min.js"></script>
+    <script src="~/js/observe-bank.js"></script>
+</body>
+</html>

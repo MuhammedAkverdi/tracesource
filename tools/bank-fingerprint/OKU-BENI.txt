@@ -1,0 +1,21 @@
+TRACE — "Hello" Tarama Aracı (v1.0.0)
+=====================================
+
+Bu araç, kurum içi (on-premise) ASP.NET / .NET projelerinde lexical mimari göstergeleri saymak amacıyla geliştirilmiştir.
+
+GİZLİLİK VE GÜVENLİK İLKELERİ:
+------------------------------
+1. İnternet bağlantısı, harici kütüphane ya da uzak bağımlılık YOKTUR.
+2. Dosya adı, klasör yolu, sınıf adı, değişken adı, metin, URL, host adı, SQL kodu, connection string veya müşteri verisi ASLA TOPLANMAZ ve RAPORA YAZILMAZ.
+3. Çıktı tamamen tamsayı sayaçlardan, boolean değerlerden ve versiyon numaralarından ibarettir (yalnız-sayı üreteci).
+4. Hedef repo üzerinde YALNIZCA OKUMA yapılır; hiçbir dosya değiştirilmez veya silinmez.
+
+KULLANIM:
+---------
+Komut satırından (PowerShell veya CMD):
+
+    node hello.mjs "C:\banka\repo\koku" > hello.json
+
+Çıktıyı analiz etmek için (isteğe bağlı):
+
+    node hello-analyze.mjs hello.json > analiz.md

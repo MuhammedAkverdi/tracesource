@@ -1,0 +1,52 @@
+[
+    {
+        "clr":  5,
+        "control":  "S1-P01",
+        "sourceCommit":  "5e613c2bb39fb06d48e706b174b6f1ac83f0db97",
+        "state":  "PASS",
+        "code":  "RW_S1_REAL_RUNTIME_SMOKE",
+        "exit":  0,
+        "hookSha256":  "0755f9ddce2da81bc720eac315918d036922b46d73987a65df68ab71cca17a80",
+        "receiverSha256":  "81fd872266ff5cc8e3c8b4a1c4ff5b71148f5a08501ab242a5b0140d0ddf4c20"
+    },
+    {
+        "clr":  6,
+        "control":  "S1-P02",
+        "sourceCommit":  "5e613c2bb39fb06d48e706b174b6f1ac83f0db97",
+        "state":  "PASS",
+        "code":  "RW_S1_REAL_RUNTIME_SMOKE",
+        "exit":  0,
+        "hookSha256":  "0755f9ddce2da81bc720eac315918d036922b46d73987a65df68ab71cca17a80",
+        "receiverSha256":  "81fd872266ff5cc8e3c8b4a1c4ff5b71148f5a08501ab242a5b0140d0ddf4c20"
+    },
+    {
+        "clr":  7,
+        "control":  "S1-P03",
+        "sourceCommit":  "5e613c2bb39fb06d48e706b174b6f1ac83f0db97",
+        "state":  "PASS",
+        "code":  "RW_S1_REAL_RUNTIME_SMOKE",
+        "exit":  0,
+        "hookSha256":  "0755f9ddce2da81bc720eac315918d036922b46d73987a65df68ab71cca17a80",
+        "receiverSha256":  "81fd872266ff5cc8e3c8b4a1c4ff5b71148f5a08501ab242a5b0140d0ddf4c20"
+    },
+    {
+        "clr":  8,
+        "control":  "S1-P04",
+        "sourceCommit":  "5e613c2bb39fb06d48e706b174b6f1ac83f0db97",
+        "state":  "PASS",
+        "code":  "RW_S1_REAL_RUNTIME_SMOKE",
+        "exit":  0,
+        "hookSha256":  "0755f9ddce2da81bc720eac315918d036922b46d73987a65df68ab71cca17a80",
+        "receiverSha256":  "81fd872266ff5cc8e3c8b4a1c4ff5b71148f5a08501ab242a5b0140d0ddf4c20"
+    },
+    {
+        "clr":  9,
+        "control":  "S1-P05",
+        "sourceCommit":  "5e613c2bb39fb06d48e706b174b6f1ac83f0db97",
+        "state":  "PASS",
+        "code":  "RW_S1_REAL_RUNTIME_SMOKE",
+        "exit":  0,
+        "hookSha256":  "0755f9ddce2da81bc720eac315918d036922b46d73987a65df68ab71cca17a80",
+        "receiverSha256":  "81fd872266ff5cc8e3c8b4a1c4ff5b71148f5a08501ab242a5b0140d0ddf4c20"
+    }
+]

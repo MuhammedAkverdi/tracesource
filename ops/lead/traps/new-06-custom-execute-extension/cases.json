@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_custom_execute",
+    "page": "/maintenance",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

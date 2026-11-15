@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><AssemblyName>ControllerSourceClosureFixture</AssemblyName>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NuGetAudit>false</NuGetAudit><EnableNETAnalyzers>false</EnableNETAnalyzers><CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../pilot/runtime-witness/ReceivingRequestSpike/*.cs" Link="Producer/%(Filename)%(Extension)" />
+    <Compile Include="../../../pilot/runtime-witness/ControllerComposition/*.cs" Link="Composition/%(Filename)%(Extension)" />
+    <Compile Include="../../../pilot/runtime-witness/Shared/WindowsPeer.cs" Link="Shared/WindowsPeer.cs" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" />
+  </ItemGroup>
+</Project>

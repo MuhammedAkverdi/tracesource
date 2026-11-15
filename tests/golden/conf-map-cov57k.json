@@ -1,0 +1,142 @@
+{
+  "package": "conf-map-cov57k",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "2dd930924fbc20a1300b635fc087cda14964a9b12bda94a7259d4dfae7717f94",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "conf-map-cov57k-R49",
+      "input": {
+        "page": "/api/read",
+        "selector": "GET /api/read",
+        "interaction": "http"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /api/read",
+          "route": "/api/read",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "ReadController.Read()",
+          "route": "/api/read",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "ReadService.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_6",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_CANDIDATE_SET_AFFECTED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.65,
+          "symbol": "Repository<Domain.Record>.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_26",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_BINDING_UNVERIFIED",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "DI_REGISTRATION_SYNTAX",
+            "GENERIC_REPOSITORY_SEMANTICS_UNVERIFIED",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_CANDIDATE_SET_AFFECTED",
+            "PACKAGE_PARTIAL_REJECTED_SYMBOL_CHAIN_ERROR",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.65,
+          "symbol": "KurumDbContext.Records: DbSet<Record>",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "DI_REGISTRATION_BINDING_UNVERIFIED",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "GENERIC_REPOSITORY_SEMANTICS_UNVERIFIED",
+            "KNOWN_API_MODEL",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.65,
+          "symbol": "RecordConfiguration.Configure(EntityTypeBuilder<Record> b)",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "DI_REGISTRATION_BINDING_UNVERIFIED",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "GENERIC_REPOSITORY_SEMANTICS_UNVERIFIED",
+            "KNOWN_API_MODEL",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.65,
+          "symbol": "records",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "DI_REGISTRATION_BINDING_UNVERIFIED",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "GENERIC_REPOSITORY_SEMANTICS_UNVERIFIED",
+            "KNOWN_API_MODEL",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

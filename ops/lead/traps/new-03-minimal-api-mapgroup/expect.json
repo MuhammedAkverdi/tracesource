@@ -1,0 +1,15 @@
+{
+  "trapId": "new-03-minimal-api-mapgroup",
+  "description": "UI calls /secure/purge but MapGroup requires /api/v1/secure/purge; must not bind leaf route without group prefix with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "ENDPOINT",
+      "route": "/api/v1/secure/purge"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

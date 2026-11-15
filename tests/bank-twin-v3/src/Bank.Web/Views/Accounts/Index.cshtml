@@ -1,0 +1,55 @@
+@model List<Bank.Web.Models.AccountViewModel>
+@{
+    ViewBag.ActiveMenu = "Accounts";
+}
+
+<div class="accounts-page-container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2>Banka Hesaplarım</h2>
+        <div>
+            <button type="button" class="btn btn-primary" id="btn-accounts-new-transfer" onclick="window.location.href='/transfers/create'">+ Transfer Yap</button>
+        </div>
+    </div>
+
+    <partial name="_AccountFilterBar" />
+
+    <div class="accordion-panel" id="accounts-accordion-details" style="display:none; margin-bottom:16px; background:#fff; padding:16px; border-radius:6px; border:1px solid #e2e8f0;">
+        <h4>Hesap Bilgilendirmesi</h4>
+        <p>Vadesiz hesaplarınız günlük işlemleriniz için kullanılırken, vadeli hesaplarınız faiz getirisi sağlamaktadır. Yatırım hesapları döviz işlemlerine açıktır.</p>
+        <div>@Html.Raw("<small class='text-muted'>BankTwin hesapları TMSF garantisi altındadır (Sentetik Kapsam).</small>")</div>
+    </div>
+
+    <bank-card title="Mevcut Hesap Listesi" variant="default" card-id="card-accounts-list">
+        <table class="table" id="accounts-main-table">
+            <thead>
+                <tr>
+                    <th>Hesap Numarası</th>
+                    <th>IBAN</th>
+                    <th>Hesap Türü</th>
+                    <th>Bakiye</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var acc in Model)
+                {
+                    <tr class="account-row" id="row-account-@acc.Id" data-status="@acc.Status" data-currency="@acc.Currency">
+                        <td><strong>@acc.AccountNumber</strong></td>
+                        <td>
+                            <code>@acc.Iban</code>
+                            <button type="button" class="btn btn-outline btn-copy-iban" data-iban="@acc.Iban" id="btn-copy-iban-@acc.Id" style="padding:2px 6px; font-size:11px; margin-left:6px;">Kopyala</button>
+                        </td>
+                        <td>@acc.AccountType</td>
+                        <td style="font-weight:bold;">@acc.FormattedBalance</td>
+                        <td>@Html.Raw(acc.FormattedStatusHtml)</td>
+                        <td>
+                            <a asp-controller="Accounts" asp-action="Detail" asp-route-id="@acc.Id" class="btn btn-outline" id="link-account-detail-@acc.Id" style="font-size:12px; padding:4px 8px;">Detay</a>
+                            <a asp-controller="Accounts" asp-action="Settings" asp-route-id="@acc.Id" class="btn btn-secondary" id="link-account-settings-@acc.Id" style="font-size:12px; padding:4px 8px; margin-left:4px;">Ayarlar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </bank-card>
+</div>

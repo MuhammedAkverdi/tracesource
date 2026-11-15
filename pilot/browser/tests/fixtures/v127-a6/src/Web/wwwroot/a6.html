@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TRACE A6</title></head><body>
+<button id="get">GET</button><button id="post">POST</button><button id="two">two</button>
+<button id="repeat">repeat</button><button id="same">same endpoint</button>
+<button id="wrapper">wrapper</button><button id="async">async</button>
+<button id="local">local</button><button id="patched">patched</button>
+<button id="privacy">private</button><button id="dynamic">dynamic route</button>
+<button id="listeners">two listeners</button><button id="request">Request object</button><button id="xhr">XHR</button>
+<button id="ten">ten operations</button><button id="hundred">hundred operations</button>
+<button id="nested">nested wrapper</button><button id="await">await</button><button id="method">dynamic method</button>
+<button id="abort">abort</button><button id="xhr-reuse">XHR instances</button><button id="xhr-patch">XHR patch</button>
+<button id="axios">Axios interceptor</button><button id="query">background query</button><button id="overflow">overflow</button><button id="shadow">shadowed fetch</button>
+<form id="private-form" method="post" action="/api/form" target="a6target"><input name="account" value="ACC-PRIVATE-123456"></form>
+<button id="form-submit" type="submit" form="private-form">submit</button>
+<a id="anchor" href="/api/navigation" target="a6target">navigate</a>
+<button id="location">location</button><button id="popup">open</button>
+<iframe id="navigation-frame" name="a6target" hidden></iframe>
+<iframe id="other-frame" srcdoc="<!doctype html><script>window.background=()=>fetch('/api/history')</script>" hidden></iframe>
+<div id="dynamic-host"></div>
+<div id="delegated-host"></div>
+<script src="/js/jquery-3.7.1.min.js"></script>
+<script src="js/a6.js"></script>
+</body></html>

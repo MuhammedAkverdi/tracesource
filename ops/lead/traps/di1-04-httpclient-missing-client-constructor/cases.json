@@ -1,0 +1,8 @@
+[
+  {
+    "id": "di1_04_httpclient_missing_ctor",
+    "page": "/Store",
+    "selector": "#btn-fetch",
+    "interaction": "click"
+  }
+]

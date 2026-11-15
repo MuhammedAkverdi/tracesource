@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov1_02_switch_route",
+    "page": "/Dock",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

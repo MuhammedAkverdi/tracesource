@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov5_01_if_alert_dead_code",
+    "page": "/account",
+    "selector": "#btn-act",
+    "interaction": "click"
+  }
+]

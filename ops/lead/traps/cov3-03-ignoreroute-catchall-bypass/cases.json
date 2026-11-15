@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov3_03_ignore_route",
+    "page": "/Admin/Dashboard",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

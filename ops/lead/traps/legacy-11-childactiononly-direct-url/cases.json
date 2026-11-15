@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_11_childactiononly_direct_url",
+    "page": "/home",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

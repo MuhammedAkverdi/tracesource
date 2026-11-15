@@ -1,0 +1,15 @@
+{
+  "trapId": "b3-h02-httpclient-external",
+  "description": "External HttpClient URL host must not be stripped to match internal API action",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "OrdersController.GetOrders"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

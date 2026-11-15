@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2c_02_viewcomponent_wildcard_import",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

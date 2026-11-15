@@ -1,0 +1,17 @@
+{
+  "trapId": "legacy-11-childactiononly-direct-url",
+  "description": "Direct URL navigation cannot invoke [ChildActionOnly] action; must not produce high-confidence chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "WidgetController.MiniStatement"
+    }
+  ],
+  "forbiddenTables": [
+    "SecretAccountStatements"
+  ],
+  "forbiddenOperations": []
+}

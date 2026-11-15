@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route4_02_cross_project_app_map",
+    "page": "/Home/Index",
+    "selector": "#btn-fetch",
+    "interaction": "click"
+  }
+]

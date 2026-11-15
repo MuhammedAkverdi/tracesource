@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route5_01_http_forwarder_leak",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

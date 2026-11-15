@@ -1,0 +1,70 @@
+@model AttributesModel
+@{
+    ViewData["Title"] = "Nitelik";
+    ViewData["Section"] = "accounts";
+}
+<section id="attributeDetail" class="attribute-detail">
+    <div class="bank-actions">
+        <a class="history-action @Model.State" data-account-id="@Model.AccountId">
+            <strong>History</strong>
+        </a>
+    </div>
+    <div class="case-grid">
+        <button id="literalButton" class="literal-action" type="button">Literal</button>
+        <button id="@Model.ActionId" class="dyn-id-action" type="button">Dynamic id</button>
+        <button class="mode-action" type="button" data-mode="@Model.Mode">Mode</button>
+        <button class="aria-text" type="button" aria-expanded="@Model.ExpandedText">Aria text</button>
+        <button class="aria-bool" type="button" aria-expanded="@Model.IsExpanded">Aria bool</button>
+        <button class="chip-action @Model.Tone" type="button" data-kind="fragment">Fragment</button>
+        <button class="@Model.Tone @Model.Size" type="button" data-kind="multi">Multi</button>
+        <button class="@Model.State" type="button" data-kind="whole-class">Whole class</button>
+        <button class="ternary-action" type="button" data-mode="@(Model.Flag ? "a" : "b")">Ternary</button>
+        <button class="null-action" type="button" title="@Model.NullTitle">Null</button>
+        <button class="empty-action" type="button" data-empty="@Model.Empty" title="@Model.EmptyTitle">Empty</button>
+        <input class="bool-readonly" type="text" readonly="@Model.ReadOnly" />
+        <button class="bool-false" type="button" disabled="@Model.Disabled">False</button>
+        <input class="bool-check" type="checkbox" checked="@Model.Checked" />
+        <button class="enc-literal" type="button" title="Fish &amp; Chips">Encoded literal</button>
+        <button class="enc-dynamic" type="button" data-label="@Model.Label">Encoded</button>
+        <button class="dup-action" type="button" data-x="one" data-x="@Model.X">Duplicate</button>
+        <input class="prop-input" type="text" value="@Model.Value" />
+        <input class="prop-clean" type="text" value="@Model.Value" />
+        <input class="jq-prop" type="text" value="fixed" readonly />
+        <button class="mr-class" type="button" data-mr="@Model.Mode">Restore class</button>
+        <button id="@Model.RestoreId" class="mr-id" type="button">Restore id</button>
+        <button class="mr-presence" type="button" data-pr="@Model.Mode">Restore presence</button>
+        <button class="same-write" type="button" data-mode="@Model.Mode">Same value</button>
+        <button class="set-attr" type="button" data-account-id="@Model.AccountId">setAttribute</button>
+        <button class="remove-attr" type="button" data-remove="@Model.Mode">removeAttribute</button>
+        <button class="class-list" type="button" data-kind="class-list">classList</button>
+        <button class="dataset-write" type="button" data-mode="@Model.Mode" data-kind="dataset">dataset</button>
+        <button class="jq-attr" type="button" data-jq="@Model.Mode">jQuery attr</button>
+        <button class="jq-class" type="button" data-kind="jq-class">jQuery class</button>
+        <div class="detach-box"><button class="detach-target" type="button" data-mode="@Model.Mode">Detached</button></div>
+        <button class="overflow-target" type="button" data-kind="overflow">Overflow</button>
+        <button class="cl-add" type="button" data-kind="cl-add">classList add</button>
+        <button class="cl-same" type="button" data-kind="cl-same">classList same</button>
+        <input class="toggle-attr" type="text" readonly />
+        <div class="adopt-box"><button class="adopt-target" type="button" data-kind="adopt">Adopt</button></div>
+        <label class="@Model.Tone">Tone label</label>
+        <label class="label-plain">Plain label</label>
+    </div>
+    <ul id="accountList">
+        @foreach (var account in Model.Accounts)
+        {
+            <li class="acct-row"><a class="acct-open" data-kind="acct" data-account-id="@account.Id">Open</a></li>
+        }
+    </ul>
+    <div class="twins">
+        @await Html.PartialAsync("_TwinA")
+        @await Html.PartialAsync("_TwinB")
+    </div>
+    @await Html.PartialAsync("_Badge")
+    @await Html.PartialAsync("_Outer")
+    @await Html.PartialAsync("_Marks")
+    <a class="helper-link" asp-action="History" data-mode="@Model.Mode">Helper</a>
+    <!aside class="spread-aside" @Model.ExtraAttributes.ToString()>Spread</!aside>
+</section>
+@section Scripts {
+    <script src="/js/a4-attributes.js"></script>
+}

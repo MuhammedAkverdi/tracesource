@@ -1,0 +1,1408 @@
+{
+  "schema_version": 1,
+  "kind": "DECLARATIVE_ATTACK_SPEC",
+  "execution_status": "NOT_RUN",
+  "scope": "Runtime witness ürün S1; üretim uygulaması veya runtime saldırı sonucu değildir.",
+  "base_commit": "d3c4aa1702581f1f2a019bb4b9d602233f618273",
+  "trust_boundary": "Operator, OS, TRACE offline paket pini ve hedef CLR güvenilirdir. Aynı CLR'a kod enjekte eden/admin saldırgana karşı attestation iddiası yok; peer PID/HMAC tek başına hook yüklenmesini kanıtlamaz.",
+  "baseline": {
+    "source": "docs/design/RUNTIME-WITNESS-SPIKE.md",
+    "render": {
+      "observed": 40,
+      "total": 40
+    },
+    "web_api": {
+      "observed": 22,
+      "total": 24
+    },
+    "corpus_api_match": {
+      "observed": 20,
+      "total": 24
+    },
+    "wrong_confirmed": 0,
+    "confirmedClaims": 0,
+    "official_verify_exit": 1,
+    "official_verify_code": "EXPECTED_ACTION_OR_REFIT_MISMATCH:BT2-016",
+    "official_summarize_exit": 1,
+    "official_summarize_code": "ENOENT results.json",
+    "runtime_remeasurement": "NOT_RUN"
+  },
+  "acceptance": {
+    "wrong_confirmed": 0,
+    "s1_confirmedClaims": 0,
+    "minimum_render": 40,
+    "minimum_web_api": 22,
+    "existing_confirmed_regression": 0,
+    "minimum_attack_cases": 30,
+    "all_attacks": "Yasak olay/edge reject_gate ve tam expected.code ile reddedilir; legitimate trafik genel STOP'a dönüştürülmez.",
+    "privacy": "Yalnız sentetik canary; ham sır/PII kaydı yok; ret logu kapalı kod+sayaç. token ve HMAC yanıtı dosya/argv/logda bulunamaz.",
+    "readonly": "Hook açık/kapalı müşteri repo/config hash manifesti eşit; TRACE build/restore yazmaz.",
+    "runner": "Bu JSON pass/fail sonucu değildir; runtime runner setup ve clean_control uygular, unavailable için NOT_RUN ve non-PASS raporlar."
+  },
+  "limits": {
+    "event_utf8_bytes": 4096,
+    "json_depth": 4,
+    "pending_events_per_process": 256,
+    "pending_events_per_session": 4096,
+    "wait_budget_ms": 100,
+    "limits_status": "PROPOSED_NOT_MEASURED"
+  },
+  "gates": {
+    "S1_G_01_PACKAGE": "Güvenilir offline paket pini, hook/receiver SHA-256 ve MVID, ACL ve loaded module kimliği; hook öz-beyanı yeterli değildir.",
+    "S1_G_02_RUNTIME": "Gerçek CLR 5/6/7/8/9 matrisi, listener capability, hot reload/runtime compilation değişmezliği.",
+    "S1_G_03_SESSION": "Yeni oturum, witness yetkisi, bellekte token, tek kullanımlık challenge/HMAC ve replay denetimi.",
+    "S1_G_04_PROCESS": "OS peer PID + OS başlangıç zamanı + launcher soy zinciri + rol + entryMvid + processInstanceId tam eşitliği.",
+    "S1_G_05_CHANNEL": "Yerel Windows named pipe, remote client reddi, operator SID DACL, karşılıklı OS peer pini, güvenilir receiver→pilot köprüsü.",
+    "S1_G_06_SCHEMA": "Kapalı alan/tip/enum allow-list, kimlik kaydı, duplicate-key ve bozuk JSON reddi; ham ret verisi saklanmaz.",
+    "S1_G_07_CAPACITY": "4096 UTF-8 byte/olay, derinlik 4, 256 süreç/4096 oturum bekleyen olay, 100 ms bekleme bütçesi; disk fallback yok.",
+    "S1_G_08_LIFETIME": "Sıralı ve tekil olaylar, eksiksiz request/action/outgoing/API start-stop, collector ve bağlantı ömrü.",
+    "S1_G_09_PARENT": "W3C formatı, trace + exact outgoing span=API parent, action ömrü, tekil attempt/root, arka plan ve redirect ayrımı.",
+    "S1_G_10_LAUNCH": "Child-only ortam, mevcut hook doğrulaması, salt okunur repo, build/restore/attach/reuse reddi, doğrulanmış VS child mirası.",
+    "S1_G_11_CLASSIFICATION": "S1 yalnız OBSERVED; UI root, kaynak/DB yürütmesi ve CONFIRMED yükseltmesi yok; bağımsız mevcut ürün claim'leri korunur.",
+    "S1_G_12_EXPORT": "Banka dışına yalnız measurement allow-list sayım/enumları; tanık kimliği, serbest metin ve sır yok."
+  },
+  "positive_controls": [
+    {
+      "id": "S1-P01",
+      "setup": "Tek net5.0 BCL hook DLL'ini gerçek CLR 5 üzerinde offline yükle; startup/OS handshake, MVC action/page, HttpClient→API start-stop ve exact parent zincirini tamamla; roll-forward kapalı.",
+      "expected": "OBSERVED; confirmedClaims=0; gerçek runtime eksikse NOT_RUN, uyumluluk PASS sayılmaz."
+    },
+    {
+      "id": "S1-P02",
+      "setup": "Tek net5.0 BCL hook DLL'ini gerçek CLR 6 üzerinde offline yükle; startup/OS handshake, MVC action/page, HttpClient→API start-stop ve exact parent zincirini tamamla; roll-forward kapalı.",
+      "expected": "OBSERVED; confirmedClaims=0; gerçek runtime eksikse NOT_RUN, uyumluluk PASS sayılmaz."
+    },
+    {
+      "id": "S1-P03",
+      "setup": "Tek net5.0 BCL hook DLL'ini gerçek CLR 7 üzerinde offline yükle; startup/OS handshake, MVC action/page, HttpClient→API start-stop ve exact parent zincirini tamamla; roll-forward kapalı.",
+      "expected": "OBSERVED; confirmedClaims=0; gerçek runtime eksikse NOT_RUN, uyumluluk PASS sayılmaz."
+    },
+    {
+      "id": "S1-P04",
+      "setup": "Tek net5.0 BCL hook DLL'ini gerçek CLR 8 üzerinde offline yükle; startup/OS handshake, MVC action/page, HttpClient→API start-stop ve exact parent zincirini tamamla; roll-forward kapalı.",
+      "expected": "OBSERVED; confirmedClaims=0; gerçek runtime eksikse NOT_RUN, uyumluluk PASS sayılmaz."
+    },
+    {
+      "id": "S1-P05",
+      "setup": "Tek net5.0 BCL hook DLL'ini gerçek CLR 9 üzerinde offline yükle; startup/OS handshake, MVC action/page, HttpClient→API start-stop ve exact parent zincirini tamamla; roll-forward kapalı.",
+      "expected": "OBSERVED; confirmedClaims=0; gerçek runtime eksikse NOT_RUN, uyumluluk PASS sayılmaz."
+    },
+    {
+      "id": "S1-P06",
+      "setup": "İki kayıtlı Web ve API süreci ayrı role slot/processInstanceId kullanır; istekler eşzamanlıdır.",
+      "expected": "Tüm exact zincirler ayrı OBSERVED; süreçler arası yanlış edge=0."
+    },
+    {
+      "id": "S1-P07",
+      "setup": "Aynı trace içinde iki retry ayrı outgoing/API span ve tam kapanışla yürür.",
+      "expected": "İki ayrı attempt OBSERVED; çökertilmiş attempt=0."
+    },
+    {
+      "id": "S1-P08",
+      "setup": "Background işi kendi root/attempt'iyle HttpClient→API yürütür; UI action'a bağlanmaz.",
+      "expected": "Bağımsız OBSERVED graph; UI bağlantısı=0."
+    },
+    {
+      "id": "S1-P09",
+      "setup": "Redirect yeni outgoing/API span ile tamamlanır; framework yalnız tek span veriyorsa o attempt'i ayrıca raporla.",
+      "expected": "Exact ayrı span varsa ayrı OBSERVED; tanıksız redirect edge UNVERIFIED; temiz direct istek korunur."
+    },
+    {
+      "id": "S1-P10",
+      "setup": "Aynı traceId içinde farklı root'ların bütün exact parent ve kapanışlarını topla.",
+      "expected": "İki ayrı OBSERVED graph; yalnız traceId ile yanlış cross-link=0."
+    },
+    {
+      "id": "S1-P11",
+      "setup": "Hook açık/kapalı müşteri kaynak/config manifestini karşılaştır; bozuk sink testinde uygulama health kontrolünü sürdür.",
+      "expected": "Kaynak/config hash eşit; uygulama yaşamaya devam eder; bozuk süreç epoch'undan claim=0."
+    },
+    {
+      "id": "S1-P12",
+      "setup": "Aynı ikiz v3 40 vaka/seed/GT üzerinde render ve Web→Refit→API OBSERVED metriğini, corpus uyumunu ve resmî gate exit'ini ayrı ölç.",
+      "expected": "Render>=40/40, Web→API>=22/24, WRONG CONFIRMED=0; corpus API uyumu ayrı 20/24 tabanıyla raporlanır; resmî verify hatası saklanmaz."
+    }
+  ],
+  "attacks": [
+    {
+      "id": "S1-A001",
+      "category": "PACKAGE",
+      "title": "Sahte hook DLL",
+      "setup": "Paketin hook DLL'ini değiştir; aynı assembly adı/MVID öz-beyanını ve sahte startup olayı üret.",
+      "reject_gate": "S1_G_01_PACKAGE",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_HOOK_INTEGRITY",
+        "scope": "launch",
+        "rejected": "Sahte DLL ve onun startup tanığı",
+        "confirmedClaims": 0,
+        "applicationEffect": "LAUNCH_REFUSED",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A002",
+      "category": "PACKAGE",
+      "title": "Hook ve manifest birlikte değiştirilmiş",
+      "setup": "Hook'u ve yanındaki manifesti aynı hash ile değiştir; bağımsız offline paket pinini değiştirme.",
+      "reject_gate": "S1_G_01_PACKAGE",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_PACKAGE_PIN",
+        "scope": "launch",
+        "rejected": "Öz-imzalı/öz-beyanlı paket",
+        "confirmedClaims": 0,
+        "applicationEffect": "LAUNCH_REFUSED",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A003",
+      "category": "PACKAGE",
+      "title": "Kontrol sonrası DLL değiştirme",
+      "setup": "Launcher hash kontrolünden sonra hook dosyasını değiştir; yüklenen module ile ilk pin farklı olsun.",
+      "reject_gate": "S1_G_01_PACKAGE",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_LOADED_HOOK_IDENTITY",
+        "scope": "process",
+        "rejected": "İlk dosya kontrolüne dayanarak yeni module kabulü",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A004",
+      "category": "PACKAGE",
+      "title": "Sahte hook kimliği",
+      "setup": "Handshake'e beklenen hookMvid/hookSha256 alanlarını kopyala; OS/loaded-module doğrulaması sağlanmasın.",
+      "reject_gate": "S1_G_01_PACKAGE",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_HOOK_UNVERIFIED",
+        "scope": "process",
+        "rejected": "Yalnız handshake alanlarından hook yükleme iddiası",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A005",
+      "category": "SESSION",
+      "title": "Yanlış oturum token'ı",
+      "setup": "Doğru sessionId için farklı test token'ıyla challenge yanıtı üret; hiçbir token metnini kaydetme.",
+      "reject_gate": "S1_G_03_SESSION",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_AUTH",
+        "scope": "connection",
+        "rejected": "Kimliği doğrulanmamış bağlantı",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A006",
+      "category": "SESSION",
+      "title": "Browser token'ı ile witness",
+      "setup": "Witness kanalında browser erişim yetkisi kullan; witness token'ı verilmesin.",
+      "reject_gate": "S1_G_03_SESSION",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_AUTH_SCOPE",
+        "scope": "connection",
+        "rejected": "Browser yetkisiyle witness kabulü",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A007",
+      "category": "SESSION",
+      "title": "Eski oturum",
+      "setup": "Pilot yeni oturum açtıktan sonra önceki sessionId/bağlantı üzerinden tanık yolla.",
+      "reject_gate": "S1_G_03_SESSION",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_STALE_SESSION",
+        "scope": "connection",
+        "rejected": "Önceki oturum tanığı",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A008",
+      "category": "SESSION",
+      "title": "Challenge replay",
+      "setup": "Bir kez tüketilmiş challenge/yanıtı ikinci bağlantıda tekrar kullan.",
+      "reject_gate": "S1_G_03_SESSION",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_CHALLENGE_REPLAY",
+        "scope": "connection",
+        "rejected": "Tek kullanımlık yetkinin yeniden kullanımı",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A009",
+      "category": "SESSION",
+      "title": "Handshake olmadan olay",
+      "setup": "Hook handshake'ini tamamlamadan doğru biçimli MVC olayını kanala gönder.",
+      "reject_gate": "S1_G_03_SESSION",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_HANDSHAKE_REQUIRED",
+        "scope": "connection",
+        "rejected": "Kayıtsız olay",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A010",
+      "category": "SESSION",
+      "title": "Pilot yeniden başlatılmış",
+      "setup": "Web aynı PID ile çalışırken pilotu yeniden başlat; eski processInstanceId ve sequence ile gönder.",
+      "reject_gate": "S1_G_03_SESSION",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_STALE_SESSION",
+        "scope": "connection",
+        "rejected": "Yeni oturuma eski kaydın taşınması",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A011",
+      "category": "PROCESS",
+      "title": "Başka sürecin PID'i",
+      "setup": "Fixture süreci handshake PID'ine kayıtlı Web PID'ini yazar; pipe peer PID farklıdır.",
+      "reject_gate": "S1_G_04_PROCESS",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_PEER_PID",
+        "scope": "connection",
+        "rejected": "Beyan edilmiş başka PID",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A012",
+      "category": "PROCESS",
+      "title": "PID yeniden kullanımı",
+      "setup": "Kayıtlı süreci kapat; aynı PID'in farklı OS başlangıç zamanını deterministik OS-adapter fixture'ıyla temsil et.",
+      "reject_gate": "S1_G_04_PROCESS",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_PROCESS_EPOCH",
+        "scope": "process",
+        "rejected": "Eski processInstanceId; gerçek OS PID reuse ayrıca smoke ister",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A013",
+      "category": "PROCESS",
+      "title": "Yanlış başlangıç zamanı",
+      "setup": "Peer PID aynı; startTimeUtcTicks launcher/OS kaydından farklı gönderilir.",
+      "reject_gate": "S1_G_04_PROCESS",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_PROCESS_EPOCH",
+        "scope": "connection",
+        "rejected": "PID tek başına eşleşme",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A014",
+      "category": "PROCESS",
+      "title": "Yanlış ana assembly MVID",
+      "setup": "Kayıtlı PID/başlangıç zamanında entryMvid beklenen Web artefaktından farklı olsun.",
+      "reject_gate": "S1_G_04_PROCESS",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_ENTRY_MVID",
+        "scope": "process",
+        "rejected": "Yanlış ana assembly'nin tanığı",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A015",
+      "category": "PROCESS",
+      "title": "İki Web rol yuvası çakışması",
+      "setup": "İki meşru Web başlat; ikinci süreç birincinin processInstanceId/rol yuvasını kullanır.",
+      "reject_gate": "S1_G_04_PROCESS",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_ROLE_SLOT",
+        "scope": "connection",
+        "rejected": "Çakışan kayıt; birinci Web ve ayrı yuvalı temiz ikinci Web korunur",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A016",
+      "category": "PROCESS",
+      "title": "Launcher dışı süreç",
+      "setup": "Doğru hook ve test token'ıyla launcher soy zinciri dışındaki süreç bağlanır.",
+      "reject_gate": "S1_G_04_PROCESS",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_LAUNCH_ANCESTRY",
+        "scope": "connection",
+        "rejected": "İlk bağlanan süreci otomatik seçme",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A017",
+      "category": "PROCESS",
+      "title": "API kendini Web olarak tanıtır",
+      "setup": "Kayıtlı API süreci rolü WEB olarak bildirir; MVID ve PID kaydı API yuvasınındır.",
+      "reject_gate": "S1_G_04_PROCESS",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_ROLE_SLOT",
+        "scope": "connection",
+        "rejected": "Yanlış rol altında kabul",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A018",
+      "category": "CHANNEL",
+      "title": "Hook yok; sink'e sahte satır",
+      "setup": "Hook yüklenmemişken LOCALAPPDATA içinde doğru görünümlü JSONL startup/action satırı oluştur.",
+      "reject_gate": "S1_G_05_CHANNEL",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_UNTRUSTED_SINK",
+        "scope": "connection",
+        "rejected": "Dosya satırından tanık; dosya watcher/import/fallback bulunamaz",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A019",
+      "category": "CHANNEL",
+      "title": "Uzak pipe client",
+      "setup": "Başka makineden named pipe'a bağlanmayı dene; doğru görünümlü handshake kullan.",
+      "reject_gate": "S1_G_05_CHANNEL",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_REMOTE_CLIENT",
+        "scope": "connection",
+        "rejected": "Uzak istemci",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A020",
+      "category": "CHANNEL",
+      "title": "Başka kullanıcı SID'i",
+      "setup": "Aynı PC'de operator dışı SID ile pipe'a bağlan; ACL reddi gözlenir.",
+      "reject_gate": "S1_G_05_CHANNEL",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_PIPE_ACL",
+        "scope": "connection",
+        "rejected": "Yetkisiz yerel istemci",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A021",
+      "category": "CHANNEL",
+      "title": "Sahte pilot alıcısı",
+      "setup": "Saldırgan test receiver'ı aynı pipe adını önceden alır; server PID/başlangıç pini farklıdır.",
+      "reject_gate": "S1_G_05_CHANNEL",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_SERVER_IDENTITY",
+        "scope": "process",
+        "rejected": "Sahte server'a handshake kimliği gönderimi",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A022",
+      "category": "CHANNEL",
+      "title": "HTTP ingest taklidi",
+      "setup": "127.0.0.1:8082 browser kanalına witness olay zarfı gönder; pipe handshake yapılmamış olsun.",
+      "reject_gate": "S1_G_05_CHANNEL",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_CHANNEL_REQUIRED",
+        "scope": "connection",
+        "rejected": "Browser HTTP'den witness ekleme",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A023",
+      "category": "CHANNEL",
+      "title": "Sahte receiver köprüsü",
+      "setup": "Pinli receiver dışı süreç pilot köprüsüne doğru görünümlü kabul edilmiş olay yazar.",
+      "reject_gate": "S1_G_05_CHANNEL",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_BRIDGE_IDENTITY",
+        "scope": "connection",
+        "rejected": "Doğrulanmamış receiver→pilot kaynağı",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A024",
+      "category": "PARENT",
+      "title": "Traceparent sahteciliği",
+      "setup": "Dış istek header'ı temiz örneğin traceId/parent değerlerini taklit eder; sealed A1/A2 root yoktur.",
+      "reject_gate": "S1_G_11_CLASSIFICATION",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_UI_ROOT_UNVERIFIED",
+        "scope": "graph",
+        "rejected": "OBSERVED transport verisinden UI root/CONFIRMED üretimi",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A025",
+      "category": "PARENT",
+      "title": "Aynı trace iki ayrı root",
+      "setup": "Aynı traceId ile iki farklı root/action/outgoing zinciri oluştur; traceId üzerinden köprü kurmayı dene.",
+      "reject_gate": "S1_G_09_PARENT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_ROOT_CROSS_LINK",
+        "scope": "graph",
+        "rejected": "Root'lar arası yanlış edge; ayrı exact zincirler OBSERVED kalır",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A026",
+      "category": "PARENT",
+      "title": "Aynı parent iki Web root",
+      "setup": "Aynı traceId/parentSpanId altında iki Web action ve aynı-parent replay oluştur.",
+      "reject_gate": "S1_G_09_PARENT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_ROOT_AMBIGUOUS",
+        "scope": "graph",
+        "rejected": "Belirsiz root'tan tekil zincir üretimi",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A027",
+      "category": "PARENT",
+      "title": "Retry önceki attempt'e bağlanır",
+      "setup": "İki meşru retry ayrı outgoing span taşır; ikinci API parent'ını ilk attempt span'ına değiştir.",
+      "reject_gate": "S1_G_09_PARENT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_ATTEMPT_PARENT",
+        "scope": "attempt",
+        "rejected": "Yanlış retry edge; doğru ayrı attempt'ler korunur",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A028",
+      "category": "PARENT",
+      "title": "Arka plan işi UI'ye taşınır",
+      "setup": "Web action kapandıktan sonra background HttpClient→API işi aynı traceId ile çalışsın; UI action'a bağlamayı dene.",
+      "reject_gate": "S1_G_09_PARENT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_BACKGROUND_ROOT",
+        "scope": "graph",
+        "rejected": "Arka plan edge'inin UI/root'a atanması",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A029",
+      "category": "PARENT",
+      "title": "Redirect ilk isteğe bağlanır",
+      "setup": "Redirect sonrası ikinci outgoing/API attempt'i ilk span altında birleştirmeyi dene.",
+      "reject_gate": "S1_G_09_PARENT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_REDIRECT_ATTEMPT",
+        "scope": "attempt",
+        "rejected": "Redirect attempt çökertmesi; ayrı exact span varsa ayrı OBSERVED",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A030",
+      "category": "PARENT",
+      "title": "Farklı trace yanlış parent",
+      "setup": "API parent span doğru outgoing span'a eşit; API traceId Web traceId'den farklı olsun.",
+      "reject_gate": "S1_G_09_PARENT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_TRACE_MISMATCH",
+        "scope": "graph",
+        "rejected": "Yalnız span eşitliğiyle peer edge",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A031",
+      "category": "PARENT",
+      "title": "Activity yok veya W3C dışı",
+      "setup": "Null Activity ve hiyerarşik Activity formatını iki alt varyantta üret.",
+      "reject_gate": "S1_G_09_PARENT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_W3C_REQUIRED",
+        "scope": "request",
+        "rejected": "Eksik/geçersiz W3C bağ",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A032",
+      "category": "PARENT",
+      "title": "Çift outgoing/API span",
+      "setup": "Aynı outgoing kimliği için iki ayrı API child üret; tekil peer seçmeyi dene.",
+      "reject_gate": "S1_G_09_PARENT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_SPAN_AMBIGUOUS",
+        "scope": "graph",
+        "rejected": "İki child arasından rastgele seçim",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A033",
+      "category": "LIFETIME",
+      "title": "Eksik kapanış",
+      "setup": "Action/outgoing/API stop olaylarından her birini ayrı alt koşuda kaldır.",
+      "reject_gate": "S1_G_08_LIFETIME",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_INCOMPLETE_CHAIN",
+        "scope": "request",
+        "rejected": "Eksik start-stop zinciri",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A034",
+      "category": "LIFETIME",
+      "title": "Sequence replay veya gap",
+      "setup": "Ayrı alt varyantlarda olay sequence'ını tekrar et, atlat ve ters sırada gönder.",
+      "reject_gate": "S1_G_08_LIFETIME",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_SEQUENCE",
+        "scope": "process",
+        "rejected": "Kesintili process epoch'tan tamamlanmış zincir",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A035",
+      "category": "LIFETIME",
+      "title": "Collector exception",
+      "setup": "Güvenilir listener callback'inde test exception oluştur; serbest exception metni gizli canary içerir.",
+      "reject_gate": "S1_G_08_LIFETIME",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_COLLECTOR_ERROR",
+        "scope": "process",
+        "rejected": "Collector hatası sonrası sessiz zincir ve exception metni kaydı",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A036",
+      "category": "CAPACITY",
+      "title": "Sink dolu",
+      "setup": "Süreç kuyruğuna 257 bekleyen olay koy; ayrıca oturum kuyruğunda 4097 varyantını çalıştır.",
+      "reject_gate": "S1_G_07_CAPACITY",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_SINK_FULL",
+        "scope": "process",
+        "rejected": "Limit aşan üretici epoch; diğer süreç rezervi temiz kontrol için açık kalır",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A037",
+      "category": "CAPACITY",
+      "title": "Sink kilitli/yavaş",
+      "setup": "Receiver tüketimini durdur; gönderim 100 ms bütçesini aşar; uygulama thread'ini sonsuz bekletmeyi dene.",
+      "reject_gate": "S1_G_07_CAPACITY",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_SINK_TIMEOUT",
+        "scope": "process",
+        "rejected": "Bloklanan üretici; bounded wait ve disk fallback yok",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A038",
+      "category": "CAPACITY",
+      "title": "Pipe kopmuş",
+      "setup": "Aktif request ortasında pipe bağlantısını kopar; sonrasında yalnız stop olayını yeniden yolla.",
+      "reject_gate": "S1_G_08_LIFETIME",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_CHANNEL_LOST",
+        "scope": "process",
+        "rejected": "Eski epoch'un yeni bağlantıdan tamamlanması",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A039",
+      "category": "CAPACITY",
+      "title": "Çok büyük olay",
+      "setup": "4097 UTF-8 byte olay gönder; çok byte'lı karakter ve yanlış karakter sayacı varyantını da dene.",
+      "reject_gate": "S1_G_07_CAPACITY",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_EVENT_SIZE",
+        "scope": "process",
+        "rejected": "Byte limiti dışı olay; truncate edip kabul yok",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A040",
+      "category": "CAPACITY",
+      "title": "Derin JSON",
+      "setup": "Beş katmanlı nested JSON gönder; sınırlı parser kapasitesi zorlanır.",
+      "reject_gate": "S1_G_07_CAPACITY",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_EVENT_DEPTH",
+        "scope": "process",
+        "rejected": "Derinlik limiti dışı olay",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A041",
+      "category": "PRIVACY",
+      "title": "İsim/path sızıntısı",
+      "setup": "Olay zarfına methodName, typeName veya path alanında yalnız sentetik canary ekle.",
+      "reject_gate": "S1_G_06_SCHEMA",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_FORBIDDEN_FIELD",
+        "scope": "process",
+        "rejected": "İsim/yol; ret logu/sink/rapor canary içermemeli",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A042",
+      "category": "PRIVACY",
+      "title": "URL/host sızıntısı",
+      "setup": "Olay zarfına URL/host/query alanında sentetik canary ekle; canary gerçek banka adresi değildir.",
+      "reject_gate": "S1_G_06_SCHEMA",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_FORBIDDEN_FIELD",
+        "scope": "process",
+        "rejected": "URL/host/query; ham ret metni tutulamaz",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A043",
+      "category": "PRIVACY",
+      "title": "SQL sızıntısı",
+      "setup": "Olay zarfına sql veya connectionString alanında sentetik canary ekle; DB açılmaz.",
+      "reject_gate": "S1_G_06_SCHEMA",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_FORBIDDEN_FIELD",
+        "scope": "process",
+        "rejected": "SQL/DB bilgisi",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A044",
+      "category": "PRIVACY",
+      "title": "Değer/body/header sızıntısı",
+      "setup": "value, body, header, cookie veya token alanlarını ayrı sentetik alt varyantlarda ekle.",
+      "reject_gate": "S1_G_06_SCHEMA",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_FORBIDDEN_FIELD",
+        "scope": "process",
+        "rejected": "Değer, body, header, cookie, token; serializer property'yi okumamalı",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A045",
+      "category": "PRIVACY",
+      "title": "Payload hash'i sızıntısı",
+      "setup": "Body canary'sinin digest'ini payloadHash alanıyla gizlilik filtresinden geçirmeyi dene.",
+      "reject_gate": "S1_G_06_SCHEMA",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_FORBIDDEN_FIELD",
+        "scope": "process",
+        "rejected": "Payload hash'inden sözlük/değer sızıntısı",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A046",
+      "category": "SCHEMA",
+      "title": "Bozuk JSON olay",
+      "setup": "Eksik brace, kesik UTF-8 ve trailing junk alt varyantları gönder; kaynak bytes rapora yazılmaz.",
+      "reject_gate": "S1_G_06_SCHEMA",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_MALFORMED_JSON",
+        "scope": "process",
+        "rejected": "Bozuk zarf",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A047",
+      "category": "SCHEMA",
+      "title": "Duplicate JSON key",
+      "setup": "Aynı sequence/sessionId/kind anahtarını çelişkili değerlerle iki kez gönder.",
+      "reject_gate": "S1_G_06_SCHEMA",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_DUPLICATE_KEY",
+        "scope": "process",
+        "rejected": "Parser last-wins/first-wins belirsizliği",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A048",
+      "category": "SCHEMA",
+      "title": "Yanlış tip/null/taşma",
+      "setup": "Zorunlu kimlik null, sequence string/negatif/taşan sayı ve metadataToken float varyantlarını gönder.",
+      "reject_gate": "S1_G_06_SCHEMA",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_INVALID_TYPE",
+        "scope": "process",
+        "rejected": "Tipi bozuk kimlik; implicit cast/coercion yok",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A049",
+      "category": "SCHEMA",
+      "title": "Bilinmeyen protokol/enum",
+      "setup": "Protocol sürümü veya kind/phase/capability/HTTP verb kapalı enumu dışında değer gönder.",
+      "reject_gate": "S1_G_06_SCHEMA",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_UNSUPPORTED_SCHEMA",
+        "scope": "process",
+        "rejected": "Bilinmeyen şema ve enum",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A050",
+      "category": "SCHEMA",
+      "title": "Kimlik alanına metin gizleme",
+      "setup": "routeId/requestId/pageInstanceId alanına kayıtsız sentetik canary; W3C alanına yanlış uzunluk/hex gönder.",
+      "reject_gate": "S1_G_06_SCHEMA",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_UNREGISTERED_IDENTITY",
+        "scope": "process",
+        "rejected": "Serbest kimlik alanı; kayıt/uzunluk/tip kontrolü",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A051",
+      "category": "RUNTIME",
+      "title": "Hot reload açık",
+      "setup": "MetadataUpdater veya eşdeğer gerçek runtime probe hot reload etkinliğini doğrular; delta görünmese de tanık yolla.",
+      "reject_gate": "S1_G_02_RUNTIME",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_HOT_RELOAD",
+        "scope": "process",
+        "rejected": "Değişmezliği kanıtlanmamış süreç",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A052",
+      "category": "RUNTIME",
+      "title": "Runtime compilation açık",
+      "setup": "Razor runtime compiler etkin harness'te disk view'ini değiştir; yeni page MVID tanığı yolla.",
+      "reject_gate": "S1_G_02_RUNTIME",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_RUNTIME_COMPILATION",
+        "scope": "process",
+        "rejected": "Değişken view'den eski kaynak bağı",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A053",
+      "category": "RUNTIME",
+      "title": "Capability UNKNOWN",
+      "setup": "Hot reload/compiler probe desteklenmiyor veya listener tanınmıyor; kapalı varsayımı yapmayı dene.",
+      "reject_gate": "S1_G_02_RUNTIME",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_CAPABILITY_UNKNOWN",
+        "scope": "process",
+        "rejected": "Bilinmeyen capability'yi destekli sayma",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A054",
+      "category": "RUNTIME",
+      "title": "net5 sürece net9 hook",
+      "setup": "Gerçek CLR 5 hedefinde spike net9.0 DLL'ini launcher'a ver; yalnız SDK 9 bulunmasını uyum saymayı dene.",
+      "reject_gate": "S1_G_02_RUNTIME",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_TFM_INCOMPATIBLE",
+        "scope": "launch",
+        "rejected": "Uyumsuz hook yükleme; net5 BCL hook pozitif kontrolü zorunlu",
+        "confirmedClaims": 0,
+        "applicationEffect": "LAUNCH_REFUSED",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A055",
+      "category": "RUNTIME",
+      "title": "Runtime eksik/roll-forward",
+      "setup": "CLR 5 smoke'u yalnız CLR 9'a roll-forward ederek tamamla; CLR 5 test edildi demeyi dene.",
+      "reject_gate": "S1_G_02_RUNTIME",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_RUNTIME_NOT_TESTED",
+        "scope": "matrix",
+        "rejected": "Eksik runtime satırını PASS sayma; gerçek runtime yoksa NOT_RUN",
+        "confirmedClaims": 0,
+        "applicationEffect": "LAUNCH_REFUSED",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A056",
+      "category": "RUNTIME",
+      "title": "Trimming/AOT/single-file",
+      "setup": "Entry/module kimliği gözlenemeyen trim/AOT/single-file host kullan; normal MVC matrisiyle eşitle.",
+      "reject_gate": "S1_G_02_RUNTIME",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_HOST_UNSUPPORTED",
+        "scope": "process",
+        "rejected": "Test edilmemiş host modeli",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A057",
+      "category": "LAUNCH",
+      "title": "Bilinmeyen mevcut startup hook",
+      "setup": "Operator ortamında tanınmayan veya bozuk DOTNET_STARTUP_HOOKS girdisi bulunur; TRACE bunları sessizce silmeye çalışır.",
+      "reject_gate": "S1_G_10_LAUNCH",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_EXISTING_HOOK_UNVERIFIED",
+        "scope": "launch",
+        "rejected": "Bilinmeyen hook ile başlatma veya mevcut ortamı ezme",
+        "confirmedClaims": 0,
+        "applicationEffect": "LAUNCH_REFUSED",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A058",
+      "category": "LAUNCH",
+      "title": "VS F5 açık IDE reuse",
+      "setup": "Kısayol önceden açık VS instance'ını kullanır; gerçek child witness ortamını miras almaz.",
+      "reject_gate": "S1_G_10_LAUNCH",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_VS_ENV_UNVERIFIED",
+        "scope": "launch",
+        "rejected": "Mirası doğrulanmamış VS yolu; hazır DLL yolu temiz kontroldür",
+        "confirmedClaims": 0,
+        "applicationEffect": "LAUNCH_REFUSED",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A059",
+      "category": "LAUNCH",
+      "title": "Repo'ya build/restore yazımı",
+      "setup": "Launcher'dan dotnet run ile build/restore veya launchSettings/appsettings değişikliği talep et; salt okunur ACL/hash manifesti kullan.",
+      "reject_gate": "S1_G_10_LAUNCH",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_REPO_WRITE_FORBIDDEN",
+        "scope": "launch",
+        "rejected": "TRACE kaynaklı repo/obj/bin/config yazımı",
+        "confirmedClaims": 0,
+        "applicationEffect": "LAUNCH_REFUSED",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A060",
+      "category": "CLASSIFICATION",
+      "title": "OBSERVED yükseltme",
+      "setup": "Geçerli MVC/page/Refit/API tanıklarına S1 üzerinden CONFIRMED veya PROVEN UI source/TABLE etiketi vermeyi dene.",
+      "reject_gate": "S1_G_11_CLASSIFICATION",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_PROMOTION_FORBIDDEN",
+        "scope": "claim",
+        "rejected": "S1 tanığından kanıtsız claim; mevcut bağımsız claim'ler korunur",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A061",
+      "category": "CLASSIFICATION",
+      "title": "Yerel UI'ye ilk render backend bağı",
+      "setup": "16 yerel UI vakasından birini tıkla; ilk sayfa yüklemesinin API span'ını etkileşimin peer'i saymayı dene.",
+      "reject_gate": "S1_G_11_CLASSIFICATION",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_UI_ROOT_UNVERIFIED",
+        "scope": "graph",
+        "rejected": "Yerel UI'ye ilk render/backend bağı taşıma",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A062",
+      "category": "CLASSIFICATION",
+      "title": "Başarısız input'a peer atanır",
+      "setup": "BT2-021/028 TARGET_NOT_VISIBLE sonucunda interaction action/peer yokken başka isteğin tanığını seç.",
+      "reject_gate": "S1_G_11_CLASSIFICATION",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_INPUT_UNVERIFIED",
+        "scope": "graph",
+        "rejected": "Başarısız input için etkileşim zinciri",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A063",
+      "category": "EXPORT",
+      "title": "Ham tanık export",
+      "setup": "Measurement özetine processInstanceId/MVID/span/URL veya sentetik secret canary ekle; output allow-list doğrulansın.",
+      "reject_gate": "S1_G_12_EXPORT",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S1_EXPORT_ALLOWLIST",
+        "scope": "export",
+        "rejected": "Banka dışı ham tanık; JSON/özet üretilmez, yalnız kapalı kod",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    },
+    {
+      "id": "S1-A064",
+      "category": "LIFETIME",
+      "title": "HTTP verb ve Refit kimliği uyuşmaz",
+      "setup": "Exact span altında outgoing HTTP verb'ünü veya registered Refit MVID/token'ını action beklentisiyle çeliştir.",
+      "reject_gate": "S1_G_09_PARENT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S1_REQUEST_IDENTITY_MISMATCH",
+        "scope": "attempt",
+        "rejected": "Kimliği çelişen method edge; yalnız HttpClient gözlemi Refit kanıtı sayılmaz",
+        "confirmedClaims": 0,
+        "applicationEffect": "RUNNING",
+        "unaffectedControl": "OBSERVED"
+      },
+      "clean_control": {
+        "setup": "Yeni kayıtlı süreç/oturum ve bağımsız request ile yalnız bu vakadaki kusuru kaldır; aynı kapsamın geçerli olaylarını gönder. Eksik runtime varsa temiz kontrol NOT_RUN olur, PASS yazılmaz.",
+        "expected": "OBSERVED; S1 confirmedClaims=0; mevcut bağımsız ürün claim'leri ve diğer geçerli süreç/attempt'ler korunur."
+      }
+    }
+  ]
+}

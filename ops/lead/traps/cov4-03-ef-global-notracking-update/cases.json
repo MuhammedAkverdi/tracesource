@@ -1,0 +1,8 @@
+[
+  {
+    "id": "c_notrack_update",
+    "page": "/Home/Index",
+    "selector": "#b_upd_notrack",
+    "interaction": "submit"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cont4_01_partial_this",
+    "page": "/Home",
+    "selector": "#btn-submit",
+    "interaction": "click"
+  }
+]

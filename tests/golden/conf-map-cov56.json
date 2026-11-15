@@ -1,0 +1,150 @@
+{
+  "package": "conf-map-cov56",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "442fecb715d4eae9c643ac158b89e8d2068db82ba2e6580a0ac5fb193766fc27",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "R48-api",
+      "input": {
+        "page": "/api/read",
+        "selector": "GET /api/read",
+        "interaction": "http"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /api/read",
+          "route": "/api/read",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "ReadController.Read()",
+          "route": "/api/read",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "HesapServisi.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_6",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "HesapRepository.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_12",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0,
+          "reasons": [
+            "REPOSITORY_DATA_ACCESS_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "TABLE_UNRESOLVED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R48-web",
+      "input": {
+        "page": "/web/read",
+        "selector": "GET /web/read",
+        "interaction": "http"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /web/read",
+          "route": "/web/read",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "ReadController.Read()",
+          "route": "/web/read",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "HesapServisi.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_6",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        }
+      ]
+    }
+  ]
+}

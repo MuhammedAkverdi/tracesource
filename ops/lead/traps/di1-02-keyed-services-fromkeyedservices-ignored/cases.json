@@ -1,0 +1,8 @@
+[
+  {
+    "id": "di1_02_keyed_services",
+    "page": "/Store",
+    "selector": "#btn-fetch",
+    "interaction": "click"
+  }
+]

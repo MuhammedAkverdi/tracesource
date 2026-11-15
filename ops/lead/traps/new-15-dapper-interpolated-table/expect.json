@@ -1,0 +1,12 @@
+{
+  "trapId": "new-15-dapper-interpolated-table",
+  "description": "Interpolated dynamic partition table cannot be resolved statically with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "Transactions_"
+  ],
+  "forbiddenOperations": []
+}

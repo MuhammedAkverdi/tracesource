@@ -1,0 +1,8 @@
+[
+  {
+    "id": "c_notmapped_update",
+    "page": "/Home/Index",
+    "selector": "#b_update",
+    "interaction": "submit"
+  }
+]

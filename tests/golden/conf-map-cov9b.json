@@ -1,0 +1,139 @@
+{
+  "package": "conf-map-cov9b",
+  "mode": "confidence-mapper",
+  "families": [
+    "RAZOR/UI"
+  ],
+  "fixtureHash": "bf135245671f29b9c4962ed9d7c7d6bc6028ed336e25eb9e496f3f0e6f9bf702",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "G3-006",
+      "input": {
+        "page": "/Abone/Detay/5",
+        "selector": "a[href^='/sayac-okuma-detay/']",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.94,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.965,
+          "symbol": "a a[href^='/sayac-okuma-detay/']",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /sayac-okuma-detay/{id}",
+          "route": "/sayac-okuma-detay/{id}",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "RAZOR_ROUTE_TEMPLATE_UNIQUE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "AboneController.SayacOkumaDetay(int id)",
+          "route": "/sayac-okuma-detay/{id}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G3-012",
+      "input": {
+        "page": "/Abone/Detay/5",
+        "selector": "form#form-abone-guncelle",
+        "interaction": "submit"
+      },
+      "chainConfidence": 0.94,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "form form#form-abone-guncelle",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /Abone/Guncelle",
+          "route": "/Abone/Guncelle",
+          "reasons": [
+            "LITERAL_ROUTE",
+            "NATIVE_FORM_SUBMIT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "AboneController.Guncelle()",
+          "route": "/Abone/Guncelle",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G3-014",
+      "input": {
+        "page": "/Abone/Detay/5",
+        "selector": "button#btn-sayac-sil",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button button#btn-sayac-sil",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "onclick",
+          "reasons": [
+            "INLINE_EVENT"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "alert(...)",
+          "reasons": [
+            "LOCAL_EFFECT_EXPRESSION"
+          ]
+        }
+      ]
+    }
+  ]
+}

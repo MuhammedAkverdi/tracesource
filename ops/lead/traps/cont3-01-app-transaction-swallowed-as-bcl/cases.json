@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cont3_01_tx_swallowed",
+    "page": "/Tx",
+    "selector": "#btn-submit",
+    "interaction": "click"
+  }
+]

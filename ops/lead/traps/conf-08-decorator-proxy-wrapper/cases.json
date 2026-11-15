@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_08_decorator_proxy",
+    "page": "/orders",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

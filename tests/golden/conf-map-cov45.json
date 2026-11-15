@@ -1,0 +1,31 @@
+{
+  "package": "conf-map-cov45",
+  "mode": "catalog-only",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "bdf71656c995795f425cd418ef689783fa96ef8668ec5b66ce7d0da0c5464cab",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "conf-map-cov45-catalog",
+      "input": {
+        "page": "/",
+        "selector": "GET /",
+        "interaction": "http"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0,
+          "reasons": [
+            "ROUTE_UNRESOLVED"
+          ]
+        }
+      ]
+    }
+  ]
+}

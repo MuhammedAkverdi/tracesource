@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_09_ajax_beginform_duplicate_id",
+    "page": "/invoices",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

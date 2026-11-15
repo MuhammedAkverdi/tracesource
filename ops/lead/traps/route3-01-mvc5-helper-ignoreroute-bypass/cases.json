@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route3_01_ignoreroute_helper",
+    "page": "/Home/Index",
+    "selector": "#link",
+    "interaction": "click"
+  }
+]

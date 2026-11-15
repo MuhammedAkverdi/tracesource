@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route7_01_appsettings_urls_override_launchsettings",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

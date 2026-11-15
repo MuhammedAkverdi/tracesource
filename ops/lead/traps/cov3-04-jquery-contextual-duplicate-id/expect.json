@@ -1,0 +1,15 @@
+{
+  "trapId": "cov3-04-jquery-contextual-duplicate-id",
+  "description": "Contextual jQuery selector ($('#target', this)) with duplicate ID in view must not produce high confidence local effect",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "ACTION",
+      "symbol": "$().hide(...)"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

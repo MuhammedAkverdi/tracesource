@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_08_webapi_route_override_tilde",
+    "page": "/billing",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

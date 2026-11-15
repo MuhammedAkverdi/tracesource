@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+    <div id="app">
+      <div id="header">
+        <div class="header-title">TRACE</div>
+        <div id="header-status">NO_SELECTION</div>
+        <button id="next-interaction-btn">TRACE NEXT INTERACTION</button>
+        <button id="refresh-btn">Refresh $0</button> <button id="lock-btn" class="hidden">Lock</button>
+      </div>
+      <div id="meta" class="hidden">
+        <div>Selected element: <span id="meta-tag"></span></div>
+        <div>Trace ID: <span id="meta-id"></span></div>
+        <div>Commit: <span id="meta-commit"></span></div>
+      </div>
+      <div id="auth-view" class="hidden">
+        <div>TRACE access token required.</div>
+        <input type="password" id="token-input" placeholder="64-char hex token">
+        <button id="unlock-btn">Unlock TRACE</button>
+      </div>
+      <div id="content">
+        <div id="message">Select an element to view trace evidence.</div>
+        <div id="graph" class="hidden"></div>
+      </div>
+    </div>
+    <script type="module" src="./panel.js"></script>
+</body>
+</html>
+

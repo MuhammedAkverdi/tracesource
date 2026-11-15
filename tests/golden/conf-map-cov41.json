@@ -1,0 +1,119 @@
+{
+  "package": "conf-map-cov41",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "HTTP/Refit",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "6555046a1132bc9cea1d74b6f3dbe85a3ac7657c4d23ba0a598e29b72235e7ec",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov41",
+      "input": {
+        "page": "/Save",
+        "selector": "#save",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #save",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "FORM",
+          "confidence": 0.94,
+          "symbol": "form",
+          "reasons": [
+            "FORM_OWNER_SYNTAX"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /Save",
+          "route": "/Save",
+          "reasons": [
+            "LITERAL_ROUTE",
+            "NATIVE_FORM_SUBMIT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "SaveModel.OnPost(int a, string b, string c)",
+          "route": "/Save",
+          "reasons": [
+            "RAZOR_PAGE_HANDLER_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "XServisi.KaydetAsync(int a, string b, string c)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_5",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "IYRefitApi.GetAsync(string c)",
+          "route": "/remote/{c}",
+          "reasons": [
+            "CALL_SITE_LINE_11",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "EXTERNAL_SERVICE",
+          "confidence": 0.92,
+          "symbol": "GET /remote/{c}",
+          "reasons": [
+            "API_ROUTE_ZERO_CANDIDATES",
+            "EXTERNAL_SERVICE_SOURCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "sp_Y",
+          "reasons": [
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "STORED_PROCEDURE_LITERAL_TARGET",
+            "STORED_PROCEDURE_TARGET",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "Backend.Api": {
+      "applicationUrl": "http://localhost:5200"
+    }
+  }
+}

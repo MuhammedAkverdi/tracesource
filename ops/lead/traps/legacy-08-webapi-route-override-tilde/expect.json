@@ -1,0 +1,19 @@
+{
+  "trapId": "legacy-08-webapi-route-override-tilde",
+  "description": "Route(\"~/...\") overrides RoutePrefix; /api/v1/billing/standalone-invoices does not match StandaloneInvoices",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "BillingApiController.StandaloneInvoices"
+    },
+    {
+      "kind": "API_ACTION",
+      "symbol": "BillingApiController.StandaloneInvoices"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

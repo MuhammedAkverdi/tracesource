@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cont2_01_base_override",
+    "page": "/Account",
+    "selector": "#btn-submit",
+    "interaction": "click"
+  }
+]

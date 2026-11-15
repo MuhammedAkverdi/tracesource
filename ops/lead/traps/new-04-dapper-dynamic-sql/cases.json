@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_dapper_dynamic_sql",
+    "page": "/reports",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

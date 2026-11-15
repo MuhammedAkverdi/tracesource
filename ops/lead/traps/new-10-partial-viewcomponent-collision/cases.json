@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_partial_vc_collision",
+    "page": "/home",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cont2_03_using_static_file",
+    "page": "/Doc",
+    "selector": "#btn-audit",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cont1_03_alias_task",
+    "page": "/Job",
+    "selector": "#btn-job",
+    "interaction": "click"
+  }
+]

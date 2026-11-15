@@ -1,0 +1,163 @@
+{
+  "package": "conf-map-cov66b-audit-regression",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE"
+  ],
+  "fixtureHash": "26a3386edaefb280ec848f234d53aa97556e116d10a144b53a9f0d45e8d9d96b",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "neg1-two-services",
+      "input": {
+        "page": "/api/v1/sayaclar/1",
+        "selector": "GET /api/v1/sayaclar/{id}",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.88,
+          "symbol": "GET /api/v1/sayaclar/{id:int}",
+          "route": "/api/v1/sayaclar/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.65,
+          "symbol": "MapGet lambda",
+          "route": "/api/v1/sayaclar/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "MINIMAL_API_BINDING_UNVERIFIED",
+            "MINIMAL_API_LAMBDA_SOURCE",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.94,
+          "symbol": "KesintiServisi.GetSayacByIdAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_8",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SEMANTIC",
+            "DI_REGISTRATION_SYNTAX",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SYNTAX",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.94,
+          "symbol": "OtherService.DoOtherAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_9",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SEMANTIC",
+            "DI_REGISTRATION_SYNTAX",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SYNTAX",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neg6-request-delegate",
+      "input": {
+        "page": "/api/v1/sayaclar-rd/1",
+        "selector": "GET /api/v1/sayaclar-rd/{id}",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.88,
+          "symbol": "GET /api/v1/sayaclar-rd/{id:int}",
+          "route": "/api/v1/sayaclar-rd/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.65,
+          "symbol": "MapGet(handler)",
+          "route": "/api/v1/sayaclar-rd/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "MINIMAL_API_BINDING_UNVERIFIED",
+            "MINIMAL_API_LAMBDA_SOURCE",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "MINIMAL_HANDLER_CONTINUATION_UNRESOLVED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neg7-method-group-unverified",
+      "input": {
+        "page": "/api/v1/sayaclar-mg/1",
+        "selector": "GET /api/v1/sayaclar-mg/{id}",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.88,
+          "symbol": "GET /api/v1/sayaclar-mg/{id:int}",
+          "route": "/api/v1/sayaclar-mg/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.65,
+          "symbol": "MapGet(handler)",
+          "route": "/api/v1/sayaclar-mg/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "MINIMAL_API_BINDING_UNVERIFIED",
+            "MINIMAL_API_LAMBDA_SOURCE",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "MINIMAL_HANDLER_CONTINUATION_UNRESOLVED"
+          ]
+        }
+      ]
+    }
+  ]
+}

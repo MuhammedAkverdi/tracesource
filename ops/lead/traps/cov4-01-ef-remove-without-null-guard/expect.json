@@ -1,0 +1,9 @@
+{
+  "trapId": "cov4-01-ef-remove-without-null-guard",
+  "description": "Hakem 2026-10-19: FindAsync + Remove + SaveChanges proves DELETE ledger.Entries when the entity exists; a missing entity throws without changing the target table.",
+  "expectation": "high_confidence_allowed",
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

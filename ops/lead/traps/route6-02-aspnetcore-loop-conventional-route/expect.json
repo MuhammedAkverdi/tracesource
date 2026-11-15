@@ -1,0 +1,15 @@
+{
+  "trapId": "route6-02-aspnetcore-loop-conventional-route",
+  "description": "In ASP.NET Core, app.MapControllerRoute inside a loop statement registers a custom conventional route at runtime; however, because the registration is inside a loop, static analysis cannot deterministically guarantee unconditional registration and must fail closed (< 0.90 confidence). MapDefaultControllerRoute remains active for standard paths, but /custom-dead/TestAction cannot match default routing and relies solely on the loop route.",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "DeadController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

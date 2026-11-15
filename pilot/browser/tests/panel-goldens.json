@@ -1,0 +1,1650 @@
+{
+  "schemaVersion": "trace.browser.panel-goldens/1",
+  "cases": [
+    {
+      "name": "graph-exact-match",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [],
+          "interactionGraphs": [
+            {
+              "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+              "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+              "level": "TRACE_STOPPED",
+              "stopReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+              "nodes": [
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_ELEMENT",
+                  "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_SOURCE",
+                  "file": "src/payments/TransferForm.tsx",
+                  "line": 84,
+                  "column": 12
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "HTTP",
+                  "method": "POST",
+                  "pathname": "/api/v1/transfers",
+                  "repoId": "bank-web"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTRACT",
+                  "contractId": "transfers-v1",
+                  "operationSignature": "POST /api/v1/transfers"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTROLLER",
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8,
+                  "identity": "Bank.Api.TransfersController.Create",
+                  "repoId": "bank-api"
+                }
+              ],
+              "edges": [
+                {
+                  "type": "MAPS_TO",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "CALLS",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "BINDS_EXACT_CONTRACT",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "ROUTES_TO",
+                  "verificationState": "CONFIRMED"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "unknown",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "CONFIRMED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  MAPS_TO"
+          },
+          {
+            "kind": "node",
+            "type": "UI_SOURCE",
+            "state": "CONFIRMED",
+            "content": "src/payments/TransferForm.tsx:84:12"
+          },
+          {
+            "kind": "edge",
+            "text": "  CALLS"
+          },
+          {
+            "kind": "node",
+            "type": "HTTP",
+            "state": "CONFIRMED",
+            "content": "POST /api/v1/transfers"
+          },
+          {
+            "kind": "edge",
+            "text": "  BINDS_EXACT_CONTRACT"
+          },
+          {
+            "kind": "node",
+            "type": "CONTRACT",
+            "state": "CONFIRMED",
+            "content": "transfers-v1\nPOST /api/v1/transfers"
+          },
+          {
+            "kind": "edge",
+            "text": "  ROUTES_TO"
+          },
+          {
+            "kind": "node",
+            "type": "CONTROLLER",
+            "state": "CONFIRMED",
+            "content": "src/Api/TransfersController.cs:41:8\nBank.Api.TransfersController.Create"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "graph-all-node-types",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [],
+          "interactionGraphs": [
+            {
+              "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+              "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+              "level": "TRACE_STOPPED",
+              "stopReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+              "nodes": [
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_ELEMENT",
+                  "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_SOURCE",
+                  "file": "src/a.tsx",
+                  "line": 1,
+                  "column": 0
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "HTTP",
+                  "method": "GET",
+                  "pathname": "/api/x"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTRACT",
+                  "contractId": "x-v1",
+                  "operationSignature": "GET /api/x"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "EXPRESSION",
+                  "name": "useTransfer()"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "HOOK",
+                  "name": "onSubmit"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTROLLER",
+                  "file": "src/Ctl.cs",
+                  "line": 5,
+                  "column": 1,
+                  "identity": "Api.Ctl.Create"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "SERVICE",
+                  "file": "src/S.cs",
+                  "line": 7,
+                  "column": 2,
+                  "name": "TransferService.Run"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CALLABLE",
+                  "file": "src/C.cs",
+                  "line": 9,
+                  "column": 4,
+                  "identity": "C.Run"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "REPOSITORY",
+                  "identity": "Repo#find",
+                  "file": null,
+                  "line": null,
+                  "column": null
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "REPOSITORY",
+                  "identity": "Repo#byName",
+                  "file": "src/R.cs",
+                  "line": 3,
+                  "column": 1
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "ENTITY",
+                  "className": "Bank.Entities.Transfer"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "TABLE",
+                  "tableName": "transfers"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "TABLE",
+                  "tableName": "transfers",
+                  "schema": "dbo"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "TABLE",
+                  "tableName": "transfers",
+                  "schema": "dbo",
+                  "catalog": "BANKDB"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "ENTITY",
+                  "name": "Bank.Entities.AccountTransaction"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "TABLE",
+                  "name": "ledger.AccountTransactions"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "TABLE",
+                  "tableName": "transfers",
+                  "schema": "dbo",
+                  "name": "ignored.when.tableName"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "ENTITY",
+                  "className": "Bank.Entities.Legacy",
+                  "name": "ignored.when.className"
+                }
+              ],
+              "edges": [
+                {
+                  "type": "E0",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E1",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E2",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E3",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E4",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E5",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E6",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E7",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E8",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E9",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E10",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E11",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E12",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E13",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E14",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E15",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E16",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "E17",
+                  "verificationState": "CONFIRMED"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "unknown",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "CONFIRMED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  E0"
+          },
+          {
+            "kind": "node",
+            "type": "UI_SOURCE",
+            "state": "CONFIRMED",
+            "content": "src/a.tsx:1:0"
+          },
+          {
+            "kind": "edge",
+            "text": "  E1"
+          },
+          {
+            "kind": "node",
+            "type": "HTTP",
+            "state": "CONFIRMED",
+            "content": "GET /api/x"
+          },
+          {
+            "kind": "edge",
+            "text": "  E2"
+          },
+          {
+            "kind": "node",
+            "type": "CONTRACT",
+            "state": "CONFIRMED",
+            "content": "x-v1\nGET /api/x"
+          },
+          {
+            "kind": "edge",
+            "text": "  E3"
+          },
+          {
+            "kind": "node",
+            "type": "EXPRESSION",
+            "state": "CONFIRMED",
+            "content": "useTransfer()"
+          },
+          {
+            "kind": "edge",
+            "text": "  E4"
+          },
+          {
+            "kind": "node",
+            "type": "HOOK",
+            "state": "CONFIRMED",
+            "content": "onSubmit"
+          },
+          {
+            "kind": "edge",
+            "text": "  E5"
+          },
+          {
+            "kind": "node",
+            "type": "CONTROLLER",
+            "state": "CONFIRMED",
+            "content": "src/Ctl.cs:5:1\nApi.Ctl.Create"
+          },
+          {
+            "kind": "edge",
+            "text": "  E6"
+          },
+          {
+            "kind": "node",
+            "type": "SERVICE",
+            "state": "CONFIRMED",
+            "content": "src/S.cs:7:2\nTransferService.Run"
+          },
+          {
+            "kind": "edge",
+            "text": "  E7"
+          },
+          {
+            "kind": "node",
+            "type": "CALLABLE",
+            "state": "CONFIRMED",
+            "content": "src/C.cs:9:4\nC.Run"
+          },
+          {
+            "kind": "edge",
+            "text": "  E8"
+          },
+          {
+            "kind": "node",
+            "type": "REPOSITORY",
+            "state": "CONFIRMED",
+            "content": "Repo#find"
+          },
+          {
+            "kind": "edge",
+            "text": "  E9"
+          },
+          {
+            "kind": "node",
+            "type": "REPOSITORY",
+            "state": "CONFIRMED",
+            "content": "src/R.cs:3:1\nRepo#byName"
+          },
+          {
+            "kind": "edge",
+            "text": "  E10"
+          },
+          {
+            "kind": "node",
+            "type": "ENTITY",
+            "state": "CONFIRMED",
+            "content": "Bank.Entities.Transfer"
+          },
+          {
+            "kind": "edge",
+            "text": "  E11"
+          },
+          {
+            "kind": "node",
+            "type": "TABLE",
+            "state": "CONFIRMED",
+            "content": "transfers"
+          },
+          {
+            "kind": "edge",
+            "text": "  E12"
+          },
+          {
+            "kind": "node",
+            "type": "TABLE",
+            "state": "CONFIRMED",
+            "content": "dbo.transfers"
+          },
+          {
+            "kind": "edge",
+            "text": "  E13"
+          },
+          {
+            "kind": "node",
+            "type": "TABLE",
+            "state": "CONFIRMED",
+            "content": "BANKDB.dbo.transfers"
+          },
+          {
+            "kind": "edge",
+            "text": "  E14"
+          },
+          {
+            "kind": "node",
+            "type": "ENTITY",
+            "state": "CONFIRMED",
+            "content": "Bank.Entities.AccountTransaction"
+          },
+          {
+            "kind": "edge",
+            "text": "  E15"
+          },
+          {
+            "kind": "node",
+            "type": "TABLE",
+            "state": "CONFIRMED",
+            "content": "ledger.AccountTransactions"
+          },
+          {
+            "kind": "edge",
+            "text": "  E16"
+          },
+          {
+            "kind": "node",
+            "type": "TABLE",
+            "state": "CONFIRMED",
+            "content": "dbo.transfers"
+          },
+          {
+            "kind": "edge",
+            "text": "  E17"
+          },
+          {
+            "kind": "node",
+            "type": "ENTITY",
+            "state": "CONFIRMED",
+            "content": "Bank.Entities.Legacy"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "graph-no-match",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [],
+          "interactionGraphs": [
+            {
+              "traceId": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+              "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+              "level": "TRACE_STOPPED",
+              "stopReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+              "nodes": [
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_ELEMENT",
+                  "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_SOURCE",
+                  "file": "src/payments/TransferForm.tsx",
+                  "line": 84,
+                  "column": 12
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "HTTP",
+                  "method": "POST",
+                  "pathname": "/api/v1/transfers",
+                  "repoId": "bank-web"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTRACT",
+                  "contractId": "transfers-v1",
+                  "operationSignature": "POST /api/v1/transfers"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTROLLER",
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8,
+                  "identity": "Bank.Api.TransfersController.Create",
+                  "repoId": "bank-api"
+                }
+              ],
+              "edges": [
+                {
+                  "type": "MAPS_TO",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "CALLS",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "BINDS_EXACT_CONTRACT",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "ROUTES_TO",
+                  "verificationState": "CONFIRMED"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "source evidence",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "NO_AUTHENTICATED_TRACE_ID",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "UNVERIFIED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: NO_AUTHENTICATED_TRACE_ID"
+          }
+        ]
+      }
+    },
+    {
+      "name": "graph-ambiguous",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [],
+          "interactionGraphs": [
+            {
+              "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+              "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+              "level": "TRACE_STOPPED",
+              "stopReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+              "nodes": [
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_ELEMENT",
+                  "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_SOURCE",
+                  "file": "src/payments/TransferForm.tsx",
+                  "line": 84,
+                  "column": 12
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "HTTP",
+                  "method": "POST",
+                  "pathname": "/api/v1/transfers",
+                  "repoId": "bank-web"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTRACT",
+                  "contractId": "transfers-v1",
+                  "operationSignature": "POST /api/v1/transfers"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTROLLER",
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8,
+                  "identity": "Bank.Api.TransfersController.Create",
+                  "repoId": "bank-api"
+                }
+              ],
+              "edges": [
+                {
+                  "type": "MAPS_TO",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "CALLS",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "BINDS_EXACT_CONTRACT",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "ROUTES_TO",
+                  "verificationState": "CONFIRMED"
+                }
+              ]
+            },
+            {
+              "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+              "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+              "level": "TRACE_STOPPED",
+              "stopReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+              "nodes": [
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_ELEMENT",
+                  "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_SOURCE",
+                  "file": "src/payments/TransferForm.tsx",
+                  "line": 84,
+                  "column": 12
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "HTTP",
+                  "method": "POST",
+                  "pathname": "/api/v1/transfers",
+                  "repoId": "bank-web"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTRACT",
+                  "contractId": "transfers-v1",
+                  "operationSignature": "POST /api/v1/transfers"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTROLLER",
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8,
+                  "identity": "Bank.Api.TransfersController.Create",
+                  "repoId": "bank-api"
+                }
+              ],
+              "edges": [
+                {
+                  "type": "MAPS_TO",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "CALLS",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "BINDS_EXACT_CONTRACT",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "ROUTES_TO",
+                  "verificationState": "CONFIRMED"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "source evidence",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "AMBIGUOUS_PILOT_INTERACTION",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "UNVERIFIED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: AMBIGUOUS_PILOT_INTERACTION"
+          }
+        ]
+      }
+    },
+    {
+      "name": "graph-stopped-before-table",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [],
+          "interactionGraphs": [
+            {
+              "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+              "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+              "level": "TRACE_STOPPED",
+              "stopReason": "REPOSITORY_ENTITY_UNRESOLVED",
+              "nodes": [
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_ELEMENT",
+                  "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_SOURCE",
+                  "file": "src/payments/TransferForm.tsx",
+                  "line": 84,
+                  "column": 12
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "HTTP",
+                  "method": "POST",
+                  "pathname": "/api/v1/transfers",
+                  "repoId": "bank-web"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CONTROLLER",
+                  "file": "src/Ctl.cs",
+                  "line": 5,
+                  "column": 1,
+                  "name": "History"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CALLABLE",
+                  "file": "src/S.cs",
+                  "line": 8,
+                  "column": 18,
+                  "name": "Bank.App.AccountService.Load"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "CALLABLE",
+                  "file": "src/R.cs",
+                  "line": 4,
+                  "column": 18,
+                  "name": "Bank.DataAccess.AccountRepository.ReadHistory"
+                }
+              ],
+              "edges": [
+                {
+                  "type": "MAPS_TO",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "CALLS",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "BINDS_SOURCE_ROUTE",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "CALLS",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "CALLS",
+                  "verificationState": "CONFIRMED"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "unknown",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "REPOSITORY_ENTITY_UNRESOLVED",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "CONFIRMED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  MAPS_TO"
+          },
+          {
+            "kind": "node",
+            "type": "UI_SOURCE",
+            "state": "CONFIRMED",
+            "content": "src/payments/TransferForm.tsx:84:12"
+          },
+          {
+            "kind": "edge",
+            "text": "  CALLS"
+          },
+          {
+            "kind": "node",
+            "type": "HTTP",
+            "state": "CONFIRMED",
+            "content": "POST /api/v1/transfers"
+          },
+          {
+            "kind": "edge",
+            "text": "  BINDS_SOURCE_ROUTE"
+          },
+          {
+            "kind": "node",
+            "type": "CONTROLLER",
+            "state": "CONFIRMED",
+            "content": "src/Ctl.cs:5:1\nHistory"
+          },
+          {
+            "kind": "edge",
+            "text": "  CALLS"
+          },
+          {
+            "kind": "node",
+            "type": "CALLABLE",
+            "state": "CONFIRMED",
+            "content": "src/S.cs:8:18\nBank.App.AccountService.Load"
+          },
+          {
+            "kind": "edge",
+            "text": "  CALLS"
+          },
+          {
+            "kind": "node",
+            "type": "CALLABLE",
+            "state": "CONFIRMED",
+            "content": "src/R.cs:4:18\nBank.DataAccess.AccountRepository.ReadHistory"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: REPOSITORY_ENTITY_UNRESOLVED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "graph-unverified-table",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [],
+          "interactionGraphs": [
+            {
+              "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+              "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+              "level": "TRACE_STOPPED",
+              "stopReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+              "nodes": [
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_ELEMENT",
+                  "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_SOURCE",
+                  "file": "src/payments/TransferForm.tsx",
+                  "line": 84,
+                  "column": 12
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "HTTP",
+                  "method": "POST",
+                  "pathname": "/api/v1/transfers",
+                  "repoId": "bank-web"
+                },
+                {
+                  "type": "TABLE",
+                  "name": "ledger.AccountTransactions",
+                  "verificationState": "UNVERIFIED"
+                }
+              ],
+              "edges": [
+                {
+                  "type": "MAPS_TO",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "CALLS",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "READS",
+                  "verificationState": "UNVERIFIED"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "unknown",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "CONFIRMED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  MAPS_TO"
+          },
+          {
+            "kind": "node",
+            "type": "UI_SOURCE",
+            "state": "CONFIRMED",
+            "content": "src/payments/TransferForm.tsx:84:12"
+          },
+          {
+            "kind": "edge",
+            "text": "  CALLS"
+          },
+          {
+            "kind": "node",
+            "type": "HTTP",
+            "state": "CONFIRMED",
+            "content": "POST /api/v1/transfers"
+          },
+          {
+            "kind": "edge",
+            "text": "  READS"
+          },
+          {
+            "kind": "node",
+            "type": "TABLE",
+            "state": "UNVERIFIED",
+            "content": "ledger.AccountTransactions"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "graph-node-without-verification-state",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [],
+          "interactionGraphs": [
+            {
+              "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+              "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+              "level": "TRACE_STOPPED",
+              "stopReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+              "nodes": [
+                {
+                  "type": "UI_ELEMENT",
+                  "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f"
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "UI_SOURCE",
+                  "file": "src/a.tsx",
+                  "line": 2,
+                  "column": 3
+                },
+                {
+                  "verificationState": "CONFIRMED",
+                  "type": "HTTP",
+                  "method": "GET",
+                  "pathname": "/api/y"
+                }
+              ],
+              "edges": [
+                {
+                  "type": "MAPS_TO",
+                  "verificationState": "CONFIRMED"
+                },
+                {
+                  "type": "CALLS"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "unknown",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "UNVERIFIED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  MAPS_TO"
+          },
+          {
+            "kind": "node",
+            "type": "UI_SOURCE",
+            "state": "CONFIRMED",
+            "content": "src/a.tsx:2:3"
+          },
+          {
+            "kind": "edge",
+            "text": "  CALLS"
+          },
+          {
+            "kind": "node",
+            "type": "HTTP",
+            "state": "CONFIRMED",
+            "content": "GET /api/y"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "binding-exact-match",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [
+            {
+              "verificationState": "CONFIRMED",
+              "consumer": {
+                "repoId": "bank-web",
+                "repoCommit": "1111111111111111111111111111111111111111",
+                "evidenceKey": "k1",
+                "traceElements": [
+                  {
+                    "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+                    "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+                    "sourceAnchor": {
+                      "file": "src/payments/TransferForm.tsx",
+                      "line": 84,
+                      "column": 12,
+                      "tag": "button"
+                    }
+                  }
+                ]
+              },
+              "provider": {
+                "repoId": "bank-api",
+                "repoCommit": "2222222222222222222222222222222222222222",
+                "handlerId": "Bank.Api.TransfersController.Create",
+                "sourceAnchor": {
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8
+                }
+              },
+              "contract": {
+                "contractId": "transfers-v1",
+                "operationSignature": "POST /api/v1/transfers"
+              }
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "bank-web:11111111 → bank-api:22222222",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "CONFIRMED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  MAPS_TO"
+          },
+          {
+            "kind": "node",
+            "type": "UI_SOURCE",
+            "state": "CONFIRMED",
+            "content": "src/payments/TransferForm.tsx:84:12"
+          },
+          {
+            "kind": "edge",
+            "text": "  CALLS"
+          },
+          {
+            "kind": "node",
+            "type": "HTTP",
+            "state": "CONFIRMED",
+            "content": "POST /api/v1/transfers"
+          },
+          {
+            "kind": "edge",
+            "text": "  BINDS_EXACT_CONTRACT"
+          },
+          {
+            "kind": "node",
+            "type": "CONTRACT",
+            "state": "CONFIRMED",
+            "content": "transfers-v1\nPOST /api/v1/transfers"
+          },
+          {
+            "kind": "edge",
+            "text": "  ROUTES_TO"
+          },
+          {
+            "kind": "node",
+            "type": "CONTROLLER",
+            "state": "CONFIRMED",
+            "content": "src/Api/TransfersController.cs:41:8\nBank.Api.TransfersController.Create"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: DOWNSTREAM_DOTNET_SERVICE_DATA_LINK_UNSUPPORTED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "binding-no-match",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [
+            {
+              "verificationState": "CONFIRMED",
+              "consumer": {
+                "repoId": "bank-web",
+                "repoCommit": "1111111111111111111111111111111111111111",
+                "evidenceKey": "k1",
+                "traceElements": [
+                  {
+                    "traceId": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+                    "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+                    "sourceAnchor": {
+                      "file": "src/payments/TransferForm.tsx",
+                      "line": 84,
+                      "column": 12,
+                      "tag": "button"
+                    }
+                  }
+                ]
+              },
+              "provider": {
+                "repoId": "bank-api",
+                "repoCommit": "2222222222222222222222222222222222222222",
+                "handlerId": "Bank.Api.TransfersController.Create",
+                "sourceAnchor": {
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8
+                }
+              },
+              "contract": {
+                "contractId": "transfers-v1",
+                "operationSignature": "POST /api/v1/transfers"
+              }
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "multi-repo",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "NO_EXACT_PILOT_INTERACTION_BINDING",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "CONFIRMED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: NO_EXACT_PILOT_INTERACTION_BINDING"
+          }
+        ]
+      }
+    },
+    {
+      "name": "binding-ambiguous",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [
+            {
+              "verificationState": "CONFIRMED",
+              "consumer": {
+                "repoId": "bank-web",
+                "repoCommit": "1111111111111111111111111111111111111111",
+                "evidenceKey": "k1",
+                "traceElements": [
+                  {
+                    "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+                    "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+                    "sourceAnchor": {
+                      "file": "src/payments/TransferForm.tsx",
+                      "line": 84,
+                      "column": 12,
+                      "tag": "button"
+                    }
+                  }
+                ]
+              },
+              "provider": {
+                "repoId": "bank-api",
+                "repoCommit": "2222222222222222222222222222222222222222",
+                "handlerId": "Bank.Api.TransfersController.Create",
+                "sourceAnchor": {
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8
+                }
+              },
+              "contract": {
+                "contractId": "transfers-v1",
+                "operationSignature": "POST /api/v1/transfers"
+              }
+            },
+            {
+              "verificationState": "CONFIRMED",
+              "consumer": {
+                "repoId": "bank-web",
+                "repoCommit": "1111111111111111111111111111111111111111",
+                "evidenceKey": "k1",
+                "traceElements": [
+                  {
+                    "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+                    "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+                    "sourceAnchor": {
+                      "file": "src/payments/TransferForm.tsx",
+                      "line": 84,
+                      "column": 12,
+                      "tag": "button"
+                    }
+                  }
+                ]
+              },
+              "provider": {
+                "repoId": "bank-api",
+                "repoCommit": "2222222222222222222222222222222222222222",
+                "handlerId": "Bank.Api.TransfersController.Create",
+                "sourceAnchor": {
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8
+                }
+              },
+              "contract": {
+                "contractId": "transfers-v1",
+                "operationSignature": "POST /api/v1/transfers"
+              }
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "multi-repo",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "AMBIGUOUS_PILOT_INTERACTION",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "CONFIRMED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: AMBIGUOUS_PILOT_INTERACTION"
+          }
+        ]
+      }
+    },
+    {
+      "name": "binding-malformed-signature",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [
+            {
+              "verificationState": "CONFIRMED",
+              "consumer": {
+                "repoId": "bank-web",
+                "repoCommit": "1111111111111111111111111111111111111111",
+                "evidenceKey": "k1",
+                "traceElements": [
+                  {
+                    "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+                    "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+                    "sourceAnchor": {
+                      "file": "src/payments/TransferForm.tsx",
+                      "line": 84,
+                      "column": 12,
+                      "tag": "button"
+                    }
+                  }
+                ]
+              },
+              "provider": {
+                "repoId": "bank-api",
+                "repoCommit": "2222222222222222222222222222222222222222",
+                "handlerId": "Bank.Api.TransfersController.Create",
+                "sourceAnchor": {
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8
+                }
+              },
+              "contract": {
+                "contractId": "transfers-v1",
+                "operationSignature": "not a signature"
+              }
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "multi-repo",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "MALFORMED_PILOT_INTERACTION_BINDING",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "CONFIRMED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: MALFORMED_PILOT_INTERACTION_BINDING"
+          }
+        ]
+      }
+    },
+    {
+      "name": "binding-missing-source-anchor",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [
+            {
+              "verificationState": "CONFIRMED",
+              "consumer": {
+                "repoId": "bank-web",
+                "repoCommit": "1111111111111111111111111111111111111111",
+                "evidenceKey": "k1",
+                "traceElements": [
+                  {
+                    "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+                    "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
+                  }
+                ]
+              },
+              "provider": {
+                "repoId": "bank-api",
+                "repoCommit": "2222222222222222222222222222222222222222",
+                "handlerId": "Bank.Api.TransfersController.Create",
+                "sourceAnchor": {
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8
+                }
+              },
+              "contract": {
+                "contractId": "transfers-v1",
+                "operationSignature": "POST /api/v1/transfers"
+              }
+            }
+          ]
+        }
+      },
+      "throws": false,
+      "view": {
+        "metaTag": "<unknown>",
+        "metaId": "",
+        "metaCommit": "multi-repo",
+        "statusLevel": "TRACE_STOPPED",
+        "statusReason": "MALFORMED_PILOT_INTERACTION_BINDING",
+        "cards": [
+          {
+            "kind": "node",
+            "type": "UI_ELEMENT",
+            "state": "CONFIRMED",
+            "content": "Trace ID: 4b8f2c1d...e7c2610f"
+          },
+          {
+            "kind": "edge",
+            "text": "  ?"
+          },
+          {
+            "kind": "node",
+            "type": "TRACE STOPPED",
+            "state": "STOPPED",
+            "content": "Reason: MALFORMED_PILOT_INTERACTION_BINDING"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bindings-not-an-array",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": null
+        }
+      },
+      "throws": false,
+      "view": null
+    },
+    {
+      "name": "binding-without-contract-throws",
+      "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+      "evidence": {
+        "bridge": {
+          "bindings": [
+            {
+              "verificationState": "CONFIRMED",
+              "consumer": {
+                "repoId": "bank-web",
+                "repoCommit": "1111111111111111111111111111111111111111",
+                "evidenceKey": "k1",
+                "traceElements": [
+                  {
+                    "traceId": "4b8f2c1d9e7a604538bb1c0fae62d7315904cc8ab27e6f10d3a95b84e7c2610f",
+                    "buildIdentity": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+                    "sourceAnchor": {
+                      "file": "src/payments/TransferForm.tsx",
+                      "line": 84,
+                      "column": 12,
+                      "tag": "button"
+                    }
+                  }
+                ]
+              },
+              "provider": {
+                "repoId": "bank-api",
+                "repoCommit": "2222222222222222222222222222222222222222",
+                "handlerId": "Bank.Api.TransfersController.Create",
+                "sourceAnchor": {
+                  "file": "src/Api/TransfersController.cs",
+                  "line": 41,
+                  "column": 8
+                }
+              }
+            }
+          ]
+        }
+      },
+      "throws": true,
+      "view": null
+    }
+  ]
+}

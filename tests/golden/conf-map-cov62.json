@@ -1,0 +1,72 @@
+{
+  "package": "conf-map-cov62",
+  "mode": "confidence-mapper",
+  "families": [
+    "HTTP/Refit",
+    "ROUTE"
+  ],
+  "fixtureHash": "1f5a464b376f4fe6e64ef1fbe1130350d6fbd2eb57c32db0cebb6a5ab2138847",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov62-browser",
+      "input": {
+        "page": "/probe",
+        "selector": "#hesap-detay",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #hesap-detay",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "location.href = ...",
+          "reasons": [
+            "LOCATION_ASSIGNMENT"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /api/v1/HesapPaketleri/{id:int}",
+          "route": "/api/v1/HesapPaketleri/{id:int}",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.94,
+          "symbol": "HesapPaketleriController.Detay(int id, CancellationToken ct)",
+          "route": "/api/v1/HesapPaketleri/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    }
+  ]
+}

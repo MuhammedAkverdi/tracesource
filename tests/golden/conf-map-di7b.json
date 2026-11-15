@@ -1,0 +1,121 @@
+{
+  "package": "conf-map-di7b",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "d42edb705d553f6eeda8996ecb0ef73f60fba85f626dca528f1dd3b6d0b4b965",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "di7b",
+      "input": {
+        "page": "/ledger",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /ledger/read",
+          "route": "/ledger/read",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "LedgerController.Read()",
+          "route": "/ledger/read",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "EntryRepository<Example.Entry>.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_3",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_OPEN_GENERIC_BINDING_PROVEN",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "Database.Entries: DbSet<Entry>",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "[Table] Entry",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "ledger.Entries",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_10_urlaction_area_controller",
+    "page": "/Management/Report",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "package": "conf-map-cov8-audit",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "ROUTE"
+  ],
+  "fixtureHash": "8495cd4a2d4d3ad19c22feba81ccbb27c61292d1588625e7c64544065eaef0d2",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "neg1",
+      "input": {
+        "page": "/orders",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "addEventListener",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "VANILLA_EVENT_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0,
+          "reasons": [
+            "URL_ACTION_UNVERIFIED"
+          ]
+        }
+      ]
+    }
+  ]
+}

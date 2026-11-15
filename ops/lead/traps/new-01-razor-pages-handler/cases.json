@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_rp_handler",
+    "page": "/manage",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

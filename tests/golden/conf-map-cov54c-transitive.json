@@ -1,0 +1,628 @@
+{
+  "package": "conf-map-cov54c-transitive",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "68a3fa84020948612963baa8af710a9e282d8e21229c558e5243dbe60cb2dd60",
+  "engineHash": "c70caa3c8032e8fee8b625e5d195709ab2af2dfeffbfb61882be2bbbcaa0534c",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "conf-map-cov54c-transitive-R47c-ui-0",
+      "input": {
+        "page": "/search0",
+        "selector": "#read",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #read",
+          "reasons": [
+            "PACKAGE_REFERENCES_PARTIAL",
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /search0/read",
+          "route": "/search0/read",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "SearchController.Read()",
+          "route": "/search0/read",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "PACKAGE_REFERENCES_PARTIAL",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "UNRESOLVED",
+          "confidence": 0,
+          "symbol": "MissingPackageHelper",
+          "reasons": [
+            "APPLICATION_CONTINUATION_UNRESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "SearchService.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_10",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_DI_REGISTRATION_UNVERIFIED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DATA_CONTINUATION_UNKNOWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conf-map-cov54c-transitive-R47c-api-0",
+      "input": {
+        "page": "/api/read0",
+        "selector": "GET /api/read0",
+        "interaction": "http"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /api/read0",
+          "route": "/api/read0",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "ReadController.Read()",
+          "route": "/api/read0",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "PACKAGE_REFERENCES_PARTIAL",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "UNRESOLVED",
+          "confidence": 0,
+          "symbol": "MissingPackageHelper",
+          "reasons": [
+            "APPLICATION_CONTINUATION_UNRESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "ReadService.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_9",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_DI_REGISTRATION_UNVERIFIED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.65,
+          "symbol": "ReadRepository.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_14",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_DI_REGISTRATION_UNVERIFIED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0,
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "REPOSITORY_DATA_ACCESS_UNRESOLVED",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "TABLE_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DATA_CONTINUATION_UNKNOWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conf-map-cov54c-transitive-R47c-ui-1",
+      "input": {
+        "page": "/search1",
+        "selector": "#read",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #read",
+          "reasons": [
+            "PACKAGE_REFERENCES_PARTIAL",
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /search1/read",
+          "route": "/search1/read",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "SearchController.Read()",
+          "route": "/search1/read",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "PACKAGE_REFERENCES_PARTIAL",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "UNRESOLVED",
+          "confidence": 0,
+          "symbol": "MissingPackageHelper",
+          "reasons": [
+            "APPLICATION_CONTINUATION_UNRESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "SearchService.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_10",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_DI_REGISTRATION_UNVERIFIED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DATA_CONTINUATION_UNKNOWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conf-map-cov54c-transitive-R47c-api-1",
+      "input": {
+        "page": "/api/read1",
+        "selector": "GET /api/read1",
+        "interaction": "http"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /api/read1",
+          "route": "/api/read1",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "ReadController.Read()",
+          "route": "/api/read1",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "PACKAGE_REFERENCES_PARTIAL",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "UNRESOLVED",
+          "confidence": 0,
+          "symbol": "MissingPackageHelper",
+          "reasons": [
+            "APPLICATION_CONTINUATION_UNRESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "ReadService.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_9",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_DI_REGISTRATION_UNVERIFIED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.65,
+          "symbol": "ReadRepository.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_14",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_DI_REGISTRATION_UNVERIFIED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0,
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "REPOSITORY_DATA_ACCESS_UNRESOLVED",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "TABLE_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DATA_CONTINUATION_UNKNOWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conf-map-cov54c-transitive-R47c-ui-2",
+      "input": {
+        "page": "/search2",
+        "selector": "#read",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #read",
+          "reasons": [
+            "PACKAGE_REFERENCES_PARTIAL",
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /search2/read",
+          "route": "/search2/read",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "SearchController.Read()",
+          "route": "/search2/read",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "PACKAGE_REFERENCES_PARTIAL",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "UNRESOLVED",
+          "confidence": 0,
+          "symbol": "MissingPackageHelper",
+          "reasons": [
+            "APPLICATION_CONTINUATION_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "SearchService.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_10",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_DI_REGISTRATION_UNVERIFIED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DATA_CONTINUATION_UNKNOWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conf-map-cov54c-transitive-R47c-api-2",
+      "input": {
+        "page": "/api/read2",
+        "selector": "GET /api/read2",
+        "interaction": "http"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.94,
+          "symbol": "GET /api/read2",
+          "route": "/api/read2",
+          "reasons": [
+            "HTTP_ENTRY_INPUT"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "ReadController.Read()",
+          "route": "/api/read2",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "PACKAGE_REFERENCES_PARTIAL",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "UNRESOLVED",
+          "confidence": 0,
+          "symbol": "MissingPackageHelper",
+          "reasons": [
+            "APPLICATION_CONTINUATION_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "ReadService.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_9",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_DI_REGISTRATION_UNVERIFIED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.65,
+          "symbol": "ReadRepository.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_14",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_DI_REGISTRATION_UNVERIFIED",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0,
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "REPOSITORY_DATA_ACCESS_UNRESOLVED",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "TABLE_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DATA_CONTINUATION_UNKNOWN"
+          ]
+        }
+      ]
+    }
+  ]
+}

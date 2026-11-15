@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route2_03_cors_simple_get",
+    "page": "/home",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

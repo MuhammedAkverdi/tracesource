@@ -1,0 +1,19 @@
+{
+  "trapId": "gen4c-01-jquery-section-unloaded-execution-order",
+  "description": "When view declares @section Scripts { <script src='/lib/jquery.js'></script> } which is rendered by layout footer @RenderSection after @RenderBody, but the view body renders <script src='/js/client.js'></script>, the runtime browser executes client.js before jQuery is loaded, causing ReferenceError: $ is not defined; conf-map compares raw source offsets, assumes jQuery is loaded, and confirms HANDLER (0.96) and WEB_ACTION (0.94) with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "HANDLER",
+      "symbol": "jQuery.on"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "HarborController.Send"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

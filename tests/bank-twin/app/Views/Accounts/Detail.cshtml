@@ -1,0 +1,51 @@
+@model AccountDetailViewModel
+@{
+    ViewData["Title"] = "Hesap Detayı — " + Model.Account.AccountNumber;
+}
+<section class="account-detail-page" data-account-id="@Model.Account.AccountId">
+    <h1>Hesap Detayı</h1>
+    @await Component.InvokeAsync("AccountSummary", new { accountId = Model.Account.AccountId })
+    <partial name="_CustomerCard" model="Model.Customer" />
+    <div class="actions">
+        <button type="button" class="btn primary" data-role="show-transactions"
+                onclick="loadTransactionHistory(@Model.Account.AccountId)">
+            İşlem Geçmişini Göster
+        </button>
+        <button type="button" class="btn" data-role="load-statement"
+                onclick="loadStatement(@Model.Account.AccountId)">
+            Hesap Özeti (JSON)
+        </button>
+        <a asp-controller="Transfers" asp-action="Index" class="btn link transfer-link">Transfer Yap</a>
+    </div>
+    <pre id="statement-output" class="statement-output hidden"></pre>
+    <div id="transaction-history" class="history-container"></div>
+</section>
+@section Scripts {
+<script>
+    function loadTransactionHistory(accountId) {
+        $.ajax({
+            url: '/accounts/' + accountId + '/transactions',
+            method: 'GET'
+        }).done(function (html) {
+            $('#transaction-history').html(html);
+        }).fail(function () {
+            $('#transaction-history').html('<p class="error">İşlem geçmişi yüklenemedi.</p>');
+        });
+    }
+
+    function loadStatement(accountId) {
+        fetch('/accounts/' + accountId + '/statement')
+            .then(function (response) { return response.json(); })
+            .then(function (statement) {
+                var output = $('#statement-output');
+                output.removeClass('hidden');
+                output.text(JSON.stringify(statement, null, 2));
+            })
+            .catch(function () {
+                var output = $('#statement-output');
+                output.removeClass('hidden');
+                output.text('Hesap özeti alınamadı.');
+            });
+    }
+</script>
+}

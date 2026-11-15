@@ -1,0 +1,127 @@
+{
+  "package": "conf-map-cov11b",
+  "mode": "confidence-mapper",
+  "families": [
+    "HTTP/Refit",
+    "ROUTE"
+  ],
+  "fixtureHash": "cc8279143c51de887d8ef853103a2835f6742cea43f281ac5e156181f4145246",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "row-loop",
+      "input": {
+        "page": "/Abone",
+        "selector": "tr.abone-satir[data-href]",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.94,
+          "symbol": "tr tr.abone-satir[data-href]",
+          "reasons": [
+            "DYNAMIC_SELECTOR_OR_LOOP",
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_TEMPLATE_SOURCE_UNIQUE",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "window.location.href = ...",
+          "reasons": [
+            "LOCATION_ASSIGNMENT"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /Abone/Detay/{id}",
+          "route": "/Abone/Detay/{id}",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "RAZOR_ROUTE_TEMPLATE_UNIQUE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.65,
+          "symbol": "AboneController.Detay(int id)",
+          "route": "/Abone/Detay/{id}",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX",
+            "VIEW_RENDER_CONTINUATION_UNVERIFIED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partial-loop",
+      "input": {
+        "page": "/Abone",
+        "selector": "a[href^='/sayac-okuma-detay/']",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.925,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.925,
+          "symbol": "a a[href^='/sayac-okuma-detay/']",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "DYNAMIC_SELECTOR_OR_LOOP",
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_TEMPLATE_SOURCE_UNIQUE",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /sayac-okuma-detay/{id:int}",
+          "route": "/sayac-okuma-detay/{id:int}",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "RAZOR_ROUTE_TEMPLATE_UNIQUE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "AboneController.SayacOkumaDetay(int id)",
+          "route": "/sayac-okuma-detay/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+@model TransactionHistoryViewModel
+<div class="transaction-history" data-account-id="@Model.AccountId">
+    <h2>İşlem Geçmişi</h2>
+    <div class="toolbar">
+        <label for="transaction-direction-filter">Yön:</label>
+        <select id="transaction-direction-filter" onchange="filterTransactionHistory(@Model.AccountId)">
+            <option value="">Tümü</option>
+            <option value="Gelen" selected="@(Model.Direction == "Gelen")">Gelen</option>
+            <option value="Giden" selected="@(Model.Direction == "Giden")">Giden</option>
+        </select>
+        <span class="muted">@Model.History.TotalCount işlem</span>
+    </div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Yön</th>
+                <th>Kanal</th>
+                <th>Tutar</th>
+                <th>Karşı Taraf</th>
+                <th>Açıklama</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var transaction in Model.History.Items)
+            {
+                <tr>
+                    <td>@transaction.TransactionDate.ToString("dd.MM.yyyy")</td>
+                    <td>@transaction.Direction</td>
+                    <td>@transaction.Channel</td>
+                    <td>@transaction.Amount.ToString("N2") @transaction.Currency</td>
+                    <td>@transaction.Counterparty</td>
+                    <td>@transaction.Description</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="pager">
+        @if (Model.History.HasPrevious)
+        {
+            <a href="javascript:void(0)" class="page-link" data-page="@(Model.History.Page - 1)"
+               onclick="loadTransactionHistoryPage(@Model.AccountId, @(Model.History.Page - 1))">Önceki</a>
+        }
+        <span class="muted">Sayfa @Model.History.Page / @Model.History.TotalPages</span>
+        @if (Model.History.HasNext)
+        {
+            <a href="javascript:void(0)" class="page-link" data-page="@(Model.History.Page + 1)"
+               onclick="loadTransactionHistoryPage(@Model.AccountId, @(Model.History.Page + 1))">Sonraki</a>
+        }
+    </div>
+</div>
+<script>
+    function currentTransactionDirection() {
+        return $('#transaction-direction-filter').val() || '';
+    }
+
+    function filterTransactionHistory(accountId) {
+        loadTransactionHistoryPage(accountId, 1);
+    }
+
+    function loadTransactionHistoryPage(accountId, page) {
+        var direction = currentTransactionDirection();
+        $.ajax({
+            url: '/accounts/' + accountId + '/transactions',
+            method: 'GET',
+            data: { direction: direction, page: page }
+        }).done(function (html) {
+            $('#transaction-history').html(html);
+        }).fail(function () {
+            $('#transaction-history').html('<p class="error">İşlem geçmişi yüklenemedi.</p>');
+        });
+    }
+</script>

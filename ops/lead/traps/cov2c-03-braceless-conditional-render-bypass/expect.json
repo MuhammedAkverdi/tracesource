@@ -1,0 +1,18 @@
+{
+  "trapId": "cov2c-03-braceless-conditional-render-bypass",
+  "description": "Conditional render guarded by unbraced if statement on unresolved model must not produce high confidence chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    },
+    {
+      "kind": "ACTION"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

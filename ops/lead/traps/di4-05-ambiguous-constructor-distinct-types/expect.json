@@ -1,0 +1,15 @@
+{
+  "trapId": "di4-05-ambiguous-constructor-distinct-types",
+  "description": "Constructors with equal length and distinct type sets (Store(A,B) vs Store(A,C)) are ambiguous in MS.DI and must not produce chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "BrokenStoreService.Read"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

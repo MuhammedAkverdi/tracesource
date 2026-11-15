@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2b_03_unresolved_model_alias_conditional",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

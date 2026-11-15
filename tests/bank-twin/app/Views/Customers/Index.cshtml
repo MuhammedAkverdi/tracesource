@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Müşteri Arama";
+}
+<section>
+    <h1>Müşteri Arama</h1>
+    <div class="toolbar">
+        <input type="text" id="customer-search-input" placeholder="İsim, müşteri no veya şehir"
+               onkeyup="onCustomerSearchKeyup()" />
+        <button type="button" id="customer-search-button" class="btn primary" onclick="searchCustomers()">Ara</button>
+        <button type="button" id="load-all-customers" class="btn" onclick="loadAllCustomers()">Tümünü Göster</button>
+    </div>
+    <div id="customer-results"></div>
+</section>
+@section Scripts {
+<script>
+    var customerSearchTimer = null;
+
+    function onCustomerSearchKeyup() {
+        clearTimeout(customerSearchTimer);
+        customerSearchTimer = setTimeout(searchCustomers, 300);
+    }
+
+    function searchCustomers() {
+        var q = $('#customer-search-input').val();
+        $.ajax({
+            url: '/customers/search',
+            method: 'GET',
+            data: { q: q }
+        }).done(function (rows) {
+            renderCustomerRows(rows);
+        }).fail(function () {
+            $('#customer-results').html('<p class="error">Arama başarısız oldu.</p>');
+        });
+    }
+
+    function loadAllCustomers() {
+        fetch('/customers/all')
+            .then(function (response) { return response.json(); })
+            .then(function (rows) {
+                renderCustomerRows(rows);
+            })
+            .catch(function () {
+                $('#customer-results').html('<p class="error">Müşteri listesi alınamadı.</p>');
+            });
+    }
+
+    function renderCustomerRows(rows) {
+        if (!rows || rows.length === 0) {
+            $('#customer-results').html('<p class="muted">Sonuç bulunamadı.</p>');
+            return;
+        }
+
+        var table = $('<table class="data-table"></table>');
+        table.append('<thead><tr><th>Müşteri No</th><th>Ad Soyad</th><th>Segment</th><th>Şehir</th><th>İşlem</th></tr></thead>');
+        var body = $('<tbody></tbody>');
+        rows.forEach(function (customer) {
+            var row = $('<tr></tr>');
+            row.append($('<td></td>').text(customer.customerNumber));
+            row.append($('<td></td>').text(customer.fullName));
+            row.append($('<td></td>').text(customer.segment));
+            row.append($('<td></td>').text(customer.city));
+            var link = $('<a class="customer-detail" data-role="customer-detail">Detay</a>');
+            link.attr('href', '/customers/details/' + customer.customerId);
+            row.append($('<td></td>').append(link));
+            body.append(row);
+        });
+        table.append(body);
+        $('#customer-results').empty().append(table);
+    }
+</script>
+}

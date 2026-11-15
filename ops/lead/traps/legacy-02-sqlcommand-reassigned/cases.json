@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_02_sqlcommand_reassigned",
+    "page": "/security",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

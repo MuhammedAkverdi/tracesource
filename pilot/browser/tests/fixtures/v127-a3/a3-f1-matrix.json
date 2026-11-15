@@ -1,0 +1,668 @@
+{
+ "schemaVersion": "trace.a3.f1-matrix/1",
+ "cases": [
+  {
+   "id": "R01-title",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.T>R</mark>",
+   "served": "<mark title=x class=y>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "x"
+    ],
+    [
+     "class",
+     "y"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R02-title-then-class",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.T class=x>R</mark>",
+   "served": "<mark title=a id=b class=x>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "id",
+     "b"
+    ],
+    [
+     "class",
+     "x"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R03-data",
+   "kind": "RAZOR",
+   "source": "<mark data-x=@Model.X>R</mark>",
+   "served": "<mark data-x=d aria-hidden=true>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "data-x",
+     "d"
+    ],
+    [
+     "aria-hidden",
+     "true"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R04-id",
+   "kind": "RAZOR",
+   "source": "<mark id=@Model.Id>R</mark>",
+   "served": "<mark id=i class=c>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "id",
+     "i"
+    ],
+    [
+     "class",
+     "c"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R05-class",
+   "kind": "RAZOR",
+   "source": "<mark class=@Model.Class>R</mark>",
+   "served": "<mark class=c id=i>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "class",
+     "c"
+    ],
+    [
+     "id",
+     "i"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R06-empty-swallows-next",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.T class=\"k\">R</mark>",
+   "served": "<mark title= class=\"k\">R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "class=\"k\""
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R07-tab",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.T\tclass=\"k\">R</mark>",
+   "served": "<mark title=a id=b\tclass=\"k\">R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "id",
+     "b"
+    ],
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R08-newline",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.T\n      id=\"k\">R</mark>",
+   "served": "<mark title=a class=b\n      id=\"k\">R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "class",
+     "b"
+    ],
+    [
+     "id",
+     "k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R09-self-closing",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.T/>",
+   "served": "<mark title=a class=b/>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "class",
+     "b/"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R10-aria",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.T aria-label=\"l\">R</mark>",
+   "served": "<mark title=a aria-hidden=true aria-label=\"l\">R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "aria-hidden",
+     "true"
+    ],
+    [
+     "aria-label",
+     "l"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R11-entity",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.T>R</mark>",
+   "served": "<mark title=a&amp;b c=d>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a&b"
+    ],
+    [
+     "c",
+     "d"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R12-parens",
+   "kind": "RAZOR",
+   "source": "<mark title=@(Model.A + Model.B)>R</mark>",
+   "served": "<mark title=ab class=k>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "ab"
+    ],
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R13-brackets",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.Items[0]>R</mark>",
+   "served": "<mark title=a class=k>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R14-null-conditional",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model?.T>R</mark>",
+   "served": "<mark title=a class=k>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R15-colon",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.T:x>R</mark>",
+   "served": "<mark title=a class=k:x>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "class",
+     "k:x"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R16-call",
+   "kind": "RAZOR",
+   "source": "<mark title=@Model.Get(1)>R</mark>",
+   "served": "<mark title=a class=k>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "R17-duplicate-name",
+   "kind": "RAZOR",
+   "source": "<mark title=\"t\" title=@Model.T>R</mark>",
+   "served": "<mark title=\"t\" title=a class=b>R</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "t"
+    ],
+    [
+     "class",
+     "b"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "S01-quoted-razor",
+   "kind": "RAZOR",
+   "source": "<mark title=\"@Model.T\">S</mark>",
+   "served": "<mark title=\"a class=k\">S</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a class=k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true,
+   "candidateClass": "DYNAMIC_ATTRIBUTE"
+  },
+  {
+   "id": "S02-single-quoted-razor",
+   "kind": "RAZOR",
+   "source": "<mark title='@Model.T'>S</mark>",
+   "served": "<mark title='a class=k'>S</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a class=k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true,
+   "candidateClass": "DYNAMIC_ATTRIBUTE"
+  },
+  {
+   "id": "S03-unquoted-literal",
+   "kind": "RAZOR",
+   "source": "<mark title=plain class=\"k\">S</mark>",
+   "served": "<mark title=plain class=\"k\">S</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "plain"
+    ],
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "CONFIRMED",
+   "twin": false
+  },
+  {
+   "id": "S04-malformed-quotes",
+   "kind": "RAZOR",
+   "source": "<mark title='a\" class=\"k'>S</mark>",
+   "served": "<mark title='a\" class=\"k'>S</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a\" class=\"k"
+    ]
+   ],
+   "expect": "CONFIRMED",
+   "twin": false
+  },
+  {
+   "id": "S05-duplicate-literal",
+   "kind": "RAZOR",
+   "source": "<mark class=\"a\" class=\"b\">S</mark>",
+   "served": "<mark class=\"a\" class=\"b\">S</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "class",
+     "a"
+    ]
+   ],
+   "expect": "CONFIRMED",
+   "twin": false
+  },
+  {
+   "id": "S06-no-space-between",
+   "kind": "RAZOR",
+   "source": "<mark title=\"a\"class=\"k\">S</mark>",
+   "served": "<mark title=\"a\"class=\"k\">S</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "CONFIRMED",
+   "twin": false
+  },
+  {
+   "id": "S07-self-closing-literal",
+   "kind": "RAZOR",
+   "source": "<mark class=\"k\"/>",
+   "served": "<mark class=\"k\"/>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "CONFIRMED",
+   "twin": false
+  },
+  {
+   "id": "S08-unquoted-slash-literal",
+   "kind": "RAZOR",
+   "source": "<mark class=k/>",
+   "served": "<mark class=k/>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "class",
+     "k/"
+    ]
+   ],
+   "expect": "CONFIRMED",
+   "twin": false
+  },
+  {
+   "id": "S09-entity-literal",
+   "kind": "RAZOR",
+   "source": "<mark title=\"a&amp;b\">S</mark>",
+   "served": "<mark title=\"a&amp;b\">S</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a&b"
+    ]
+   ],
+   "expect": "CONFIRMED",
+   "twin": false
+  },
+  {
+   "id": "S10-html-mailto",
+   "kind": "HTML",
+   "source": "<mark data-href=\"mailto:a@b.com\">S</mark>",
+   "served": "<mark data-href=\"mailto:a@b.com\">S</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "data-href",
+     "mailto:a@b.com"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": false,
+   "candidateClass": "DYNAMIC_ATTRIBUTE"
+  },
+  {
+   "id": "H01-vertical-tab",
+   "kind": "HTML",
+   "source": "<mark title=a\u000bclass=k>H</mark>",
+   "served": "<mark title=a\u000bclass=k>H</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a\u000bclass=k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "H02-no-break-space",
+   "kind": "HTML",
+   "source": "<mark title=a class=k>H</mark>",
+   "served": "<mark title=a class=k>H</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a class=k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "H03-line-separator",
+   "kind": "HTML",
+   "source": "<mark title=a class=k>H</mark>",
+   "served": "<mark title=a class=k>H</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a class=k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "H04-at-sign-in-static-html",
+   "kind": "HTML",
+   "source": "<mark title=@x(a class=k)>H</mark>",
+   "served": "<mark title=@x(a class=k)>H</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "@x(a"
+    ],
+    [
+     "class",
+     "k)"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "H05-razor-comment-syntax-in-html",
+   "kind": "HTML",
+   "source": "<p>@* <mark class=\"k\">H</mark> *@</p>",
+   "served": "<p>@* <mark class=\"k\">H</mark> *@</p>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "H06-tag-extent",
+   "kind": "HTML",
+   "source": "<mark title=\u000b\"x><mark class=\"k\">\" >H</mark></mark>",
+   "served": "<mark title=\u000b\"x><mark class=\"k\">\" >H</mark></mark>",
+   "tag": "mark",
+   "index": 1,
+   "attributes": [
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": true
+  },
+  {
+   "id": "H07-vt-between-attributes",
+   "kind": "HTML",
+   "source": "<mark title=\"a\"\u000bclass=\"k\">H</mark>",
+   "served": "<mark title=\"a\"\u000bclass=\"k\">H</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "a"
+    ],
+    [
+     "\u000bclass",
+     "k"
+    ]
+   ],
+   "expect": "NOT_CONFIRMED",
+   "twin": false
+  },
+  {
+   "id": "S11-html-unquoted-literal",
+   "kind": "HTML",
+   "source": "<mark title=t class=\"k\">S</mark>",
+   "served": "<mark title=t class=\"k\">S</mark>",
+   "tag": "mark",
+   "index": 0,
+   "attributes": [
+    [
+     "title",
+     "t"
+    ],
+    [
+     "class",
+     "k"
+    ]
+   ],
+   "expect": "CONFIRMED",
+   "twin": false
+  }
+ ]
+}

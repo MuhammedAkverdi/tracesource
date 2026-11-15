@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2b_01_unqualified_taghelper_add",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

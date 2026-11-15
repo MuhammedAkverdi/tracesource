@@ -1,0 +1,1120 @@
+{
+  "schemaVersion": "trace.a3.tag-helper-reference-profile/1",
+  "profile": {
+    "targetFramework": "net9.0",
+    "referencePackVersion": "9.0.20",
+    "assemblies": [
+      {
+        "file": "Microsoft.AspNetCore.Mvc.TagHelpers.dll",
+        "sha256": "2a9d229f3d3afe71db01b869e73edbbc29978082773c6d4122172d3cd193a2fd"
+      },
+      {
+        "file": "Microsoft.AspNetCore.Razor.dll",
+        "sha256": "01ba41b153aee88513d5d68cd6bc4b8f5f67c27c5126378064177170a3d46b98"
+      }
+    ]
+  },
+  "assembly": "Microsoft.AspNetCore.Mvc.TagHelpers",
+  "descriptors": [
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.AnchorTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "a",
+          "attributes": "asp-action",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "asp-controller",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "asp-area",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "asp-page",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "asp-page-handler",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "asp-fragment",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "asp-host",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "asp-protocol",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "asp-route",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "asp-all-route-data",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "asp-route-*",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.CacheTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "cache",
+          "attributes": "",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.ComponentTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "component",
+          "attributes": "type",
+          "parentTag": null,
+          "tagStructure": 2
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.DistributedCacheTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "distributed-cache",
+          "attributes": "name",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.EnvironmentTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "environment",
+          "attributes": "",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.FormActionTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "button",
+          "attributes": "asp-action",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "asp-controller",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "asp-area",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "asp-page",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "asp-page-handler",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "asp-fragment",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "asp-route",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "asp-all-route-data",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "asp-route-*",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=image], asp-action",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=image], asp-controller",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=image], asp-area",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=image], asp-page",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=image], asp-page-handler",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=image], asp-fragment",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=image], asp-route",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=image], asp-all-route-data",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=image], asp-route-*",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=submit], asp-action",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=submit], asp-controller",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=submit], asp-area",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=submit], asp-page",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=submit], asp-page-handler",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=submit], asp-fragment",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=submit], asp-route",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=submit], asp-all-route-data",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[type=submit], asp-route-*",
+          "parentTag": null,
+          "tagStructure": 2
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.FormTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "form",
+          "attributes": "",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.ImageTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "img",
+          "attributes": "asp-append-version,src",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "*",
+          "attributes": "[itemid^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "applet",
+          "attributes": "[archive^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "area",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "audio",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "base",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "blockquote",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "[formaction^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "del",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "embed",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "form",
+          "attributes": "[action^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "html",
+          "attributes": "[manifest^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "iframe",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "img",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "img",
+          "attributes": "[srcset^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[formaction^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "ins",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "link",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "menuitem",
+          "attributes": "[icon^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "object",
+          "attributes": "[archive^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "object",
+          "attributes": "[data^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "q",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "source",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "source",
+          "attributes": "[srcset^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "track",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "video",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "video",
+          "attributes": "[poster^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.InputTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "input",
+          "attributes": "asp-for",
+          "parentTag": null,
+          "tagStructure": 2
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.LabelTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "label",
+          "attributes": "asp-for",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.LinkTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "link",
+          "attributes": "asp-href-include",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "link",
+          "attributes": "asp-href-exclude",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "link",
+          "attributes": "asp-fallback-href",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "link",
+          "attributes": "asp-fallback-href-include",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "link",
+          "attributes": "asp-fallback-href-exclude",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "link",
+          "attributes": "asp-fallback-test-class",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "link",
+          "attributes": "asp-fallback-test-property",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "link",
+          "attributes": "asp-fallback-test-value",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "link",
+          "attributes": "asp-append-version",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "*",
+          "attributes": "[itemid^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "applet",
+          "attributes": "[archive^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "area",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "audio",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "base",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "blockquote",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "[formaction^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "del",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "embed",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "form",
+          "attributes": "[action^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "html",
+          "attributes": "[manifest^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "iframe",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "img",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "img",
+          "attributes": "[srcset^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[formaction^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "ins",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "link",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "menuitem",
+          "attributes": "[icon^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "object",
+          "attributes": "[archive^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "object",
+          "attributes": "[data^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "q",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "source",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "source",
+          "attributes": "[srcset^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "track",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "video",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "video",
+          "attributes": "[poster^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.OptionTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "option",
+          "attributes": "",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.PartialTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "partial",
+          "attributes": "name",
+          "parentTag": null,
+          "tagStructure": 2
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.PersistComponentStateTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "persist-component-state",
+          "attributes": "",
+          "parentTag": null,
+          "tagStructure": 2
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.RenderAtEndOfFormTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "form",
+          "attributes": "",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.ScriptTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "script",
+          "attributes": "asp-src-include",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "asp-src-exclude",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "asp-fallback-src",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "asp-fallback-src-include",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "asp-fallback-src-exclude",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "asp-fallback-test",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "asp-append-version",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "type",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "asp-importmap",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "*",
+          "attributes": "[itemid^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "a",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "applet",
+          "attributes": "[archive^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "area",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "audio",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "base",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "blockquote",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "button",
+          "attributes": "[formaction^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "del",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "embed",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "form",
+          "attributes": "[action^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "html",
+          "attributes": "[manifest^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "iframe",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "img",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "img",
+          "attributes": "[srcset^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "input",
+          "attributes": "[formaction^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "ins",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "link",
+          "attributes": "[href^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "menuitem",
+          "attributes": "[icon^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "object",
+          "attributes": "[archive^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "object",
+          "attributes": "[data^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "q",
+          "attributes": "[cite^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "script",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "source",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "source",
+          "attributes": "[srcset^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "track",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 2
+        },
+        {
+          "tag": "video",
+          "attributes": "[src^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "video",
+          "attributes": "[poster^='~/']",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.SelectTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "select",
+          "attributes": "asp-for",
+          "parentTag": null,
+          "tagStructure": 0
+        },
+        {
+          "tag": "select",
+          "attributes": "asp-items",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.TextAreaTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "textarea",
+          "attributes": "asp-for",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.ValidationMessageTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "span",
+          "attributes": "asp-validation-for",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    },
+    {
+      "type": "Microsoft.AspNetCore.Mvc.TagHelpers.ValidationSummaryTagHelper",
+      "file": null,
+      "unknown": false,
+      "rules": [
+        {
+          "tag": "div",
+          "attributes": "asp-validation-summary",
+          "parentTag": null,
+          "tagStructure": 0
+        }
+      ]
+    }
+  ]
+}

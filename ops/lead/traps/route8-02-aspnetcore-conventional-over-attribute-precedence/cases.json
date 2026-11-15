@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route8_02_aspnetcore_conventional_over_attribute_precedence",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

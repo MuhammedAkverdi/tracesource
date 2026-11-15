@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b3_h01",
+    "page": "/admin/harbor",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

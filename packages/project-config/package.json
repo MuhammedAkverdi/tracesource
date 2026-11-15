@@ -1,0 +1,29 @@
+{
+  "name": "project-config",
+  "version": "1.0.0",
+  "description": "TRACE-009A project configuration contract",
+  "main": "./src/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src/index.js",
+    "src/maven-build-graph.js",
+    "src/frontend-workspace.js",
+    "src/project-topology.js",
+    "src/multi-target.js",
+    "src/build-variants.js",
+    "src/enterprise-provenance.js",
+    "src/enterprise-pilot-acceptance.js",
+    "src/enterprise-pilot-evaluation.js"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test src/__tests__/config.test.js"
+  },
+  "author": "TRACE",
+  "license": "ISC"
+}

@@ -1,0 +1,71 @@
+{
+  "package": "conf-map-cov55",
+  "mode": "confidence-mapper",
+  "families": [
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "4ecd794e2018c337b55c5e06fbf7ea9f6335a035ea76c88c6b3deaf2ffd50105",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov55",
+      "input": {
+        "page": "/X",
+        "selector": "#btn",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #btn",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "location.href = ...",
+          "reasons": [
+            "LOCATION_ASSIGNMENT"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /X",
+          "route": "/X",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "XModel.OnGetListe()",
+          "route": "/X",
+          "reasons": [
+            "RAZOR_PAGE_HANDLER_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "package": "conf-map-cov7a-fix",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "d6a22e2e26660b6274b2ff51549d5fb830af68f66808101966892f962438792d",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "role-fix",
+      "input": {
+        "page": "/entries",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /entries/read",
+          "route": "/entries/read",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "EntryController.Read()",
+          "route": "/entries/read",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.65,
+          "symbol": "EntryDal.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_4",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.65,
+          "symbol": "Entries",
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "KNOWN_API_MODEL",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "STATIC_DATA_PATH_RESOLVED",
+            "STATIC_SQL_SINGLE_TABLE",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "package": "conf-map-cov12",
+  "mode": "confidence-mapper",
+  "families": [
+    "HTTP/Refit",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "6595841b8759c64ce4e985590ff8ae11a4724a231076e63c47b9661ed6f79470",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov12",
+      "input": {
+        "page": "/dock",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "window.print(...)",
+          "reasons": [
+            "WINDOW_PRINT_LOCAL_EFFECT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov12",
+      "input": {
+        "page": "/dock/other",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "window.print(...)",
+          "reasons": [
+            "WINDOW_PRINT_LOCAL_EFFECT"
+          ]
+        }
+      ]
+    }
+  ]
+}

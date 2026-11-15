@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route5_02_catchall_inversion",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

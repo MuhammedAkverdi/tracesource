@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_05_dal_factory_provider",
+    "page": "/customer",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

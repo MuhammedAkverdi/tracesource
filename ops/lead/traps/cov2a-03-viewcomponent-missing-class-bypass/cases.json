@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2a_03_missing_vc_class",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

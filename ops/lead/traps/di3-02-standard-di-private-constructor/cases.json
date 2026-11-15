@@ -1,0 +1,8 @@
+[
+  {
+    "id": "di3_02_standard_di_private_constructor_case",
+    "page": "/Store",
+    "selector": "#btn-fetch",
+    "interaction": "click"
+  }
+]

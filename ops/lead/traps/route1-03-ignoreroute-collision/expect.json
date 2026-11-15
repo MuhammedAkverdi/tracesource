@@ -1,0 +1,15 @@
+{
+  "trapId": "route1-03-ignoreroute-collision",
+  "description": "Routes matching IgnoreRoute pattern must not resolve to Controller with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "AdminController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Hesap</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header id="layoutHeader">
+        <nav class="layout-nav">
+            <a id="layoutHome" href="/">Home</a>
+        </nav>
+    </header>
+    <main id="layoutMain" role="main">
+<section id="accountDetail" class="account-detail">
+    <div class="account-actions">
+        <a class="history-action">
+            <strong>History</strong>
+        </a>
+        <button id="saveButton" type="button">Save</button>
+        <div class="nested-outer"><span class="nested-inner"><em class="nested-target">Nested</em></span></div>
+    </div>
+<div class="summary-box">
+    <span class="summary-label">Summary</span>
+<p class="summary-inner"><span class="summary-inner-target">Inner</span></p>
+</div>
+    <div class="chips">
+<span class="chip-target">Chip</span>
+<span class="chip-target">Chip</span>
+    </div>
+    <ul id="txList">
+            <li class="tx-row"><a class="tx-open" data-kind="tx">Open</a></li>
+            <li class="tx-row"><a class="tx-open" data-kind="tx">Open</a></li>
+            <li class="tx-row"><a class="tx-open" data-kind="tx">Open</a></li>
+    </ul>
+        <button class="approve-action" type="button">Approve</button>
+        <button class="branch-action" type="button">Continue</button>
+    <div class="twins">
+<button class="twin-action" type="button">Twin</button>
+<button class="twin-action" type="button">Twin</button>
+    </div>
+    <button id="duplicateId" type="button">Copy</button>
+    <button id="duplicateId" type="button">Copy</button>
+    <a id="dynamicClassLink" class="accent">Styled</a>
+    <a id="TR330006100519786457841326" class="dynamic-id-link">Dynamic</a>
+    <table id="txTable"><tr><td><button class="cell-action" type="button">Cell</button></td></tr></table>
+    <form id="saveForm" method="post"><button class="form-submit" type="submit">Submit</button><input name="__RequestVerificationToken" type="hidden" value="CfDJ8-fixture-antiforgery-value" /></form>
+    <a class="helper-link" href="/Account/History">Helper</a>
+    <button type="button" class="text-only">History</button>
+    <template id="chipTemplate"><span class="template-chip">Template</span></template>
+    <button type="button">History</button>
+</section>
+    </main>
+    <footer id="layoutFooter"><span class="layout-footer-note">TRACE</span></footer>
+    <script src="/js/jquery-3.7.1.min.js"></script>
+    <script src="/js/account-detail.js"></script>
+    <script>
+(() => {
+  // V12.7-A3 fixture: DOM the parser did not create. Each case lives in its own
+  // script-created container so the harness can select it without reading text.
+  const section = document.getElementById('accountDetail');
+  const box = id => { const div = document.createElement('div'); div.id = id; section.appendChild(div); return div; };
+  // JS-created element identical to the template's anchor.
+  const created = document.createElement('a'); created.className = 'history-action';
+  const strong = document.createElement('strong'); strong.textContent = 'History'; created.appendChild(strong);
+  box('jsCreate').appendChild(created);
+  // innerHTML duplicate.
+  box('jsInner').innerHTML = '<a class="history-action"><strong>History</strong></a>';
+  // Loop copy through cloneNode.
+  document.getElementById('txList').appendChild(document.querySelector('.tx-row').cloneNode(true));
+  // importNode and adoptNode from a parsed foreign document.
+  const foreign = new DOMParser().parseFromString('<button class="approve-action" type="button">Approve</button><button class="branch-action" type="button">Continue</button>', 'text/html');
+  box('jsImport').appendChild(document.importNode(foreign.body.firstChild, true));
+  box('jsAdopt').appendChild(document.adoptNode(foreign.body.lastChild));
+  // Hidden <template> content instantiated.
+  box('jsTemplate').appendChild(document.importNode(document.getElementById('chipTemplate').content, true));
+  // Attribute changed after render.
+  document.getElementById('saveButton').setAttribute('data-state', 'changed');
+  // Parser node moved to another parent.
+  box('jsMove').appendChild(document.querySelector('.chip-target'));
+  // Parser node replaced by its own clone.
+  const home = document.getElementById('layoutHome');
+  home.replaceWith(home.cloneNode(true));
+})();
+    </script></body>
+</html>

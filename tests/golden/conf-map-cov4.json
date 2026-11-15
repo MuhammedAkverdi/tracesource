@@ -1,0 +1,114 @@
+{
+  "package": "conf-map-cov4",
+  "mode": "confidence-mapper",
+  "families": [
+    "DATA/EF/Dapper",
+    "JS"
+  ],
+  "fixtureHash": "ffb7480f7c7d1cadad68aa0ea76e3116bb402472999fa6fb6703c5b4e1b55308",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov4",
+      "input": {
+        "page": "/Home/Index",
+        "selector": "#go",
+        "interaction": "submit"
+      },
+      "chainConfidence": 0.94,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "FORM",
+          "confidence": 0.94,
+          "symbol": "form",
+          "reasons": [
+            "FORM_OWNER_SYNTAX"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /Home/Save",
+          "route": "/Home/Save",
+          "reasons": [
+            "LITERAL_ROUTE",
+            "NATIVE_FORM_SUBMIT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "HomeController.Save()",
+          "route": "/Home/Save",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov4",
+      "input": {
+        "page": "/Home/Index",
+        "selector": "#adm",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #adm",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /Admin/Panel/Index",
+          "route": "/Admin/Panel/Index",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.65,
+          "symbol": "PanelController.Index()",
+          "route": "/Admin/Panel/Index",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "VIEW_RENDER_CONTINUATION_UNVERIFIED"
+          ]
+        }
+      ]
+    }
+  ]
+}

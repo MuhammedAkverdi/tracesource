@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route3_02_cors_trailing_slash",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

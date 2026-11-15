@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2c_03_braceless_conditional_render",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

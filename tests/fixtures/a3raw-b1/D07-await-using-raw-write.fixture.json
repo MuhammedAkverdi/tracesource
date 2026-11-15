@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "path": "Web/Web.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk.Web\"><PropertyGroup><TargetFramework>net9.0</TargetFramework></PropertyGroup></Project>"
+    },
+    {
+      "path": "Web/Types.cs",
+      "text": "using Microsoft.AspNetCore.Html; using Microsoft.AspNetCore.Mvc.Rendering;\npublic static class RawFactory { public static IHtmlContent Create()=>new HtmlString(\"<button id=\\\"audit-target\\\">raw</button>\"); public static IHtmlContent Ext(this IHtmlHelper html)=>Create(); }\npublic sealed class AuditModel { public IHtmlContent Raw=>RawFactory.Create(); public object Box=>RawFactory.Create(); public string Text=>\"safe\"; }\npublic static class Ambient { public static System.IO.TextWriter Sink; }\n"
+    },
+    {
+      "path": "Web/Delta.cs",
+      "text": "public sealed class DeltaAsync:System.IAsyncDisposable {public System.Threading.Tasks.ValueTask DisposeAsync(){RawFactory.Create().WriteTo(Ambient.Sink,System.Text.Encodings.Web.HtmlEncoder.Default);return default;}}"
+    },
+    {
+      "path": "Web/Views/Audit.cshtml",
+      "text": "@{Ambient.Sink=ViewContext.Writer;await using(var x=new DeltaAsync()){}}<button id=\"audit-target\">literal</button>"
+    }
+  ]
+}

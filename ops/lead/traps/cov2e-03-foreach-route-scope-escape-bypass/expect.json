@@ -1,0 +1,19 @@
+{
+  "trapId": "cov2e-03-foreach-route-scope-escape-bypass",
+  "description": "An element using @row.Id after the nested foreach block has already closed (where a C# line comment inside the foreach body contains a quote that masks the closing brace) is out of scope and must not produce high confidence route binding",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "ENDPOINT",
+      "confidence": 0.96
+    },
+    {
+      "kind": "ACTION",
+      "confidence": 0.94
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

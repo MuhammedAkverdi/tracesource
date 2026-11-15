@@ -1,0 +1,102 @@
+@model AccountListViewModel
+@{
+    ViewData["Title"] = "Hesap Listesi";
+}
+<section>
+    <h1>Hesap Listesi</h1>
+    <div class="toolbar">
+        <label for="account-type-filter">Hesap Türü:</label>
+        <select id="account-type-filter" onchange="applyAccountFilter()">
+            <option value="">Tümü</option>
+            @foreach (var type in Model.AccountTypes)
+            {
+                <option value="@type" selected="@(type == Model.SelectedType)">@type</option>
+            }
+        </select>
+        <button type="button" id="toggle-currency" class="btn" onclick="toggleCurrencyDisplay()">Döviz Gösterimi</button>
+        <button type="button" id="refresh-balances" class="btn" onclick="refreshBalances()">Bakiyeleri Yenile</button>
+        <span id="list-total" class="muted"></span>
+    </div>
+    <table class="data-table" id="accounts-table">
+        <thead>
+            <tr>
+                <th>Hesap No</th>
+                <th>Tür</th>
+                <th>Döviz</th>
+                <th>Bakiye</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var account in Model.Accounts.Items)
+            {
+                <tr data-account-id="@account.AccountId" data-balance="@account.Balance.ToString("0.00", CultureInfo.InvariantCulture)" data-currency="@account.Currency">
+                    <td>@account.AccountNumber</td>
+                    <td>@account.AccountType</td>
+                    <td class="currency-cell">@account.Currency</td>
+                    <td class="balance-cell">@account.Balance.ToString("N2")</td>
+                    <td>@account.Status</td>
+                    <td>
+                        <a asp-controller="Accounts" asp-action="Detail" asp-route-id="@account.AccountId" class="account-detail" data-role="account-detail">Hesap Detayı</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="pager">
+        @if (Model.Accounts.HasPrevious)
+        {
+            <a asp-controller="Home" asp-action="Index" asp-route-type="@Model.SelectedType" asp-route-page="@(Model.Accounts.Page - 1)"
+               class="page-link" data-page="@(Model.Accounts.Page - 1)">Önceki</a>
+        }
+        <span class="muted">Sayfa @Model.Accounts.Page / @Model.Accounts.TotalPages (@Model.Accounts.TotalCount hesap)</span>
+        @if (Model.Accounts.HasNext)
+        {
+            <a asp-controller="Home" asp-action="Index" asp-route-type="@Model.SelectedType" asp-route-page="@(Model.Accounts.Page + 1)"
+               class="page-link" data-page="@(Model.Accounts.Page + 1)">Sonraki</a>
+        }
+    </div>
+</section>
+@section Scripts {
+<script>
+    var bankTwinList = {
+        currencyMode: 'code',
+        symbols: { TRY: '₺', USD: '$', EUR: '€' }
+    };
+
+    function applyAccountFilter() {
+        var selected = $('#account-type-filter').val();
+        window.location.href = '/?type=' + encodeURIComponent(selected) + '&page=1';
+    }
+
+    function toggleCurrencyDisplay() {
+        bankTwinList.currencyMode = bankTwinList.currencyMode === 'code' ? 'symbol' : 'code';
+        $('#accounts-table tbody tr').each(function () {
+            var row = $(this);
+            var currency = row.data('currency');
+            var cell = row.find('.currency-cell');
+            if (bankTwinList.currencyMode === 'symbol') {
+                cell.text(bankTwinList.symbols[currency] || currency);
+            } else {
+                cell.text(currency);
+            }
+        });
+    }
+
+    function refreshBalances() {
+        var total = 0;
+        $('#accounts-table tbody tr').each(function () {
+            var row = $(this);
+            var balance = parseFloat(row.data('balance'));
+            row.find('.balance-cell').text(BankTwin.formatMoney(balance));
+            total += balance;
+        });
+        $('#list-total').text('Liste toplamı: ' + BankTwin.formatMoney(total));
+    }
+
+    $(function () {
+        $('#list-total').text('Liste toplamı: —');
+    });
+</script>
+}

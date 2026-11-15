@@ -1,0 +1,19 @@
+{
+  "trapId": "cov2b-04-ajax-beginform-netcore-bypass",
+  "description": "Ajax.BeginForm is unsupported in ASP.NET Core (net9.0) and must not produce high confidence form submission chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    },
+    {
+      "kind": "FORM",
+      "confidence": 0.94
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

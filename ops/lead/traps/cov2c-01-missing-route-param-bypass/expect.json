@@ -1,0 +1,21 @@
+{
+  "trapId": "cov2c-01-missing-route-param-bypass",
+  "description": "Anchor tag targeting action with required route parameter without asp-route-id cannot generate href; must not produce high confidence chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

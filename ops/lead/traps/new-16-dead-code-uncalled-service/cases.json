@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_uncalled_service_method",
+    "page": "/account",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

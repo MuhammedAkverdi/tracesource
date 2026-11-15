@@ -1,0 +1,15 @@
+{
+  "trapId": "di3-03-standard-di-circular-dependency",
+  "description": "AddScoped registration of class with self or circular constructor dependency must not produce chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "BrokenStoreService.Read"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

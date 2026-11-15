@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2d_02_dynamic_route_param",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

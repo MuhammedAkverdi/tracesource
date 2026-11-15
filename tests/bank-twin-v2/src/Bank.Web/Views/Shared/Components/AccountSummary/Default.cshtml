@@ -1,0 +1,16 @@
+@model List<Bank.Web.Models.AccountViewModel>
+
+<bank-card title="Finansal Varlık Özeti" variant="primary" card-id="vc-account-summary-card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <div style="font-size:12px; color:#64748b;">Toplam Türk Lirası Varlığı</div>
+            <div style="font-size:24px; font-weight:bold; color:#0b3c5d;" id="vc-total-balance-display">
+                @string.Format("{0:N2} TRY", ViewBag.TotalTryBalance)
+            </div>
+        </div>
+        <div>
+            <bank-badge variant="success" text="@($"{ViewBag.AccountCount} Aktif Hesap")"></bank-badge>
+            <button type="button" class="btn btn-outline" id="btn-refresh-summary" style="margin-left:8px; font-size:12px;">Yenile</button>
+        </div>
+    </div>
+</bank-card>

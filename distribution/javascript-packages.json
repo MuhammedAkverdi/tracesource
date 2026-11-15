@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.0.0",
+  "traceVersion": "1.0.0",
+  "packages": [
+    {
+      "directory": "packages/project-config",
+      "name": "project-config",
+      "version": "1.0.0",
+      "main": "./src/index.js",
+      "exports": {
+        ".": "./src/index.js"
+      },
+      "files": [
+        "src/index.js",
+        "src/maven-build-graph.js",
+        "src/frontend-workspace.js",
+        "src/project-topology.js",
+        "src/multi-target.js",
+        "src/build-variants.js",
+        "src/enterprise-provenance.js",
+        "src/enterprise-pilot-acceptance.js",
+        "src/enterprise-pilot-evaluation.js"
+      ],
+      "archiveFiles": [
+        "package/README.md",
+        "package/package.json",
+        "package/src/index.js",
+        "package/src/maven-build-graph.js",
+        "package/src/frontend-workspace.js",
+        "package/src/project-topology.js",
+        "package/src/multi-target.js",
+        "package/src/build-variants.js",
+        "package/src/enterprise-provenance.js",
+        "package/src/enterprise-pilot-acceptance.js",
+        "package/src/enterprise-pilot-evaluation.js"
+      ],
+      "dependencies": {},
+      "peerDependencies": {},
+      "publicSymbols": [
+        "BUILD_VARIANT_ERROR_CODES",
+        "BuildVariantError",
+        "ConfigError",
+        "ENTERPRISE_PILOT_ACCEPTANCE_ERROR_CODES",
+        "ENTERPRISE_PILOT_EVALUATION_ERROR_CODES",
+        "ENTERPRISE_PROVENANCE_ERROR_CODES",
+        "ERROR_CODES",
+        "EnterprisePilotAcceptanceError",
+        "EnterprisePilotEvaluationError",
+        "EnterpriseProvenanceError",
+        "FRONTEND_WORKSPACE_ERROR_CODES",
+        "FrontendWorkspaceError",
+        "MAVEN_GRAPH_ERROR_CODES",
+        "MULTI_TARGET_ERROR_CODES",
+        "MavenBuildGraphError",
+        "MultiTargetError",
+        "PROJECT_TOPOLOGY_ERROR_CODES",
+        "ProjectTopologyError",
+        "buildEnterprisePilotEvaluation",
+        "buildEnterpriseProvenance",
+        "buildMultiTargetEvidence",
+        "buildProjectTopology",
+        "discoverFrontendWorkspace",
+        "discoverMavenBuildGraph",
+        "discoverProjectTopology",
+        "loadConfig",
+        "planTargets",
+        "resolveBuildVariants",
+        "resolveFrontendAlias",
+        "resolveFrontendImport",
+        "runEnterprisePilotAcceptance",
+        "validateConfig",
+        "verifyBuildVariantPlan",
+        "verifyEnterprisePilotAcceptance",
+        "verifyEnterprisePilotEvaluation",
+        "verifyEnterpriseProvenance",
+        "verifyFrontendWorkspace",
+        "verifyMavenBuildGraph",
+        "verifyMultiTargetEvidence",
+        "verifyProjectTopology",
+        "verifyTargetPlan"
+      ]
+    },
+    {
+      "directory": "packages/frontend-instrumenter",
+      "name": "@trace/frontend-instrumenter",
+      "version": "1.0.0",
+      "main": "./src/public.js",
+      "exports": {
+        ".": "./src/public.js",
+        "./vite": "./src/vite-plugin.js"
+      },
+      "files": [
+        "src/index.js",
+        "src/public.js",
+        "src/vite-plugin.js"
+      ],
+      "archiveFiles": [
+        "package/package.json",
+        "package/src/index.js",
+        "package/src/public.js",
+        "package/src/vite-plugin.js"
+      ],
+      "dependencies": {
+        "typescript": "^5.9.3"
+      },
+      "peerDependencies": {
+        "vite": ">=5.0.0"
+      },
+      "publicSymbols": [
+        "computeFileSha256",
+        "detectCollisions",
+        "generateTraceId",
+        "instrumentSource",
+        "isDomElement",
+        "normalizeRelativePath",
+        "traceInstrumenterPlugin"
+      ]
+    },
+    {
+      "directory": "packages/evidence-model",
+      "name": "evidence-model",
+      "version": "1.0.0",
+      "main": "./src/index.js",
+      "exports": {
+        ".": "./src/index.js"
+      },
+      "files": [
+        "src/index.js",
+        "src/language-neutral-ir.js",
+        "src/provenance.js"
+      ],
+      "archiveFiles": [
+        "package/package.json",
+        "package/src/index.js",
+        "package/src/language-neutral-ir.js",
+        "package/src/provenance.js"
+      ],
+      "dependencies": {},
+      "peerDependencies": {},
+      "publicSymbols": [
+        "LANGUAGE_NEUTRAL_IR_ERROR_CODES",
+        "LANGUAGE_NEUTRAL_IR_FORMAT_VERSION",
+        "LANGUAGE_NEUTRAL_IR_LANGUAGES",
+        "LANGUAGE_NEUTRAL_IR_NODE_KINDS",
+        "LANGUAGE_NEUTRAL_IR_RELATION_KINDS",
+        "LANGUAGE_NEUTRAL_IR_VERIFICATION_STATES",
+        "LanguageNeutralIRError",
+        "bridgeFrontendManifestToIR",
+        "bridgeJavaIndexToIR",
+        "bridgeTraceEvidenceToIR",
+        "buildLanguageNeutralIR",
+        "createCanonicalEdgeId",
+        "createCanonicalNodeId",
+        "findEdges",
+        "findNodes",
+        "resolveTrace",
+        "tracePathInIR",
+        "verifyLanguageNeutralIR",
+        "verifyRuntimeProvenance"
+      ]
+    },
+    {
+      "directory": "packages/language-adapter-sdk",
+      "name": "@trace/language-adapter-sdk",
+      "version": "1.0.0",
+      "main": "./src/index.js",
+      "exports": {
+        ".": "./src/index.js"
+      },
+      "files": [
+        "README.md",
+        "src/index.js"
+      ],
+      "archiveFiles": [
+        "package/README.md",
+        "package/package.json",
+        "package/src/index.js"
+      ],
+      "dependencies": {
+        "evidence-model": "1.0.0"
+      },
+      "peerDependencies": {},
+      "publicSymbols": [
+        "LANGUAGE_ADAPTER_CAPABILITIES",
+        "LANGUAGE_ADAPTER_ERROR_CODES",
+        "LANGUAGE_ADAPTER_SDK_FORMAT_VERSION",
+        "LanguageAdapterError",
+        "createLanguageAdapterRegistry",
+        "createLanguageAnalysisContext",
+        "createLanguageVerifierRegistry",
+        "runLanguageAdapter",
+        "runLanguageAdapterContract",
+        "validateLanguageAdapterDescriptor",
+        "validateLanguageVerifierDescriptor",
+        "verifyLanguageAdapterResult"
+      ]
+    },
+    {
+      "directory": "packages/cli",
+      "name": "@trace/cli",
+      "version": "1.0.0",
+      "bin": {
+        "trace": "./bin/trace.js"
+      },
+      "main": "./src/index.js",
+      "exports": {
+        ".": "./src/index.js"
+      },
+      "files": [
+        "bin/trace.js",
+        "src/index.js",
+        "src/init.js",
+        "src/validate.js",
+        "src/generate.js",
+        "src/analyze.js",
+        "src/pilot.js"
+      ],
+      "archiveFiles": [
+        "package/bin/trace.js",
+        "package/package.json",
+        "package/src/analyze.js",
+        "package/src/generate.js",
+        "package/src/index.js",
+        "package/src/init.js",
+        "package/src/pilot.js",
+        "package/src/validate.js"
+      ],
+      "dependencies": {
+        "evidence-model": "1.0.0",
+        "project-config": "1.0.0"
+      },
+      "peerDependencies": {},
+      "publicSymbols": [
+        "CliError",
+        "ENTERPRISE_PILOT_EVALUATION_ERROR_CODES",
+        "EnterprisePilotEvaluationError",
+        "buildEnterprisePilotEvaluation",
+        "runOfflinePreflight",
+        "traceAnalyze",
+        "traceGenerate",
+        "traceInit",
+        "tracePilot",
+        "traceValidate",
+        "verifyEnterprisePilotEvaluation"
+      ]
+    }
+  ]
+}

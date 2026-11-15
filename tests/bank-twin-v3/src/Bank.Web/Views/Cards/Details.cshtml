@@ -1,0 +1,54 @@
+@model Bank.Web.Models.CardViewModel
+@{
+    ViewBag.ActiveMenu = "Cards";
+}
+
+<div class="card-details-container">
+    <div style="margin-bottom:16px;">
+        <a asp-controller="Cards" asp-action="Index" class="btn btn-outline" id="link-back-cards">&larr; Kartlara Dön</a>
+    </div>
+
+    <bank-card title="@($"{Model.CardType} Kart Yönetimi")" variant="primary" card-id="card-management-box">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:24px;">
+            <div>
+                <small style="color:#64748b;">Kart Numarası</small>
+                <div style="font-weight:bold; font-size:16px; letter-spacing:1px;">@Model.CardNumber</div>
+            </div>
+            <div>
+                <small style="color:#64748b;">Kart Durumu</small>
+                <div>@Html.Raw(Model.FormattedStatusHtml)</div>
+            </div>
+            <div>
+                <small style="color:#64748b;">Mevcut Limit</small>
+                <div style="font-weight:bold; font-size:18px;">@Model.FormattedLimit</div>
+            </div>
+            <div>
+                <small style="color:#64748b;">Kullanılabilir Limit</small>
+                <div style="font-weight:bold; font-size:18px; color:#137333;">@Model.FormattedAvailable</div>
+            </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; border-top:1px solid #edf2f7; padding-top:20px;">
+            <div>
+                <h4>Limit Güncelleme</h4>
+                <form method="post" asp-controller="Cards" asp-action="UpdateLimit" asp-route-id="@Model.Id" id="form-update-card-limit">
+                    <div class="form-group">
+                        <label for="input-new-card-limit" class="form-label">Yeni Kart Limiti (TRY)</label>
+                        <input type="number" step="500" name="limit" id="input-new-card-limit" class="form-control" value="@Model.CardLimit" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-card-limit">Limiti Güncelle</button>
+                </form>
+            </div>
+
+            <div>
+                <h4>Kart Güvenlik İşlemleri</h4>
+                <p style="font-size:13px; color:#64748b;">Kartınızı geçici olarak dondurabilir veya yeniden aktif hale getirebilirsiniz.</p>
+                <form method="post" asp-controller="Cards" asp-action="Freeze" asp-route-id="@Model.Id" id="form-freeze-card">
+                    <button type="submit" class="btn @(Model.Status == "Active" ? "btn-secondary" : "btn-primary")" id="btn-toggle-card-freeze">
+                        @(Model.Status == "Active" ? "Kartı Geçici Dondur" : "Kart Dondurmasını Kaldır")
+                    </button>
+                </form>
+            </div>
+        </div>
+    </bank-card>
+</div>

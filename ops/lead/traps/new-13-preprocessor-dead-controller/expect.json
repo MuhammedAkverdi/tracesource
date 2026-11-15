@@ -1,0 +1,15 @@
+{
+  "trapId": "new-13-preprocessor-dead-controller",
+  "description": "Controller enclosed in #if DEBUG must not be resolved when build defines PRODUCTION",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "DebugToolsController.Purge"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

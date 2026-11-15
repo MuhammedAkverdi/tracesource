@@ -1,0 +1,19 @@
+{
+  "trapId": "cov2b-01-unqualified-taghelper-add-bypass",
+  "description": "Unqualified TagHelper type name in @addTagHelper must not load tag helper or produce high confidence chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    },
+    {
+      "kind": "ACTION",
+      "symbol": "anchor navigation"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

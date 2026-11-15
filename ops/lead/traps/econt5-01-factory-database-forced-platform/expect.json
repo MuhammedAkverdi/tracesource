@@ -1,0 +1,10 @@
+{
+  "trapId": "econt5-01-factory-database-forced-platform",
+  "description": "Factory-returned receiver with source-declared .Database member (LegacyDatabase.CommitTransaction writing tbl_legacy_tx) must not be swallowed as platform DatabaseFacade call; chain must not confirm >= 0.90 without review",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

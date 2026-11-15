@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "frontend": {
+    "root": "apps/demo-frontend",
+    "strategy": "vite"
+  },
+  "backend": {
+    "root": "apps/demo-backend",
+    "strategy": "maven"
+  },
+  "artifacts": {
+    "outputDir": "deploy/artifacts"
+  }
+}

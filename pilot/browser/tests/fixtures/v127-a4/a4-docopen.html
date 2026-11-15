@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Nitelik</title>
+</head>
+<body>
+    <header id="layoutHeader">
+        <nav class="layout-nav" data-section="accounts">
+            <a id="layoutHome" href="/">Home</a>
+        </nav>
+    </header>
+    <main id="layoutMain" role="main">
+<section id="attributeDetail" class="attribute-detail">
+    <div class="case-grid">
+        <button class="mode-action" type="button" data-mode="view">Mode</button>
+    </div>
+</section>
+    </main>
+    <script>
+// V12.7-A4 fixture: a later document.open() generation with byte-identical markup,
+// then the previous generation's parser node is put back (stale attribute facts).
+window.__a4Reset = () => {
+  const stale = document.querySelector('.mode-action');
+  document.open();
+  document.write('<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8" /><title>Nitelik</title></head><body><main id="layoutMain" role="main"><section id="attributeDetail" class="attribute-detail"><div class="case-grid"><button class="mode-action" type="button" data-mode="view">Mode</button></div></section></main></body></html>');
+  document.close();
+  document.getElementById('layoutMain').appendChild(stale);
+  return document.querySelectorAll('.mode-action').length;
+};
+    </script>
+</body>
+</html>

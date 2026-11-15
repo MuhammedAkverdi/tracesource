@@ -1,0 +1,8 @@
+@model Offline.Unavailable.FeatureViewModel
+@{
+    var feature = Model;
+}
+@if (feature.IsEnabled)
+{
+    <a id="go" href="/result">Go</a>
+}

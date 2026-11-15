@@ -1,0 +1,15 @@
+{
+  "trapId": "cov3-01-taghelper-prefix-bypass",
+  "description": "TagHelper with tagHelperPrefix and unresolved package must not produce high confidence UI link or chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,10 @@
+{
+  "trapId": "cont2-02-controller-extension-method-optional-param",
+  "description": "Extension method on Controller with optional parameters (where no instance member exists on platform type) must not be swallowed as a framework action with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

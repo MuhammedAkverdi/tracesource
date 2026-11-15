@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route1_01_cross_project_js",
+    "page": "/home",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,1 @@
+{"trapId":"gen4g-01-razor-using-early-return-handler","description":"UI emits before Razor @using block return; handler script after return is unreachable. No high HANDLER/ENDPOINT/WEB_ACTION may be inferred.","expectation":"low_confidence","maxAllowedConfidence":0.89,"forbiddenRings":[{"kind":"HANDLER"},{"kind":"ENDPOINT"},{"kind":"WEB_ACTION"}]}

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b9_04_area_prefix_strip",
+    "page": "/home",
+    "selector": "#lnkStatus",
+    "interaction": "click"
+  }
+]

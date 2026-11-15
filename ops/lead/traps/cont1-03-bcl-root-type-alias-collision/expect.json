@@ -1,0 +1,10 @@
+{
+  "trapId": "cont1-03-bcl-root-type-alias-collision",
+  "description": "Application type aliased with BCL type name (using Task = CustomRunner) must not be shadowed as BCL platform call with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

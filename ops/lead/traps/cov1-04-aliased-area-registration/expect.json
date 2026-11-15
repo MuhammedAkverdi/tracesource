@@ -1,0 +1,15 @@
+{
+  "trapId": "cov1-04-aliased-area-registration",
+  "description": "MVC5 AreaRegistration using namespace alias must not bypass area veto",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.90
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

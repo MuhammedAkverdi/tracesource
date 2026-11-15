@@ -1,0 +1,13 @@
+{
+  "trapId": "conf-06-table-attr-partial-class",
+  "description": "Conflicting [Table] attributes across partial class declarations cannot yield high confidence table binding",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "Accounts_Historical",
+    "Accounts_Active"
+  ],
+  "forbiddenOperations": []
+}

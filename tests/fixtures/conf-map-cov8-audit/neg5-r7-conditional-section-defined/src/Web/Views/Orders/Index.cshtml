@@ -1,0 +1,6 @@
+<button id="go" type="button">Go</button>
+@section Scripts {
+<script>
+document.getElementById("go").addEventListener("click", function() { fetch('@Url.Action(dynamicAct, "Orders")'); });
+</script>
+}

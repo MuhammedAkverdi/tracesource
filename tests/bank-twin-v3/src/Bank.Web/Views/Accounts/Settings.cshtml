@@ -1,0 +1,30 @@
+@model Bank.Web.Models.UpdateAccountSettingsForm
+@{
+    ViewBag.ActiveMenu = "Accounts";
+    int accountId = ViewBag.AccountId;
+    string accountNumber = ViewBag.AccountNumber;
+}
+
+<div class="account-settings-container">
+    <div style="margin-bottom:16px;">
+        <a asp-controller="Accounts" asp-action="Detail" asp-route-id="@accountId" class="btn btn-outline" id="link-back-account-detail">&larr; Hesap Detayına Dön</a>
+    </div>
+
+    <bank-card title="@($"Hesap Ayarları: {accountNumber}")" variant="default" card-id="card-account-settings">
+        <form method="post" asp-controller="Accounts" asp-action="Settings" asp-route-id="@accountId" id="form-account-settings">
+            <div class="form-group">
+                <label for="account-status-select" class="form-label">Hesap Durumu</label>
+                <select name="Status" id="account-status-select" class="form-control" style="max-width:300px;">
+                    <option value="Active" selected="@(Model.Status == "Active")">Aktif</option>
+                    <option value="Inactive" selected="@(Model.Status == "Inactive")">Pasif (Geçici Kullanım Dışı)</option>
+                </select>
+                <small class="text-muted">Pasif durumdaki hesaplardan para transferi yapılamaz.</small>
+            </div>
+
+            <div style="margin-top:20px;">
+                <button type="submit" class="btn btn-primary" id="btn-save-account-settings">Ayarları Kaydet</button>
+                <a asp-controller="Accounts" asp-action="Detail" asp-route-id="@accountId" class="btn btn-outline" id="btn-cancel-settings" style="margin-left:8px;">İptal</a>
+            </div>
+        </form>
+    </bank-card>
+</div>

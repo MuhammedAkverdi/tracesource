@@ -1,0 +1,18 @@
+{
+  "trapId": "cov2d-01-viewcomponent-standard-library-bypass",
+  "description": "Elements inside <vc:...> ViewComponent body defined in referenced standard library (Microsoft.NET.Sdk) are suppressed and not rendered in DOM; must not produce high confidence chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    },
+    {
+      "kind": "ACTION"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

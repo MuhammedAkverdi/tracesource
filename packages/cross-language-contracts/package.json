@@ -1,0 +1,28 @@
+{
+  "name": "@trace/cross-language-contracts",
+  "version": "1.0.0",
+  "description": "Deterministic, fail-closed cross-language OpenAPI contract orchestrator for TRACE",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "README.md",
+    "src"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test ../../tests/cross-language-contracts/cross-language-contracts.test.js"
+  },
+  "dependencies": {
+    "@trace/csharp-dotnet-adapter": "1.0.0",
+    "@trace/javascript-typescript-adapter": "1.0.5",
+    "@trace/kotlin-jvm-adapter": "1.0.0",
+    "@trace/language-adapter-sdk": "1.0.0",
+    "@trace/polyglot-beta": "1.0.0",
+    "evidence-model": "1.0.0"
+  }
+}

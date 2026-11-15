@@ -1,0 +1,32 @@
+{
+  "package": "conf-map-cov6",
+  "mode": "catalog-only",
+  "families": [
+    "DI",
+    "ROUTE",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "44f2662f63a614be95b6d7b977f75df779166fd7641f317111b7469ada7924b3",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "conf-map-cov6-catalog",
+      "input": {
+        "page": "/",
+        "selector": "GET /",
+        "interaction": "http"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0,
+          "reasons": [
+            "ROUTE_UNRESOLVED"
+          ]
+        }
+      ]
+    }
+  ]
+}

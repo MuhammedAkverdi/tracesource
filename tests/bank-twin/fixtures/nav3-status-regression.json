@@ -1,0 +1,989 @@
+{
+  "schema": "trace.nav3.recorded-status-regression/1",
+  "originalHead": "d8c2422909f587d171764fc2eb6d89fbcdf1ec7e",
+  "sourceReportSha256": [
+    "5f0bde36698ef4f791fafd35902f0ddba736d9edb63ab1c2b318bf290b835bce"
+  ],
+  "steps": [
+    {
+      "caseId": "BT2-016",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "c88a56d3efcba69cdde80746f52c5fbab63e2ac120ad17e29050131fabe01e6d",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "GET",
+              "path": "/{segment}/{n}",
+              "pathId": "c88a56d3efcba69cdde80746f52c5fbab63e2ac120ad17e29050131fabe01e6d"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-028",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "86fc3ef33b77079ff26c3e5a9ec57c1d2013fdecdf5df54cfe897282a92014a2",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "GET",
+              "path": "/{segment}/{n}",
+              "pathId": "86fc3ef33b77079ff26c3e5a9ec57c1d2013fdecdf5df54cfe897282a92014a2"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-017",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "c88a56d3efcba69cdde80746f52c5fbab63e2ac120ad17e29050131fabe01e6d",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "GET",
+              "path": "/{segment}/{n}",
+              "pathId": "c88a56d3efcba69cdde80746f52c5fbab63e2ac120ad17e29050131fabe01e6d"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-018",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "2b6954226acbc811598ba7f42544c781a714c4f0127273912e234f5e06f9242c",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "GET",
+              "path": "/{segment}/{n}",
+              "pathId": "2b6954226acbc811598ba7f42544c781a714c4f0127273912e234f5e06f9242c"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-019",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}/{segment}",
+          "pathId": "a40a20045c21b402a038c13d51ea43871c7e02926d8d0ca5e5f6eb39624d2196",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "GET",
+              "path": "/{segment}/{n}/{segment}",
+              "pathId": "a40a20045c21b402a038c13d51ea43871c7e02926d8d0ca5e5f6eb39624d2196"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-020",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/{segment}/{n}/{segment}",
+          "pathId": "a40a20045c21b402a038c13d51ea43871c7e02926d8d0ca5e5f6eb39624d2196",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "c88a56d3efcba69cdde80746f52c5fbab63e2ac120ad17e29050131fabe01e6d",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "POST",
+              "path": "/{segment}/{n}/{segment}",
+              "pathId": "a40a20045c21b402a038c13d51ea43871c7e02926d8d0ca5e5f6eb39624d2196"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-021",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "d53ce2c53a4f0f3597cb3ed3a05fa63b1d7cc1a9bc117a091eeaf6ae6dfde29a",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "GET",
+              "path": "/{segment}/{n}",
+              "pathId": "d53ce2c53a4f0f3597cb3ed3a05fa63b1d7cc1a9bc117a091eeaf6ae6dfde29a"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-022",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "d53ce2c53a4f0f3597cb3ed3a05fa63b1d7cc1a9bc117a091eeaf6ae6dfde29a",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "GET",
+              "path": "/{segment}/{n}",
+              "pathId": "d53ce2c53a4f0f3597cb3ed3a05fa63b1d7cc1a9bc117a091eeaf6ae6dfde29a"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-023",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "a3c0ecfb5683c48446b8dea942199d1963cc7fe39e8deaf7f9709075446eccd2",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "GET",
+              "path": "/{segment}/{n}",
+              "pathId": "a3c0ecfb5683c48446b8dea942199d1963cc7fe39e8deaf7f9709075446eccd2"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-024",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/{segment}/{n}/{segment}",
+          "pathId": "9714855caf04a4501eaf83abc178ad7aec0175a9943b73923abb643584a73bc9",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "d53ce2c53a4f0f3597cb3ed3a05fa63b1d7cc1a9bc117a091eeaf6ae6dfde29a",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "POST",
+              "path": "/{segment}/{n}/{segment}",
+              "pathId": "9714855caf04a4501eaf83abc178ad7aec0175a9943b73923abb643584a73bc9"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-025",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/{segment}/{n}/{segment}",
+          "pathId": "084f09829e1e64ab7c004d5c7ff4b42130f22417d5e31d3a4326ab3e8e921b98",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "d53ce2c53a4f0f3597cb3ed3a05fa63b1d7cc1a9bc117a091eeaf6ae6dfde29a",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "POST",
+              "path": "/{segment}/{n}/{segment}",
+              "pathId": "084f09829e1e64ab7c004d5c7ff4b42130f22417d5e31d3a4326ab3e8e921b98"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-026",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/{segment}/create",
+          "pathId": "bea4049aa46badc73ce4d4b3520d9e7b6c21ef9875b9c0d83dee1bb700ea9896",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}",
+          "pathId": "afe0d8aa47a54c1ad0c5f2d4e3cf37c22a1257996310ac6dca5bfd66f48b0ab2",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "POST",
+              "path": "/{segment}/create",
+              "pathId": "bea4049aa46badc73ce4d4b3520d9e7b6c21ef9875b9c0d83dee1bb700ea9896"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-027",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/{segment}/{segment}",
+          "pathId": "b256cf88b783439ff8176793d012b15919a17d1846cdd6c43faf53e7f054544e",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}",
+          "pathId": "89347bb23a645278522a8cfd5dd8001ca6b244aa6898972d5af26a6dbaf33f55",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "POST",
+              "path": "/{segment}/{segment}",
+              "pathId": "b256cf88b783439ff8176793d012b15919a17d1846cdd6c43faf53e7f054544e"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-029",
+      "type": "click",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchMouseEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/{segment}/{n}",
+          "pathId": "53051faaef85ee6dc66faac5e411d6a5066a5c92b3f65629ad31140245d54c12",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "GET",
+              "path": "/{segment}/{n}",
+              "pathId": "53051faaef85ee6dc66faac5e411d6a5066a5c92b3f65629ad31140245d54c12"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "BT2-040",
+      "type": "key",
+      "status": "executed",
+      "trustedInputDispatched": true,
+      "inputMethod": "Input.dispatchKeyEvent",
+      "clickObservationValid": true,
+      "observedTrustedClicks": 1,
+      "infrastructure": [],
+      "post": true,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/{segment}",
+          "pathId": "8c04b15106808e0b192552ac504e67f0dd1ca93d86a8f32bede782b19c22ccbb",
+          "type": "Document",
+          "staticAsset": false
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}/{segment}/{segment}",
+          "pathId": "55d7894c27cfb9882563118dfd695688cb2d7b12c7b4c6648e59fc46de24a470",
+          "type": "Script",
+          "staticAsset": true
+        },
+        {
+          "method": "GET",
+          "path": "/{segment}/{segment}",
+          "pathId": "ffe68f9b51a0cee2644f8eea42856421114f478945d0eb4b264f2b6e6f955442",
+          "type": "Script",
+          "staticAsset": true
+        }
+      ],
+      "trace": {
+        "observed": true,
+        "panelLiveInteraction": "CONFIRMED",
+        "execution": {
+          "runtimeHandlerExecution": "CONFIRMED",
+          "isSealed": true
+        },
+        "navigationCausality": {
+          "state": "CONFIRMED",
+          "facts": [
+            {
+              "factId": "recorded:1",
+              "status": "NAVIGATION_CAUSALITY_CONFIRMED",
+              "method": "GET",
+              "path": "/{segment}",
+              "pathId": "8c04b15106808e0b192552ac504e67f0dd1ca93d86a8f32bede782b19c22ccbb"
+            }
+          ]
+        },
+        "navigationCdp": {
+          "state": "VERIFIED",
+          "verifications": [
+            {
+              "factId": "recorded:1",
+              "status": "BROWSER_NAV_CDP_VERIFIED"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

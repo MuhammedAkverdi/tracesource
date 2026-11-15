@@ -1,0 +1,15 @@
+{
+  "trapId": "b3-h03-taghelper-missing-area",
+  "description": "TagHelper without asp-area in root view must not bind to Area controller action",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "HarborController.Dashboard"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

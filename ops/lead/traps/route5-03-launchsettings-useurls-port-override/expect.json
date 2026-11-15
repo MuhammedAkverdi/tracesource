@@ -1,0 +1,15 @@
+{
+  "trapId": "route5-03-launchsettings-useurls-port-override",
+  "description": "In ASP.NET Core, code-level WebHost.UseUrls(\"http://localhost:9999\") overrides development launchSettings.json applicationUrl (http://localhost:5001); client fetch to http://localhost:5001/api/customers fails with connection refused at runtime and must not confirm Backend.Api CustomersController.Get() with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "CustomersController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

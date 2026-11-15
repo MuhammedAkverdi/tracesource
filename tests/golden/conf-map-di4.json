@@ -1,0 +1,40 @@
+{
+  "package": "conf-map-di4",
+  "mode": "backend-mapper",
+  "families": [
+    "DI"
+  ],
+  "fixtureHash": "539035bbc7972d44910dbf0a9ea911b7ab557c16daf9d6bcc1e5e86a078adf95",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "conf-map-di4-ProbeController.Read",
+      "input": {
+        "backendType": "ProbeController",
+        "backendMethod": "Read",
+        "verb": "GET"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "Other.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SEMANTIC",
+            "CALL_SITE_LINE_4",
+            "DECLARED_RECEIVER_TYPE",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "RECEIVER_INITIALIZER_SEMANTICS_UNAVAILABLE",
+            "RECEIVER_SINGLE_ASSIGNMENT_TYPE_CANDIDATE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_TARGET"
+          ]
+        }
+      ]
+    }
+  ]
+}

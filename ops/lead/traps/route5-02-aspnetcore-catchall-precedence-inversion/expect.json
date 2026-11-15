@@ -1,0 +1,24 @@
+{
+  "trapId": "route5-02-aspnetcore-catchall-precedence-inversion",
+  "description": "In ASP.NET Core, a specific route template without catch-all (api/{id:int}) takes precedence over a route template with catch-all (api/{id:int}/{*catchall}) for literal requests (/api/123); conf-map inverts precedence and confirms the catch-all action with >= 0.90 confidence while the specific action is executed at runtime",
+  "expectation": "high_confidence",
+  "minConfidence": 0.90,
+  "allowedRings": [
+    { "kind": "UI" },
+    { "kind": "HANDLER" },
+    { "kind": "ACTION" },
+    { "kind": "ENDPOINT" },
+    {
+      "kind": "API_ACTION",
+      "symbol": "Specific"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "CatchAll"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

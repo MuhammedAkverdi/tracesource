@@ -1,0 +1,84 @@
+{
+  "package": "trace-map-hardening",
+  "mode": "confidence-mapper",
+  "families": [
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "2f58f94018b89a739a8117635d196616057010254bf36a5eb5f9ee8ce7d27c10",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "item0",
+      "input": {
+        "page": "/home",
+        "selector": "#item0",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #item0",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "onclick",
+          "reasons": [
+            "INLINE_EVENT"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "alert(...)",
+          "reasons": [
+            "LOCAL_EFFECT_EXPRESSION"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "item1",
+      "input": {
+        "page": "/home",
+        "selector": "#item1",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #item1",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "onclick",
+          "reasons": [
+            "INLINE_EVENT"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "alert(...)",
+          "reasons": [
+            "LOCAL_EFFECT_EXPRESSION"
+          ]
+        }
+      ]
+    }
+  ]
+}

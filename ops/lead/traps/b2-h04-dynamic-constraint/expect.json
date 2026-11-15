@@ -1,0 +1,15 @@
+{
+  "trapId": "b2-h04-dynamic-constraint",
+  "description": "Dynamic route reduction must not match string parameter to :int constrained route with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "BoardController.Item"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

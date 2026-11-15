@@ -1,0 +1,34 @@
+{
+  "package": "conf-map-int6",
+  "mode": "catalog-only",
+  "families": [
+    "DI",
+    "HTTP/Refit",
+    "ROUTE",
+    "DATA/EF/Dapper",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "47bb2a4c12160ccb05d3590c8b4e7935128bdd59b0c063d40eb98c0482d1fd7f",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "conf-map-int6-conf-map-cov45-fix2-catalog",
+      "input": {
+        "page": "/",
+        "selector": "GET /",
+        "interaction": "http"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0,
+          "reasons": [
+            "ROUTE_UNRESOLVED"
+          ]
+        }
+      ]
+    }
+  ]
+}

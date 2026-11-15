@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>A2 frame overflow</title></head>
+<body style="margin:0">
+  <button id="frames-btn" type="button">Frames</button>
+  <div id="frames"></div>
+  <script>
+    (() => {
+      window.__a2FramesCalls = 0;
+      document.getElementById('frames-btn').addEventListener('click', () => { window.__a2FramesCalls++; });
+      const host = document.getElementById('frames');
+      for (let i = 0; i < 40; i++) {
+        const frame = document.createElement('iframe');
+        frame.src = '/v127-a2/a2-frame.html';
+        frame.style.width = '8px';
+        frame.style.height = '8px';
+        host.appendChild(frame);
+      }
+    })();
+  </script>
+</body></html>

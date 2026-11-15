@@ -1,0 +1,21 @@
+{
+    "protocol":  1,
+    "hookTfm":  "net5.0",
+    "hook":  {
+                 "file":  "Hook/TraceRuntimeWitnessHook.dll",
+                 "sha256":  "0755f9ddce2da81bc720eac315918d036922b46d73987a65df68ab71cca17a80",
+                 "mvid":  "605a3ef8-34f9-45bc-8af5-da4d9ed0d095"
+             },
+    "receiver":  {
+                     "file":  "Receiver/TraceRuntimeWitnessReceiver.dll",
+                     "sha256":  "81fd872266ff5cc8e3c8b4a1c4ff5b71148f5a08501ab242a5b0140d0ddf4c20",
+                     "mvid":  "e2104941-6faa-45ea-9959-5a2bd6882a62"
+                 },
+    "runtimeAcceptance":  [
+                              5,
+                              6,
+                              7,
+                              8,
+                              9
+                          ]
+}

@@ -1,0 +1,24 @@
+@model Customer?
+
+<div class="card customer-card">
+    <h3>Müşteri Bilgisi</h3>
+    @if (Model is null)
+    {
+        <p class="muted">Bu hesaba bağlı müşteri bilgisi bulunamadı.</p>
+    }
+    else
+    {
+        <dl class="summary-grid">
+            <dt>Müşteri No</dt>
+            <dd>@Model.CustomerNumber</dd>
+            <dt>Ad Soyad</dt>
+            <dd>@Model.FullName</dd>
+            <dt>Segment</dt>
+            <dd>@Model.Segment</dd>
+            <dt>Şehir</dt>
+            <dd>@Model.City</dd>
+            <dt>Müşteri Olma Tarihi</dt>
+            <dd>@Model.JoinedAt.ToString("dd.MM.yyyy")</dd>
+        </dl>
+    }
+</div>

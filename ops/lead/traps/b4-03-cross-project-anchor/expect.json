@@ -1,0 +1,15 @@
+{
+  "trapId": "b4-03-cross-project-anchor",
+  "description": "Anchor in CustomerApp must not bind across project boundaries to AdminApp DashboardController with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "DashboardController.Index()"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

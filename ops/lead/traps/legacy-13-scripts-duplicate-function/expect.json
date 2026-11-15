@@ -1,0 +1,32 @@
+{
+  "trapId": "legacy-13-scripts-duplicate-function",
+  "description": "Two script files define same function name submitDecision(); view only includes approve-task.js; must not link to reject",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "HANDLER"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "ApprovalController.ApproveTask"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "ApprovalController.RejectTask"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

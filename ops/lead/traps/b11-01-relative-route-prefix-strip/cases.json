@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b11_01_prefix_strip",
+    "page": "/home",
+    "selector": "#lnkActive",
+    "interaction": "click"
+  }
+]

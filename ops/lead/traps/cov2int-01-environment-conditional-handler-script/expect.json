@@ -1,0 +1,18 @@
+{
+  "trapId": "cov2int-01-environment-conditional-handler-script",
+  "description": "Handler script enclosed in container tag helper (<environment names=\"Development\">) is conditional and must not produce high confidence chain (>= 0.90) for unconditional UI element",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "HANDLER",
+      "confidence": 0.96
+    },
+    {
+      "kind": "ACTION"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

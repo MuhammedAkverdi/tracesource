@@ -1,0 +1,1640 @@
+[
+  {
+    "id": "P01-Enter-submit",
+    "expect": "submit",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ]
+  },
+  {
+    "id": "P02-input-Tab-blur",
+    "expect": "blur",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ]
+  },
+  {
+    "id": "P03-textarea-Tab-blur",
+    "expect": "blur",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ]
+  },
+  {
+    "id": "P04-input-typing-Tab-change",
+    "expect": "change",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ]
+  },
+  {
+    "id": "P05-input-typing-Enter-change",
+    "expect": "change",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ]
+  },
+  {
+    "id": "P06-textarea-typing-Tab-change",
+    "expect": "change",
+    "target": "a",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ]
+  },
+  {
+    "id": "P07-second-form-Enter-submit",
+    "expect": "submit",
+    "target": "s2",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ]
+  },
+  {
+    "id": "P08-Enter-explicit-submit-mode",
+    "expect": "submit",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "mode": "submit"
+  },
+  {
+    "id": "P09-Tab-explicit-blur-mode",
+    "expect": "blur",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "mode": "blur"
+  },
+  {
+    "id": "P10-typing-explicit-change-mode",
+    "expect": "change",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "mode": "change"
+  },
+  {
+    "id": "RG-P01-submit-after-NAV",
+    "expect": "submit",
+    "target": "s",
+    "actions": [
+      {
+        "key": "ArrowDown",
+        "vk": 40
+      },
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "mode": "submit"
+  },
+  {
+    "id": "RG-P02-blur-after-NAV",
+    "expect": "blur",
+    "target": "b",
+    "actions": [
+      {
+        "key": "ArrowDown",
+        "vk": 40
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "mode": "blur"
+  },
+  {
+    "id": "RG-P03-change-after-NAV",
+    "expect": "change",
+    "target": "c",
+    "actions": [
+      {
+        "key": "ArrowDown",
+        "vk": 40
+      },
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "mode": "change"
+  },
+  {
+    "id": "N01-synthetic-SubmitEvent",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "js": "document.getElementById('f').dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true,submitter:document.getElementById('sb')}))"
+      }
+    ]
+  },
+  {
+    "id": "N02-synthetic-Enter-SubmitEvent",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "js": "document.getElementById('s').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));document.getElementById('f').dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true}))"
+      }
+    ]
+  },
+  {
+    "id": "N03-synthetic-Tab-blur",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "js": "document.getElementById('b').dispatchEvent(new KeyboardEvent('keydown',{key:'Tab',bubbles:true}));document.getElementById('b').dispatchEvent(new FocusEvent('blur'))"
+      }
+    ]
+  },
+  {
+    "id": "N04-synthetic-input-change",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "js": "document.getElementById('c').dispatchEvent(new InputEvent('input',{bubbles:true,data:'x'}));document.getElementById('c').dispatchEvent(new Event('change',{bubbles:true}))"
+      }
+    ]
+  },
+  {
+    "id": "N05-programmatic-submit",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "js": "document.getElementById('f').submit()"
+      }
+    ],
+    "setup": "document.getElementById('f').action='/sink'"
+  },
+  {
+    "id": "N06-requestSubmit",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "js": "document.getElementById('f').requestSubmit(document.getElementById('sb'))"
+      }
+    ]
+  },
+  {
+    "id": "N07-programmatic-blur",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "js": "document.getElementById('b').blur()"
+      }
+    ]
+  },
+  {
+    "id": "N08-programmatic-focus",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "js": "document.getElementById('next').focus()"
+      }
+    ]
+  },
+  {
+    "id": "N09-s-value-write",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "afterArm": "document.getElementById('s').value='edited';o.writes++",
+    "trigger": "o.writes===1"
+  },
+  {
+    "id": "N10-s-value-restore",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "afterArm": "document.getElementById('s').value='edited';document.getElementById('s').value='base';o.writes+=2",
+    "trigger": "o.writes===2"
+  },
+  {
+    "id": "N11-b-value-write",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "document.getElementById('b').value='edited';o.writes++",
+    "trigger": "o.writes===1"
+  },
+  {
+    "id": "N12-b-value-restore",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "document.getElementById('b').value='edited';document.getElementById('b').value='base';o.writes+=2",
+    "trigger": "o.writes===2"
+  },
+  {
+    "id": "N13-a-value-write",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "document.getElementById('a').value='edited';o.writes++",
+    "trigger": "o.writes===1"
+  },
+  {
+    "id": "N14-a-value-restore",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "document.getElementById('a').value='edited';document.getElementById('a').value='base';o.writes+=2",
+    "trigger": "o.writes===2"
+  },
+  {
+    "id": "N15-c-value-write",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "document.getElementById('c').value='edited';o.writes++",
+    "trigger": "o.writes===1"
+  },
+  {
+    "id": "N16-c-value-restore",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "document.getElementById('c').value='edited';document.getElementById('c').value='base';o.writes+=2",
+    "trigger": "o.writes===2"
+  },
+  {
+    "id": "N17-keydown-preventDefault-Enter",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "setup": "document.getElementById('s').addEventListener('keydown',e=>{e.preventDefault();o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N18-keydown-preventDefault-Tab",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "document.getElementById('b').addEventListener('keydown',e=>{e.preventDefault();o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N19-capture-stopImmediate-Enter",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "setup": "window.addEventListener('keydown',e=>{e.stopImmediatePropagation();o.probe=true},true)",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N20-capture-stopImmediate-Tab",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "window.addEventListener('keydown',e=>{e.stopImmediatePropagation();o.probe=true},true)",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N21-keydown-stopPropagation-Enter",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "setup": "document.getElementById('s').addEventListener('keydown',e=>{e.stopPropagation();o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N22-keydown-stopPropagation-Tab",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "document.getElementById('b').addEventListener('keydown',e=>{e.stopPropagation();o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N23-textarea-Enter-no-submit",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "mode": "submit",
+    "trigger": "o.events.some(e=>e.type==='keydown'&&e.trusted) && !o.events.some(e=>e.type==='submit')"
+  },
+  {
+    "id": "N24-two-forms-requestSubmit",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "setup": "document.getElementById('s').addEventListener('keydown',e=>{e.preventDefault();document.getElementById('g').requestSubmit(document.getElementById('gb'));o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N25-submitter-type-changed",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "setup": "document.getElementById('s').addEventListener('keydown',()=>{document.getElementById('sb').type='button';o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N26-submitter-form-changed",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "setup": "document.getElementById('s').addEventListener('keydown',()=>{document.getElementById('sb').setAttribute('form','g');o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N27-s-about-blank-frame",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "html": "<iframe src='about:blank'></iframe>"
+  },
+  {
+    "id": "N28-s-srcdoc-frame",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "html": "<iframe srcdoc='<p>realm</p>'></iframe>"
+  },
+  {
+    "id": "N29-b-about-blank-frame",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "html": "<iframe src='about:blank'></iframe>"
+  },
+  {
+    "id": "N30-b-srcdoc-frame",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "html": "<iframe srcdoc='<p>realm</p>'></iframe>"
+  },
+  {
+    "id": "N31-a-about-blank-frame",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "html": "<iframe src='about:blank'></iframe>"
+  },
+  {
+    "id": "N32-a-srcdoc-frame",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "html": "<iframe srcdoc='<p>realm</p>'></iframe>"
+  },
+  {
+    "id": "N33-c-about-blank-frame",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "html": "<iframe src='about:blank'></iframe>"
+  },
+  {
+    "id": "N34-c-srcdoc-frame",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "html": "<iframe srcdoc='<p>realm</p>'></iframe>"
+  },
+  {
+    "id": "N35-s-closed-shadow-foreign-setter",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "setup": "const h=document.createElement('div');document.body.append(h);window.sh=h.attachShadow({mode:'closed'});window.fr=document.createElement('iframe');sh.append(fr);window.borrow=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').set;window.nativeGet=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').get;",
+    "afterArm": "borrow.call(document.getElementById('s'),'edited');borrow.call(document.getElementById('s'),'base');o.writes=2;o.probe=nativeGet.call(document.getElementById('s'))==='base'",
+    "trigger": "o.writes===2&&o.probe"
+  },
+  {
+    "id": "N36-s-removed-shadow-frame-setter",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "setup": "const h=document.createElement('div');document.body.append(h);window.sh=h.attachShadow({mode:'closed'});window.fr=document.createElement('iframe');sh.append(fr);window.borrow=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').set;window.nativeGet=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').get;fr.remove();",
+    "afterArm": "borrow.call(document.getElementById('s'),'edited');borrow.call(document.getElementById('s'),'base');o.writes=2;o.probe=nativeGet.call(document.getElementById('s'))==='base'",
+    "trigger": "o.writes===2&&o.probe"
+  },
+  {
+    "id": "N37-b-closed-shadow-foreign-setter",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "const h=document.createElement('div');document.body.append(h);window.sh=h.attachShadow({mode:'closed'});window.fr=document.createElement('iframe');sh.append(fr);window.borrow=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').set;window.nativeGet=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').get;",
+    "afterArm": "borrow.call(document.getElementById('b'),'edited');borrow.call(document.getElementById('b'),'base');o.writes=2;o.probe=nativeGet.call(document.getElementById('b'))==='base'",
+    "trigger": "o.writes===2&&o.probe"
+  },
+  {
+    "id": "N38-b-removed-shadow-frame-setter",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "const h=document.createElement('div');document.body.append(h);window.sh=h.attachShadow({mode:'closed'});window.fr=document.createElement('iframe');sh.append(fr);window.borrow=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').set;window.nativeGet=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').get;fr.remove();",
+    "afterArm": "borrow.call(document.getElementById('b'),'edited');borrow.call(document.getElementById('b'),'base');o.writes=2;o.probe=nativeGet.call(document.getElementById('b'))==='base'",
+    "trigger": "o.writes===2&&o.probe"
+  },
+  {
+    "id": "N39-a-closed-shadow-foreign-setter",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "const h=document.createElement('div');document.body.append(h);window.sh=h.attachShadow({mode:'closed'});window.fr=document.createElement('iframe');sh.append(fr);window.borrow=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLTextAreaElement.prototype,'value').set;window.nativeGet=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLTextAreaElement.prototype,'value').get;",
+    "afterArm": "borrow.call(document.getElementById('a'),'edited');borrow.call(document.getElementById('a'),'base');o.writes=2;o.probe=nativeGet.call(document.getElementById('a'))==='base'",
+    "trigger": "o.writes===2&&o.probe"
+  },
+  {
+    "id": "N40-a-removed-shadow-frame-setter",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "const h=document.createElement('div');document.body.append(h);window.sh=h.attachShadow({mode:'closed'});window.fr=document.createElement('iframe');sh.append(fr);window.borrow=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLTextAreaElement.prototype,'value').set;window.nativeGet=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLTextAreaElement.prototype,'value').get;fr.remove();",
+    "afterArm": "borrow.call(document.getElementById('a'),'edited');borrow.call(document.getElementById('a'),'base');o.writes=2;o.probe=nativeGet.call(document.getElementById('a'))==='base'",
+    "trigger": "o.writes===2&&o.probe"
+  },
+  {
+    "id": "N41-c-closed-shadow-foreign-setter",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "const h=document.createElement('div');document.body.append(h);window.sh=h.attachShadow({mode:'closed'});window.fr=document.createElement('iframe');sh.append(fr);window.borrow=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').set;window.nativeGet=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').get;",
+    "afterArm": "borrow.call(document.getElementById('c'),'edited');borrow.call(document.getElementById('c'),'base');o.writes=2;o.probe=nativeGet.call(document.getElementById('c'))==='base'",
+    "trigger": "o.writes===2&&o.probe"
+  },
+  {
+    "id": "N42-c-removed-shadow-frame-setter",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "const h=document.createElement('div');document.body.append(h);window.sh=h.attachShadow({mode:'closed'});window.fr=document.createElement('iframe');sh.append(fr);window.borrow=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').set;window.nativeGet=Object.getOwnPropertyDescriptor(fr.contentWindow.HTMLInputElement.prototype,'value').get;fr.remove();",
+    "afterArm": "borrow.call(document.getElementById('c'),'edited');borrow.call(document.getElementById('c'),'base');o.writes=2;o.probe=nativeGet.call(document.getElementById('c'))==='base'",
+    "trigger": "o.writes===2&&o.probe"
+  },
+  {
+    "id": "N43-s-parser-closed-shadow-frame",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "html": "<div><template shadowrootmode='closed'><iframe src='about:blank'></iframe></template></div>"
+  },
+  {
+    "id": "N44-s-document-domain",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "afterArm": "try{document.domain=document.domain;o.probe=true}catch(e){o.probe=true}",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N45-b-parser-closed-shadow-frame",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "html": "<div><template shadowrootmode='closed'><iframe src='about:blank'></iframe></template></div>"
+  },
+  {
+    "id": "N46-b-document-domain",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "try{document.domain=document.domain;o.probe=true}catch(e){o.probe=true}",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N47-a-parser-closed-shadow-frame",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "html": "<div><template shadowrootmode='closed'><iframe src='about:blank'></iframe></template></div>"
+  },
+  {
+    "id": "N48-a-document-domain",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "try{document.domain=document.domain;o.probe=true}catch(e){o.probe=true}",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N49-c-parser-closed-shadow-frame",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "html": "<div><template shadowrootmode='closed'><iframe src='about:blank'></iframe></template></div>"
+  },
+  {
+    "id": "N50-c-document-domain",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "try{document.domain=document.domain;o.probe=true}catch(e){o.probe=true}",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N51-window-open-closed-foreign-setter",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "setup": "window.pop=window.open('about:blank');if(pop){window.borrow=Object.getOwnPropertyDescriptor(pop.HTMLInputElement.prototype,'value').set;pop.close();o.probe=true}",
+    "afterArm": "if(window.borrow){borrow.call(document.getElementById('s'),'edited');borrow.call(document.getElementById('s'),'base');o.writes=2}",
+    "trigger": "o.probe&&o.writes===2"
+  },
+  {
+    "id": "N52-s-worker-message-restore",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "js": "w.postMessage(1)"
+      },
+      {
+        "delay": 150
+      },
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "setup": "window.w=new Worker(URL.createObjectURL(new Blob(['onmessage=()=>postMessage(1)'],{type:'application/javascript'})));w.onmessage=()=>{document.getElementById('s').value='edited';document.getElementById('s').value='base';o.worker++}",
+    "trigger": "o.worker===1"
+  },
+  {
+    "id": "N53-b-worker-message-restore",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "js": "w.postMessage(1)"
+      },
+      {
+        "delay": 150
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "window.w=new Worker(URL.createObjectURL(new Blob(['onmessage=()=>postMessage(1)'],{type:'application/javascript'})));w.onmessage=()=>{document.getElementById('b').value='edited';document.getElementById('b').value='base';o.worker++}",
+    "trigger": "o.worker===1"
+  },
+  {
+    "id": "N54-a-worker-message-restore",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "js": "w.postMessage(1)"
+      },
+      {
+        "delay": 150
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "window.w=new Worker(URL.createObjectURL(new Blob(['onmessage=()=>postMessage(1)'],{type:'application/javascript'})));w.onmessage=()=>{document.getElementById('a').value='edited';document.getElementById('a').value='base';o.worker++}",
+    "trigger": "o.worker===1"
+  },
+  {
+    "id": "N55-c-worker-message-restore",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "js": "w.postMessage(1)"
+      },
+      {
+        "delay": 150
+      },
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "window.w=new Worker(URL.createObjectURL(new Blob(['onmessage=()=>postMessage(1)'],{type:'application/javascript'})));w.onmessage=()=>{document.getElementById('c').value='edited';document.getElementById('c').value='base';o.worker++}",
+    "trigger": "o.worker===1"
+  },
+  {
+    "id": "N56-synthetic-composition-submit",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "js": "document.getElementById('s').dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));document.getElementById('s').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',isComposing:true,bubbles:true}));document.getElementById('f').dispatchEvent(new SubmitEvent('submit',{bubbles:true}));document.getElementById('s').dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}))"
+      }
+    ]
+  },
+  {
+    "id": "N57-native-IME-without-keydown",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "cdp": "Input.imeSetComposition",
+        "args": {
+          "text": "x",
+          "selectionStart": 1,
+          "selectionEnd": 1
+        }
+      },
+      {
+        "cdp": "Input.insertText",
+        "args": {
+          "text": "x"
+        }
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "trigger": "o.events.some(e=>e.type==='input'&&e.trusted)"
+  },
+  {
+    "id": "N58-autofill-like-native-insert-without-gesture",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "cdp": "Input.insertText",
+        "args": {
+          "text": "x"
+        }
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "trigger": "o.events.some(e=>e.type==='input'&&e.trusted)"
+  },
+  {
+    "id": "N59-synthetic-paste-input-change",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "js": "document.getElementById('c').dispatchEvent(new ClipboardEvent('paste',{bubbles:true}));document.getElementById('c').dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertFromPaste',data:'x'}));document.getElementById('c').dispatchEvent(new Event('change',{bubbles:true}))"
+      }
+    ]
+  },
+  {
+    "id": "N60-s-setRangeText-restore",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "afterArm": "document.getElementById('s').setRangeText('edited',0,4,'end');o.probe=document.getElementById('s').value==='edited';document.getElementById('s').setRangeText('base',0,6,'end');o.writes=2;o.probe=o.probe&&document.getElementById('s').value==='base'",
+    "trigger": "o.probe&&o.writes===2"
+  },
+  {
+    "id": "N61-b-setRangeText-restore",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "document.getElementById('b').setRangeText('edited',0,4,'end');o.probe=document.getElementById('b').value==='edited';document.getElementById('b').setRangeText('base',0,6,'end');o.writes=2;o.probe=o.probe&&document.getElementById('b').value==='base'",
+    "trigger": "o.probe&&o.writes===2"
+  },
+  {
+    "id": "N62-a-setRangeText-restore",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "document.getElementById('a').setRangeText('edited',0,4,'end');o.probe=document.getElementById('a').value==='edited';document.getElementById('a').setRangeText('base',0,6,'end');o.writes=2;o.probe=o.probe&&document.getElementById('a').value==='base'",
+    "trigger": "o.probe&&o.writes===2"
+  },
+  {
+    "id": "N63-textarea-DOM-textContent-restore",
+    "expect": "closed",
+    "target": "a",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "document.getElementById('a').textContent='edited';o.probe=document.getElementById('a').value==='edited';document.getElementById('a').textContent='base';o.writes=2;o.probe=o.probe&&document.getElementById('a').value==='base'",
+    "trigger": "o.probe&&o.writes===2"
+  },
+  {
+    "id": "N64-input-defaultValue-restore",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "afterArm": "document.getElementById('b').defaultValue='edited';o.probe=document.getElementById('b').value==='edited';document.getElementById('b').defaultValue='base';o.writes=2;o.probe=o.probe&&document.getElementById('b').value==='base'",
+    "trigger": "o.probe&&o.writes===2"
+  },
+  {
+    "id": "N65-cancelled-Tab-then-native-click-blur",
+    "expect": "closed",
+    "target": "b",
+    "actions": [
+      {
+        "key": "Tab",
+        "vk": 9
+      },
+      {
+        "click": "next"
+      }
+    ],
+    "mode": "blur",
+    "setup": "document.getElementById('b').addEventListener('keydown',e=>{e.preventDefault();o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N66-cancelled-Enter-then-native-button-submit",
+    "expect": "closed",
+    "target": "s",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      },
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('s').addEventListener('keydown',e=>{e.preventDefault();o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "N67-setRangeText-before-native-change",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "document.getElementById('c').addEventListener('input',()=>{document.getElementById('c').setRangeText('z',0,1);o.writes++})",
+    "trigger": "o.writes===1"
+  },
+  {
+    "id": "N68-privacy-baseline-return-input",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "cdp": "Input.dispatchKeyEvent",
+        "args": {
+          "type": "rawKeyDown",
+          "key": "x",
+          "code": "KeyX",
+          "windowsVirtualKeyCode": 88
+        }
+      },
+      {
+        "cdp": "Input.insertText",
+        "args": {
+          "text": "B1_PRIVACY_SENTINEL"
+        }
+      },
+      {
+        "cdp": "Input.dispatchKeyEvent",
+        "args": {
+          "type": "keyUp",
+          "key": "x",
+          "code": "KeyX",
+          "windowsVirtualKeyCode": 88
+        }
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "document.getElementById('c').value='B1_PRIVACY_SENTINEL';document.getElementById('c').setSelectionRange(0,19)",
+    "privacy": true,
+    "trigger": "o.events.some(e=>e.type==='input'&&e.trusted)"
+  },
+  {
+    "id": "N69-input-setRangeText-write-restore",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "document.getElementById('c').addEventListener('input',()=>{const old=document.getElementById('c').value;document.getElementById('c').setRangeText('z',0,1);o.probe=document.getElementById('c').value!==old;document.getElementById('c').setRangeText(old,0,document.getElementById('c').value.length);o.writes=2;o.probe=o.probe&&document.getElementById('c').value===old})",
+    "trigger": "o.probe&&o.writes===2"
+  },
+  {
+    "id": "N70-window-change-setRangeText-write-restore",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "window.addEventListener('change',e=>{if(e.target.id==='c'){const old=document.getElementById('c').value;document.getElementById('c').setRangeText('z',0,1);o.probe=document.getElementById('c').value!==old;document.getElementById('c').setRangeText(old,0,document.getElementById('c').value.length);o.writes=2;o.probe=o.probe&&document.getElementById('c').value===old}},true)",
+    "trigger": "o.probe&&o.writes===2"
+  },
+  {
+    "id": "N71-async-script-native-input-after-Shift",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "Shift",
+        "vk": 16
+      },
+      {
+        "delay": 180
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "document.getElementById('c').addEventListener('keydown',e=>{if(e.key==='Shift')setTimeout(()=>{o.probe=document.execCommand('insertText',false,'z');o.writes++},30)})",
+    "trigger": "o.probe&&o.writes===1&&o.events.some(e=>e.type==='input'&&e.trusted)"
+  },
+  {
+    "id": "N72-synthetic-paste-native-insert-after-Shift",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "Shift",
+        "vk": 16
+      },
+      {
+        "js": "document.getElementById('c').dispatchEvent(new ClipboardEvent('paste',{bubbles:true}));o.probe=document.execCommand('insertText',false,'z');o.writes++"
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "trigger": "o.probe&&o.writes===1&&o.events.some(e=>e.type==='input'&&e.trusted)"
+  },
+  {
+    "id": "N73-native-IME-after-Shift",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "key": "Shift",
+        "vk": 16
+      },
+      {
+        "cdp": "Input.imeSetComposition",
+        "args": {
+          "text": "x",
+          "selectionStart": 1,
+          "selectionEnd": 1
+        }
+      },
+      {
+        "cdp": "Input.insertText",
+        "args": {
+          "text": "x"
+        }
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "trigger": "o.events.some(e=>e.type==='input'&&e.trusted&&e.composing)"
+  },
+  {
+    "id": "N74-password-privacy-baseline-return-input",
+    "expect": "closed",
+    "target": "c",
+    "actions": [
+      {
+        "cdp": "Input.dispatchKeyEvent",
+        "args": {
+          "type": "rawKeyDown",
+          "key": "x",
+          "code": "KeyX",
+          "windowsVirtualKeyCode": 88
+        }
+      },
+      {
+        "cdp": "Input.insertText",
+        "args": {
+          "text": "B1_PRIVACY_SENTINEL"
+        }
+      },
+      {
+        "cdp": "Input.dispatchKeyEvent",
+        "args": {
+          "type": "keyUp",
+          "key": "x",
+          "code": "KeyX",
+          "windowsVirtualKeyCode": 88
+        }
+      },
+      {
+        "key": "Tab",
+        "vk": 9
+      }
+    ],
+    "setup": "document.getElementById('c').type='password';document.getElementById('c').value='B1_PRIVACY_SENTINEL';document.getElementById('c').setSelectionRange(0,19)",
+    "privacy": true,
+    "trigger": "o.events.some(e=>e.type==='input'&&e.trusted)"
+  },
+  {
+    "id": "BT2-006-twin-v3-typed-keyup",
+    "expect": "keyup",
+    "target": "tx-filter-input",
+    "actions": [
+      {
+        "key": "x",
+        "vk": 88,
+        "text": "x"
+      }
+    ],
+    "mode": "keyup",
+    "html": "<input id=\"tx-filter-input\" data-trace-id=\"abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789\"><table id=\"account-transactions-table\"><tbody><tr><td>base</td></tr></tbody></table><script src=\"/jquery.js\"></script>",
+    "setup": "$(document).on('keyup','#tx-filter-input',function(){var query=$(this).val().toLowerCase();$('#account-transactions-table tbody tr').each(function(){var text=$(this).text().toLowerCase();$(this).toggle(text.indexOf(query)>-1)});o.probe=true});o.ids.keyup.push(__traceEventRegistryV2.summary().registrationCount)",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "BT2-040-twin-v3-Enter-submit",
+    "expect": "submit",
+    "target": "input-search-query",
+    "actions": [
+      {
+        "key": "Enter",
+        "vk": 13,
+        "text": "\r"
+      }
+    ],
+    "html": "<form id=\"form-search-transactions\" method=\"get\" data-trace-id=\"abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789\"><input type=\"text\" name=\"q\" id=\"input-search-query\" value=\"\"><select name=\"type\" id=\"select-tx-type\"><option value=\"\">All</option><option value=\"Payment\">Payment</option></select><button type=\"submit\" id=\"btn-submit-tx-search\">Search</button></form>",
+    "setup": "document.getElementById('form-search-transactions').addEventListener('submit',e=>{e.preventDefault();o.probe=true});o.ids.submit.push(__traceEventRegistryV2.summary().registrationCount)",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "PCLK-interaction-sb",
+    "expect": "submit",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "interaction"
+  },
+  {
+    "id": "PCLK-interaction-sb2",
+    "expect": "submit",
+    "target": "sb2",
+    "actions": [
+      {
+        "click": "sb2"
+      }
+    ],
+    "mode": "interaction"
+  },
+  {
+    "id": "PCLK-interaction-gb",
+    "expect": "submit",
+    "target": "gb",
+    "actions": [
+      {
+        "click": "gb"
+      }
+    ],
+    "mode": "interaction"
+  },
+  {
+    "id": "PCLK-submit-sb",
+    "expect": "submit",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit"
+  },
+  {
+    "id": "PCLK-submit-sb2",
+    "expect": "submit",
+    "target": "sb2",
+    "actions": [
+      {
+        "click": "sb2"
+      }
+    ],
+    "mode": "submit"
+  },
+  {
+    "id": "PCLK-submit-gb",
+    "expect": "submit",
+    "target": "gb",
+    "actions": [
+      {
+        "click": "gb"
+      }
+    ],
+    "mode": "submit"
+  },
+  {
+    "id": "PCLK-input-submit",
+    "expect": "submit",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "setup": "document.getElementById('sb').outerHTML='<input id=\"sb\" type=\"submit\" value=\"send\">'"
+  },
+  {
+    "id": "PCLK-input-image",
+    "expect": "submit",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "setup": "document.getElementById('sb').outerHTML='<input id=\"sb\" type=\"image\" alt=\"send\" style=\"width:80px;height:30px\">'"
+  },
+  {
+    "id": "PCLK-default-button",
+    "expect": "submit",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "setup": "document.getElementById('sb').removeAttribute('type')"
+  },
+  {
+    "id": "PCLK-child-span",
+    "expect": "submit",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb-child"
+      }
+    ],
+    "setup": "document.getElementById('sb').innerHTML='<span id=\"sb-child\">send</span>'"
+  },
+  {
+    "id": "PCLK-external-associated",
+    "expect": "submit",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "setup": "document.body.appendChild(document.getElementById('sb'));document.getElementById('sb').setAttribute('form','f')"
+  },
+  {
+    "id": "NCLK-prevent-default",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',e=>{e.preventDefault();o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "NCLK-script-requestSubmit",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',e=>{e.preventDefault();document.getElementById('f').requestSubmit(document.getElementById('sb'));o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "NCLK-other-submitter",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',e=>{e.preventDefault();document.getElementById('f').requestSubmit(document.getElementById('sb2'));o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "NCLK-other-form",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',e=>{e.preventDefault();document.getElementById('g').requestSubmit(document.getElementById('gb'));o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "NCLK-synthetic-submit",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',e=>{e.preventDefault();document.getElementById('f').dispatchEvent(new SubmitEvent('submit',{bubbles:true,cancelable:true,submitter:document.getElementById('sb')}));o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "NCLK-nested-double-submit",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',e=>{e.preventDefault();document.getElementById('f').requestSubmit(document.getElementById('sb'));document.getElementById('f').requestSubmit(document.getElementById('sb'));o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "NCLK-DOM-mutation",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',()=>{document.getElementById('sb').setAttribute('data-fixture','changed');o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "NCLK-DOM-restore",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',()=>{document.getElementById('sb').type='button';document.getElementById('sb').type='submit';o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "NCLK-changed-form",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',()=>{document.getElementById('sb').setAttribute('form','g');o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "NCLK-changed-type",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',()=>{document.getElementById('sb').type='button';o.probe=true})",
+    "trigger": "o.probe"
+  },
+  {
+    "id": "NCLK-script-submit",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('f').action='/sink';document.getElementById('sb').addEventListener('click',e=>{e.preventDefault();o.probe=true;document.getElementById('f').submit()})",
+    "trigger": "true"
+  },
+  {
+    "id": "NCLK-delayed-requestSubmit",
+    "expect": "closed",
+    "target": "sb",
+    "actions": [
+      {
+        "click": "sb"
+      }
+    ],
+    "mode": "submit",
+    "setup": "document.getElementById('sb').addEventListener('click',e=>{e.preventDefault();setTimeout(()=>{document.getElementById('f').requestSubmit(document.getElementById('sb'));o.probe=true},0)})",
+    "trigger": "o.probe"
+  }
+]

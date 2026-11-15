@@ -1,0 +1,11 @@
+@model List<Bank.Web.Models.NotificationItemViewModel>
+
+<div id="notification-alerts-container">
+    @foreach (var alert in Model)
+    {
+        <bank-alert alert-id="alert-box-@alert.Id" variant="@alert.Variant" dismissible="true">
+            <span class="alert-icon">ℹ</span>
+            <strong>@alert.Title:</strong> @alert.Message
+        </bank-alert>
+    }
+</div>

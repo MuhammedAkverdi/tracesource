@@ -1,0 +1,10 @@
+$('#help-toggle').on('click', function () { $('#help').prop('hidden', !$('#help').prop('hidden')); });
+$('#density-toggle').on('click', function () { $('body').toggleClass('compact'); });
+$('#inceleme-grid').on('click', '#talep-detail', function () { location.href = '/sikayet/detay/41'; });
+$('#talep-active').on('click', function () { location.href = '/sikayet/aktif'; });
+$('#inceleme-grid').on('click', '#talep-docs', function () { location.href = '/sikayet/belgeler/41'; });
+$('#talep-summary').on('click', function () { location.href = '/sikayet/ozet'; });
+$('#inceleme-grid').on('click', '#talep-approve', function () { $.ajax({ url: '/sikayet/onay/41', method: 'POST' }); });
+$('#talep-reject').on('click', function () { fetch('/sikayet/ret/41', { method: 'POST' }); });
+$('#talep-register').on('click', function () { $.ajax({ url: '/sikayet/kaydet/41', method: 'POST' }); });
+$('#inceleme-grid').on('click', '#talep-escalate', function () { $.ajax({ url: '/sikayet/ustinceleme/41', method: 'POST' }); });

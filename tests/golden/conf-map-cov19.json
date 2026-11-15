@@ -1,0 +1,321 @@
+{
+  "package": "conf-map-cov19",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "b1a8c610df39040089f19957f4dd82dcb34129075eb02c6462d3305214c1a3d4",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "detay",
+      "input": {
+        "page": "/police",
+        "selector": "#detay",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #detay",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /police/{id}",
+          "route": "/police/{id}",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "PoliceController.Detay(int id)",
+          "route": "/police/{id}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "Repository<App.Police>.GetByIdAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_59",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_OPEN_GENERIC_BINDING_PROVEN",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "AppDbContext.Policeler: DbSet<Police>",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "[Table] Police",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_police",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ekle",
+      "input": {
+        "page": "/police",
+        "selector": "#ekle",
+        "interaction": "submit"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "form #ekle",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /police/ekle",
+          "route": "/police/ekle",
+          "reasons": [
+            "LITERAL_ROUTE",
+            "NATIVE_FORM_SUBMIT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "PoliceController.Ekle(Police p)",
+          "route": "/police/ekle",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "Repository<App.Police>.AddAsync(App.Police e)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_60",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_OPEN_GENERIC_BINDING_PROVEN",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "AppDbContext.Policeler: DbSet<Police>",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "[Table] Police",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_police",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sil",
+      "input": {
+        "page": "/police",
+        "selector": "#sil",
+        "interaction": "submit"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "form #sil",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /police/sil/{id}",
+          "route": "/police/sil/{id}",
+          "reasons": [
+            "LITERAL_ROUTE",
+            "NATIVE_FORM_SUBMIT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "PoliceController.Sil(int id)",
+          "route": "/police/sil/{id}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "Repository<App.Police>.DeleteAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_61",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_OPEN_GENERIC_BINDING_PROVEN",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "AppDbContext.Policeler: DbSet<Police>",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "[Table] Police",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_police",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

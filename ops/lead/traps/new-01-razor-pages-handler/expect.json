@@ -1,0 +1,15 @@
+{
+  "trapId": "new-01-razor-pages-handler",
+  "description": "Button specifies asp-page-handler='Archive' which does not exist on PageModel; must not bind to ArchiveController or wrong handler with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "ArchiveController.Archive"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

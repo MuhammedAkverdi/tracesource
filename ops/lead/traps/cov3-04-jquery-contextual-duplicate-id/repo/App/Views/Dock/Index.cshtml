@@ -1,0 +1,8 @@
+<button id="go">Click</button>
+<div id="target">First</div>
+<div id="target">Second</div>
+<script>
+$(document).on("click", "#go", function() {
+    $("#target", this).hide();
+});
+</script>

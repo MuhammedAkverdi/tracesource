@@ -1,0 +1,117 @@
+{
+  "package": "conf-map-int4-rolefix",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "806207f3aa49abf6d1ebf90ca268f40dbd1f7fa3b0bdc3b0bad458e927e6cd6a",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "r27-razor",
+      "input": {
+        "page": "/PlanEkle",
+        "selector": "#btn",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #btn",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "FORM",
+          "confidence": 0.94,
+          "symbol": "form",
+          "reasons": [
+            "FORM_OWNER_SYNTAX"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /PlanEkle",
+          "route": "/PlanEkle",
+          "reasons": [
+            "LITERAL_ROUTE",
+            "NATIVE_FORM_SUBMIT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "XModel.OnPost(Plan plan)",
+          "route": "/PlanEkle",
+          "reasons": [
+            "RAZOR_PAGE_HANDLER_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "XDeposu.PlanEkle(Plan p)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_1",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "YDbContext.Planlar: DbSet<Plan>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "YDbContext.OnModelCreating(ModelBuilder b)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "Planlar",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

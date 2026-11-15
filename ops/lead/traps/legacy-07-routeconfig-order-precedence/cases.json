@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_07_routeconfig_order_precedence",
+    "page": "/users",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

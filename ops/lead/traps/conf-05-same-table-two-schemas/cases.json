@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_05_two_schemas",
+    "page": "/events",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,8 @@
+<button id="go">Click</button>
+<div id="item-1">Item 1</div>
+<script>
+$(document).on('click', '#go', function() {
+  var sel = '#item-' + window.currentId;
+  $(sel).hide();
+});
+</script>

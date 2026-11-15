@@ -1,0 +1,19 @@
+{
+  "trapId": "cov2e-04-base-controller-antiforgery-inheritance-bypass",
+  "description": "Form with asp-antiforgery=\"false\" posting to a controller that inherits [ValidateAntiForgeryToken] from a generic base controller (BaseController<T>) must not bypass ANTIFORGERY_TOKEN_UNVERIFIED or produce high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "ENDPOINT",
+      "confidence": 0.96
+    },
+    {
+      "kind": "WEB_ACTION",
+      "confidence": 0.94
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

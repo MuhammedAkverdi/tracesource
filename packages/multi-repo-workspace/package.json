@@ -1,0 +1,22 @@
+{
+  "name": "@trace/multi-repo-workspace",
+  "version": "0.1.0-pilot",
+  "description": "Fail-closed multi-repository workspace and real-bank pilot bridge for TRACE",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./jquery-profile-binding": "./src/jquery-profile-binding.js"
+  },
+  "files": [
+    "README.md",
+    "src",
+    "pilot-csharp"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test ../../tests/multi-repo-workspace/"
+  }
+}

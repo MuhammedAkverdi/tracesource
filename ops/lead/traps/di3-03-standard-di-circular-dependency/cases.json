@@ -1,0 +1,8 @@
+[
+  {
+    "id": "di3_03_standard_di_circular_dependency_case",
+    "page": "/Store",
+    "selector": "#btn-fetch",
+    "interaction": "click"
+  }
+]

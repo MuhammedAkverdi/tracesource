@@ -1,0 +1,206 @@
+{
+  "package": "conf-map-cov59",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE",
+    "JS"
+  ],
+  "fixtureHash": "6446ed6f00e0850ab12150410ff4f1043053f5a7b6c31afe7fc2d461f8697ace",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "#yardim-ac",
+      "input": {
+        "page": "/pano/liste",
+        "selector": "#yardim-ac",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #yardim-ac",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$().prop(...)",
+          "reasons": [
+            "LOCAL_EFFECT_EXPRESSION",
+            "LOCAL_UI_EFFECT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "#yogunluk",
+      "input": {
+        "page": "/pano/liste",
+        "selector": "#yogunluk",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #yogunluk",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$().toggleClass(...)",
+          "reasons": [
+            "LOCAL_UI_EFFECT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "#neg-html-var",
+      "input": {
+        "page": "/pano/liste",
+        "selector": "#neg-html-var",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #neg-html-var",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$().html(...)",
+          "reasons": [
+            "LOCAL_UI_EFFECT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "#bt2-var-show",
+      "input": {
+        "page": "/pano/liste",
+        "selector": "#bt2-var-show",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #bt2-var-show",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$().show(...)",
+          "reasons": [
+            "LOCAL_EFFECT_EXPRESSION",
+            "LOCAL_UI_EFFECT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "#bt2-expr-toggle",
+      "input": {
+        "page": "/pano/liste",
+        "selector": "#bt2-expr-toggle",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #bt2-expr-toggle",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$().toggle(...)",
+          "reasons": [
+            "LOCAL_EFFECT_EXPRESSION",
+            "LOCAL_UI_EFFECT"
+          ]
+        }
+      ]
+    }
+  ]
+}

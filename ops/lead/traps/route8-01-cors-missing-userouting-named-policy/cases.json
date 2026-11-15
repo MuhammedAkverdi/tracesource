@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route8_01_cors_missing_userouting_named_policy",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

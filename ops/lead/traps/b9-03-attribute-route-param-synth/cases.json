@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b9_03_param_synth",
+    "page": "/home",
+    "selector": "#lnkFind",
+    "interaction": "click"
+  }
+]

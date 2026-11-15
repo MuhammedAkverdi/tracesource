@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov1_01_dynamic_sel",
+    "page": "/Home/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,17 @@
+string      <a id="acct-4711">
+null        <a>
+empty       <a title="">
+bool true   <a aria-expanded="aria-expanded">
+bool false  <a>
+str true    <a aria-expanded="true">
+checked t   <a checked="checked">
+encoded     <a title="a&amp;b&lt;c&gt;&quot;d&#x27;e">
+mixed null  <a class="history-action">
+mixed str   <a class="history-action blocked">
+mixed bool  <a class="history-action True">
+unquoted    <a title=x class=mark-literal>
+data str    <a data-account-id="4711">
+data null   <a data-account-id="">
+data true   <a data-flag="True">
+data enc    <a data-label="a&amp;b&lt;c&gt;&quot;d&#x27;e">
+html raw    <a title="x" class="evil">

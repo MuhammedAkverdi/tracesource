@@ -1,0 +1,8 @@
+[
+  {
+    "id": "di2_02_field_reassignment",
+    "page": "/Store",
+    "selector": "#btn-fetch",
+    "interaction": "click"
+  }
+]

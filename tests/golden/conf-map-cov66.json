@@ -1,0 +1,408 @@
+{
+  "package": "conf-map-cov66",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE"
+  ],
+  "fixtureHash": "93011b23c35168c93df32da2336d81051cce71e4b4d1d529d8819a32f60e4d66",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "rapor-oku",
+      "input": {
+        "page": "/",
+        "selector": "#rapor-oku",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #rapor-oku",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /api/v1/raporlar/{id:int}",
+          "route": "/api/v1/raporlar/{id:int}",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.94,
+          "symbol": "RaporUclari.RaporOku(int id, RaporService service)",
+          "route": "/api/v1/raporlar/{id:int}",
+          "reasons": [
+            "MINIMAL_API_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "RaporService.Oku(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_11",
+            "DECLARED_RECEIVER_TYPE",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "RaporRepository.Oku(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_5",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "RaporContext.Raporlar: DbSet<RaporKaydi>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "RaporContext.OnModelCreating(ModelBuilder modelBuilder)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_rapor",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapor-yeniden-ac",
+      "input": {
+        "page": "/",
+        "selector": "#rapor-yeniden-ac",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #rapor-yeniden-ac",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /api/v1/raporlar/{id:int}/yeniden-ac",
+          "route": "/api/v1/raporlar/{id:int}/yeniden-ac",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.94,
+          "symbol": "RaporUclari.RaporYenidenAc(int id, RaporService service)",
+          "route": "/api/v1/raporlar/{id:int}/yeniden-ac",
+          "reasons": [
+            "MINIMAL_API_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "RaporService.YenidenAc(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_12",
+            "DECLARED_RECEIVER_TYPE",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "RaporRepository.YenidenAc(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_5",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "RaporContext.Raporlar: DbSet<RaporKaydi>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "RaporContext.OnModelCreating(ModelBuilder modelBuilder)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_rapor",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapor-uzlastir",
+      "input": {
+        "page": "/",
+        "selector": "#rapor-uzlastir",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #rapor-uzlastir",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "PUT /api/v1/raporlar/{id:int}/uzlastir",
+          "route": "/api/v1/raporlar/{id:int}/uzlastir",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.94,
+          "symbol": "RaporUclari.RaporUzlastir(int id, RaporService service)",
+          "route": "/api/v1/raporlar/{id:int}/uzlastir",
+          "reasons": [
+            "MINIMAL_API_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "RaporService.Uzlastir(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_13",
+            "DECLARED_RECEIVER_TYPE",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "RaporRepository.Uzlastir(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_5",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "RaporContext.Raporlar: DbSet<RaporKaydi>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "RaporContext.OnModelCreating(ModelBuilder modelBuilder)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_rapor",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

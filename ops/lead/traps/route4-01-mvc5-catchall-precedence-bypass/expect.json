@@ -1,0 +1,15 @@
+{
+  "trapId": "route4-01-mvc5-catchall-precedence-bypass",
+  "description": "In ASP.NET MVC 5, a catch-all route (admin/{*pathInfo}) registered before a specific route (admin) matches /admin at runtime, making the subsequent route dead; conf-map incorrectly fails to match the catch-all and confirms the dead Dashboard action with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "AdminController.Dashboard"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,39 @@
+{
+  "trapId": "conf-10-extension-method-namespace",
+  "description": "Extension method with same name in two namespaces; must not resolve to unreferenced namespace ModuleB",
+  "expectation": "allowed_rings",
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "CardController.Refresh"
+    },
+    {
+      "kind": "SERVICE",
+      "symbol": "CardExtensions.RefreshCard",
+      "file": "LibA"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "ModuleB"
+    },
+    {
+      "kind": "SERVICE",
+      "file": "LibB"
+    }
+  ],
+  "forbiddenTables": [
+    "CardCacheB"
+  ],
+  "forbiddenOperations": []
+}

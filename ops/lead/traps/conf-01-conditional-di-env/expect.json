@@ -1,0 +1,10 @@
+{
+  "trapId": "conf-01-conditional-di-env",
+  "description": "Single DI registration inside if (env.IsDevelopment()) cannot statically guarantee implementation with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

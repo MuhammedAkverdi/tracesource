@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Nitelik</title>
+</head>
+<body>
+    <header id="layoutHeader">
+        <nav class="layout-nav" data-section="accounts">
+            <a id="layoutHome" href="/">Home</a>
+        </nav>
+    </header>
+    <main id="layoutMain" role="main">
+<section id="attributeDetail" class="attribute-detail">
+    <div class="bank-actions">
+        <a class="history-action blocked" data-account-id="TR330006100519786457841326">
+            <strong>History</strong>
+        </a>
+    </div>
+    <div class="case-grid">
+        <button id="literalButton" class="literal-action" type="button">Literal</button>
+        <button id="acct-action-4711" class="dyn-id-action" type="button">Dynamic id</button>
+        <button class="mode-action" type="button" data-mode="view">Mode</button>
+        <button class="aria-text" type="button" aria-expanded="true">Aria text</button>
+        <button class="aria-bool" type="button" aria-expanded="aria-expanded">Aria bool</button>
+        <button class="chip-action warm" type="button" data-kind="fragment">Fragment</button>
+        <button class="warm wide" type="button" data-kind="multi">Multi</button>
+        <button class="blocked" type="button" data-kind="whole-class">Whole class</button>
+        <button class="ternary-action" type="button" data-mode="a">Ternary</button>
+        <button class="null-action" type="button">Null</button>
+        <button class="empty-action" type="button" data-empty="" title="">Empty</button>
+        <input class="bool-readonly" type="text" readonly="readonly" />
+        <button class="bool-false" type="button">False</button>
+        <input class="bool-check" type="checkbox" checked="checked" />
+        <button class="enc-literal" type="button" title="Fish &amp; Chips">Encoded literal</button>
+        <button class="enc-dynamic" type="button" data-label="a&amp;b&lt;c&gt;&quot;d&#x27;e">Encoded</button>
+        <button class="dup-action" type="button" data-x="one" data-x="two">Duplicate</button>
+        <input class="prop-input" type="text" value="CUST-SECRET-9921" />
+        <input class="prop-clean" type="text" value="CUST-SECRET-9921" />
+        <input class="jq-prop" type="text" value="fixed" readonly />
+        <button class="mr-class" type="button" data-mr="view">Restore class</button>
+        <button id="restore-4711" class="mr-id" type="button">Restore id</button>
+        <button class="mr-presence" type="button" data-pr="view">Restore presence</button>
+        <button class="same-write" type="button" data-mode="view">Same value</button>
+        <button class="set-attr" type="button" data-account-id="TR330006100519786457841326">setAttribute</button>
+        <button class="remove-attr" type="button" data-remove="view">removeAttribute</button>
+        <button class="class-list" type="button" data-kind="class-list">classList</button>
+        <button class="dataset-write" type="button" data-mode="view" data-kind="dataset">dataset</button>
+        <button class="jq-attr" type="button" data-jq="view">jQuery attr</button>
+        <button class="jq-class" type="button" data-kind="jq-class">jQuery class</button>
+        <div class="detach-box"><button class="detach-target" type="button" data-mode="view">Detached</button></div>
+        <button class="overflow-target" type="button" data-kind="overflow">Overflow</button>
+        <button class="cl-add" type="button" data-kind="cl-add">classList add</button>
+        <button class="cl-same" type="button" data-kind="cl-same">classList same</button>
+        <input class="toggle-attr" type="text" readonly />
+        <div class="adopt-box"><button class="adopt-target" type="button" data-kind="adopt">Adopt</button></div>
+        <label class="warm">Tone label</label>
+        <label class="label-plain">Plain label</label>
+    </div>
+    <ul id="accountList">
+            <li class="acct-row"><a class="acct-open" data-kind="acct" data-account-id="ACC-100001">Open</a></li>
+            <li class="acct-row"><a class="acct-open" data-kind="acct" data-account-id="ACC-100002">Open</a></li>
+            <li class="acct-row"><a class="acct-open" data-kind="acct" data-account-id="ACC-100003">Open</a></li>
+    </ul>
+    <div class="twins">
+<a class="twin-link" data-mode="view">Twin</a>
+<a class="twin-link" data-mode="view">Twin</a>
+    </div>
+<span class="badge-target" data-badge="gold">Badge</span>
+<div class="outer-box"><em class="inner-target" data-depth="2">Inner</em></div>
+<mark title=x class=mark-literal>Unquoted</mark>
+<mark class="mark-literal" title="x">Literal</mark>
+    <a class="helper-link" data-mode="view" href="/Account/History">Helper</a>
+    <aside class="spread-aside" data-extra="1">Spread</aside>
+</section>
+    </main>
+    <script src="/js/jquery-3.7.1.min.js"></script>
+    <script src="/js/a4-attributes.js"></script>
+    <script>
+(() => {
+  // V12.7-A4 fixture: attribute writes after render. Each case changes only its
+  // own element; every other element keeps its parser-given attributes.
+  const q = selector => document.querySelector(selector);
+  // 19 setAttribute, value changed and kept.
+  q('.set-attr').setAttribute('data-account-id', 'TR000000000000000000000001');
+  // 20 removeAttribute, kept removed.
+  q('.remove-attr').removeAttribute('data-remove');
+  // 21 classList toggled twice (restored).
+  q('.class-list').classList.toggle('pressed');
+  q('.class-list').classList.toggle('pressed');
+  // 22 dataset write, then the original value again.
+  const dataset = q('.dataset-write');
+  const mode = dataset.dataset.mode;
+  dataset.dataset.mode = 'edit';
+  dataset.dataset.mode = mode;
+  // 23 reflected property diverges from the attribute (no attribute write).
+  q('.prop-input').value = 'typed-by-user';
+  // 24 mutate then restore: class a -> b -> a, id x -> y -> x, present -> removed -> present.
+  const restoreClass = q('.mr-class');
+  restoreClass.className = 'mr-class-b';
+  restoreClass.className = 'mr-class';
+  const restoreId = q('.mr-id');
+  const id = restoreId.id;
+  restoreId.id = 'other-id';
+  restoreId.id = id;
+  const presence = q('.mr-presence');
+  const kept = presence.getAttribute('data-pr');
+  presence.removeAttribute('data-pr');
+  presence.setAttribute('data-pr', kept);
+  // 25 same-value write.
+  const same = q('.same-write');
+  same.setAttribute('data-mode', same.getAttribute('data-mode'));
+  // 26 jQuery: same-value attr, addClass then removeClass, prop only.
+  $('.jq-attr').attr('data-jq', $('.jq-attr').attr('data-jq'));
+  $('.jq-class').addClass('active').removeClass('active');
+  $('.jq-prop').prop('value', 'changed-by-jquery');
+  // Detached write: remove the box, write while detached (unobservable), restore
+  // the original value and put the box back at the same place.
+  const box = q('.detach-box');
+  const parent = box.parentNode;
+  const next = box.nextSibling;
+  const target = box.querySelector('.detach-target');
+  box.remove();
+  target.setAttribute('data-mode', 'edit');
+  target.setAttribute('data-mode', 'view');
+  parent.insertBefore(box, next);
+  // 34 over-bound history: 70 distinct names written and removed again.
+  const overflow = q('.overflow-target');
+  for (let i = 0; i < 70; i++) { overflow.setAttribute('data-n' + i, '1'); overflow.removeAttribute('data-n' + i); }
+  // 27 A5 boundary: JS-created, cloned and innerHTML copies with identical attributes.
+  const js = document.createElement('div');
+  js.id = 'jsBox';
+  q('#attributeDetail').appendChild(js);
+  const created = document.createElement('a');
+  created.className = 'history-action blocked';
+  created.setAttribute('data-account-id', 'TR330006100519786457841326');
+  const strong = document.createElement('strong');
+  strong.textContent = 'History';
+  created.appendChild(strong);
+  js.appendChild(created);
+  js.appendChild(q('.mode-action').cloneNode(true));
+  const inner = document.createElement('div');
+  inner.id = 'jsInner';
+  inner.innerHTML = '<span class="badge-target" data-badge="gold">Badge</span>';
+  js.appendChild(inner);
+  // 21c classList.add then classList.remove (restored); 21d classList.add of a
+  // class already present (same-value write); 21e toggleAttribute off and on.
+  q('.cl-add').classList.add('pressed');
+  q('.cl-add').classList.remove('pressed');
+  q('.cl-same').classList.add('cl-same');
+  q('.toggle-attr').toggleAttribute('readonly');
+  q('.toggle-attr').toggleAttribute('readonly');
+  // 27e-g A5 boundary: insertAdjacentHTML, importNode and template-clone copies of
+  // literal source elements, identical attributes, inside #jsBox.
+  js.insertAdjacentHTML('beforeend', '<button class="class-list" type="button" data-kind="class-list">classList</button>');
+  const foreign = new DOMParser().parseFromString('<label class="label-plain">Plain label</label>', 'text/html');
+  js.appendChild(document.importNode(foreign.body.firstChild, true));
+  const template = document.createElement('template');
+  template.innerHTML = '<button class="jq-class" type="button" data-kind="jq-class">jQuery class</button>';
+  js.appendChild(template.content.cloneNode(true));
+  // 27h adoptNode: a parser node adopted by another document, adopted back and
+  // re-inserted at the same place with unchanged attributes.
+  const adoptBox = q('.adopt-box');
+  const adoptParent = adoptBox.parentNode;
+  const adoptNext = adoptBox.nextSibling;
+  document.implementation.createHTMLDocument('').adoptNode(adoptBox);
+  adoptParent.insertBefore(document.adoptNode(adoptBox), adoptNext);
+})();
+    </script></body>
+</html>

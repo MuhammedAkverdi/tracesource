@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cont1_02_this_method",
+    "page": "/Transfer",
+    "selector": "#btn-transfer",
+    "interaction": "click"
+  }
+]

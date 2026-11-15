@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cont3_03_nested_static",
+    "page": "/Doc",
+    "selector": "#btn-submit",
+    "interaction": "click"
+  }
+]

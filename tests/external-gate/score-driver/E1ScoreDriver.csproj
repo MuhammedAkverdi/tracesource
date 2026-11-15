@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <OutputPath>../../../dist/nopcommerce-e1/score-driver/bin/</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Driver.cs" />
+    <Compile Include="PostObservationTiming.cs" />
+    <Compile Include="TracePreparationTiming.cs" />
+    <ProjectReference Include="../../../pilot/browser/src/TraceBrowser/TraceBrowser.csproj" />
+  </ItemGroup>
+</Project>

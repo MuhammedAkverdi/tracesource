@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_mediatr_two_handlers",
+    "page": "/user",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

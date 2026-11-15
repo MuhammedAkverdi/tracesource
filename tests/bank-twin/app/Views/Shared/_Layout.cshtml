@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — BankTwin</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <script src="~/lib/jquery/jquery-3.7.1.min.js"></script>
+    <script src="~/js/site.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="topnav">
+            <span class="brand">BankTwin</span>
+            <a asp-controller="Home" asp-action="Index" class="nav-link nav-home">Hesaplar</a>
+            <a asp-controller="Customers" asp-action="Index" class="nav-link nav-customers">Müşteriler</a>
+            <a asp-controller="Transfers" asp-action="Index" class="nav-link nav-transfers">Transfer</a>
+        </nav>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer class="muted">BankTwin — sentetik test uygulaması, gerçek müşteri verisi içermez.</footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

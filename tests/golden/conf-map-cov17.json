@@ -1,0 +1,258 @@
+{
+  "package": "conf-map-cov17",
+  "mode": "confidence-mapper",
+  "families": [
+    "HTTP/Refit",
+    "ROUTE",
+    "JS"
+  ],
+  "fixtureHash": "c98d2e281c88826801bec6ad3ad7c0d6fe3408635f77a06d489c0c306d7c6a9f",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "#btn-hesap-kapat",
+      "input": {
+        "page": "/Hesap",
+        "selector": "#btn-hesap-kapat",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #btn-hesap-kapat",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$.post(...)",
+          "reasons": [
+            "CONFIRM_DIALOG_MAIN_FLOW",
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /Hesap/HesapKapat",
+          "route": "/Hesap/HesapKapat",
+          "reasons": [
+            "CONFIRM_DIALOG_MAIN_FLOW",
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "HesapController.HesapKapat(int id)",
+          "route": "/Hesap/HesapKapat",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "#btn-window-confirm-concat",
+      "input": {
+        "page": "/Hesap",
+        "selector": "#btn-window-confirm-concat",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #btn-window-confirm-concat",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "CONFIRM_DIALOG_MAIN_FLOW",
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "DELETE /Hesap/Sil/{id:int}",
+          "route": "/Hesap/Sil/{id:int}",
+          "reasons": [
+            "CONFIRM_DIALOG_MAIN_FLOW",
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "HesapController.Sil(int id)",
+          "route": "/Hesap/Sil/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "#btn-early-return",
+      "input": {
+        "page": "/Hesap",
+        "selector": "#btn-early-return",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #btn-early-return",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$.post(...)",
+          "reasons": [
+            "CONFIRM_DIALOG_MAIN_FLOW",
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /Hesap/HesapKapat",
+          "route": "/Hesap/HesapKapat",
+          "reasons": [
+            "CONFIRM_DIALOG_MAIN_FLOW",
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "HesapController.HesapKapat(int id)",
+          "route": "/Hesap/HesapKapat",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "#btn-early-return-block",
+      "input": {
+        "page": "/Hesap",
+        "selector": "#btn-early-return-block",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #btn-early-return-block",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$.post(...)",
+          "reasons": [
+            "CONFIRM_DIALOG_MAIN_FLOW",
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /Hesap/HesapKapat",
+          "route": "/Hesap/HesapKapat",
+          "reasons": [
+            "CONFIRM_DIALOG_MAIN_FLOW",
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "HesapController.HesapKapat(int id)",
+          "route": "/Hesap/HesapKapat",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ImplementerResult",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["COMPLETED", "BLOCKED", "FAILED"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "filesChanged": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "testsRun": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "claimedAcceptanceCriteria": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "needsReview": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "filesChanged",
+    "testsRun",
+    "blockers",
+    "claimedAcceptanceCriteria",
+    "needsReview"
+  ],
+  "additionalProperties": false
+}

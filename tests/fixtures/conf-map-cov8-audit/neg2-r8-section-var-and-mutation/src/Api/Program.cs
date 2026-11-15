@@ -1,0 +1,1 @@
+using Microsoft.AspNetCore.Builder;using Microsoft.Extensions.DependencyInjection;var b=WebApplication.CreateBuilder(args);b.Services.AddControllers();var app=b.Build();app.MapControllers();app.Run();

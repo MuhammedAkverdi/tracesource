@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_interpolated_table",
+    "page": "/archive",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

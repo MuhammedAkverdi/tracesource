@@ -1,0 +1,12 @@
+{
+  "trapId": "conf-04-dbset-totable-diff-context",
+  "description": "DbSet entity mapped with different ToTable in another DbContext must not link to wrong context table PrimaryLedger",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "PrimaryLedger"
+  ],
+  "forbiddenOperations": []
+}

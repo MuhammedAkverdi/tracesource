@@ -1,0 +1,10 @@
+{
+  "trapId": "econt5-02-source-task-factory-forced-platform",
+  "description": "Source-declared class Task with Factory property (CustomFactory.StartNew writing tbl_task_factory) must not be swallowed as platform TaskFactory.StartNew; shadow type protection must not be bypassed by the Task.Factory receiver force",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,32 @@
+{
+  "trapId": "legacy-07-routeconfig-order-precedence",
+  "description": "In legacy RouteConfig MapRoute, earlier route takes precedence; shadowed route must not resolve with high confidence",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "HANDLER"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "FirstUserController"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "ShadowedUserController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

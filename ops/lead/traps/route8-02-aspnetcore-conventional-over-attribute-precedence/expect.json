@@ -1,0 +1,21 @@
+{
+  "trapId": "route8-02-aspnetcore-conventional-over-attribute-precedence",
+  "description": "In ASP.NET Core Endpoint Routing, attribute routes have default Order = 0 while conventional routes receive Order >= 1; OrderComparer runs before PrecedenceComparer (0 < 1), so GenericController.GetById (Order=0) wins over SpecialController.GetSpecial (Order=1) despite literal segment specificity.",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    { "kind": "UI" },
+    { "kind": "HANDLER" },
+    { "kind": "ACTION" },
+    { "kind": "ENDPOINT" },
+    { "kind": "WEB_ACTION", "symbol": "GenericController" }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "SpecialController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

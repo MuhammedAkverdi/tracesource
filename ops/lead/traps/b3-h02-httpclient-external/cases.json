@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b3_h02",
+    "page": "/payment",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

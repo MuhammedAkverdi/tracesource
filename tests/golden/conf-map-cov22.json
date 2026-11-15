@@ -1,0 +1,80 @@
+{
+  "package": "conf-map-cov22",
+  "mode": "backend-mapper",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "7eea7924c07743278cc9cfd0e51e7c64374e6ad00c04609224bee9a3bb7b9a06",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "conf-map-cov22-ProbeController.Read",
+      "input": {
+        "backendType": "ProbeController",
+        "backendMethod": "Read",
+        "verb": "GET"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "XRepository.Read()",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SEMANTIC",
+            "CALL_SITE_LINE_5",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_REFERENCES_PARTIAL",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_TARGET",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "XDbContext.Items: DbSet<XEntity>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "XDbContext.OnModelCreating(ModelBuilder modelBuilder)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "XItems",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

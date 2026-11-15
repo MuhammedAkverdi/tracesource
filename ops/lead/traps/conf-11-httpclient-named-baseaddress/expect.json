@@ -1,0 +1,15 @@
+{
+  "trapId": "conf-11-httpclient-named-baseaddress",
+  "description": "Named HttpClient ReportService configured with two conflicting BaseAddresses cannot produce high confidence API_ACTION",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "ApiReportsController.Daily"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

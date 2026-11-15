@@ -1,0 +1,15 @@
+{
+  "trapId": "b9-02-controller-prefix-strip",
+  "description": "Action template starting with controller name must not strip controller route prefix; /account/manage must not resolve to admin/security AccountController.Manage with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "AccountController.Manage()"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

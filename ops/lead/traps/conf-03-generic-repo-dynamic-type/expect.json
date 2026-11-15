@@ -1,0 +1,13 @@
+{
+  "trapId": "conf-03-generic-repo-dynamic-type",
+  "description": "Generic repository with object/dynamic type argument at call site cannot statically prove target entity or table with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "Customers",
+    "Orders"
+  ],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,10 @@
+{
+  "trapId": "conf-02-scrutor-assembly-scan",
+  "description": "Second implementation of interface registered via Scrutor/assembly scan in another project creates ambiguity; must not bind with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

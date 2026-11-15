@@ -1,0 +1,74 @@
+{
+  "package": "conf-map-cov20",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE",
+    "JS"
+  ],
+  "fixtureHash": "8ebb83c4da44dacda151f8e76ef598b1eb95c0be109716bda08009c6ff7ca6f7",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov20",
+      "input": {
+        "page": "/Probe",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$.ajax(...)",
+          "reasons": [
+            "CONFIRM_DIALOG_MAIN_FLOW",
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "DELETE /api/items/{id:int}",
+          "route": "/api/items/{id:int}",
+          "reasons": [
+            "CONFIRM_DIALOG_MAIN_FLOW",
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "ProbeController.Delete(int id)",
+          "route": "/api/items/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SYNTAX",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        }
+      ]
+    }
+  ]
+}

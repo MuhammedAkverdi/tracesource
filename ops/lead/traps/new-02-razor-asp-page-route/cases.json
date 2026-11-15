@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_asp_page_route",
+    "page": "/home",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2e_02_cross_project_prop_chain",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route2_02_missing_mapmvcattribute",
+    "page": "/home",
+    "selector": "#link",
+    "interaction": "click"
+  }
+]

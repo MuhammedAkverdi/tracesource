@@ -1,0 +1,134 @@
+@model Bank.Web.Models.TransferPageViewModel
+@{
+    ViewBag.ActiveMenu = "Transfers";
+}
+
+<div class="transfers-page-container">
+    <h2>Para Transferi</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <bank-alert alert-id="alert-transfer-success" variant="success" dismissible="true">
+            <strong>Başarılı!</strong> @TempData["SuccessMessage"]
+        </bank-alert>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <bank-alert alert-id="alert-transfer-error" variant="warning" dismissible="true">
+            <strong>Hata!</strong> @TempData["ErrorMessage"]
+        </bank-alert>
+    }
+
+    <div style="display:grid; grid-template-columns: 2fr 1fr; gap:24px;">
+        <div>
+            <bank-card title="Yeni Havale / EFT İşlemi" variant="primary" card-id="card-transfer-form">
+                <form method="post" asp-controller="Transfers" asp-action="Create" id="form-main-transfer">
+                    <div class="form-group">
+                        <label for="select-source-account" class="form-label">Gönderen Hesap</label>
+                        <select name="SourceAccountId" id="select-source-account" class="form-control" required>
+                            @foreach (var acc in Model.Accounts.Where(a => a.Status == "Active"))
+                            {
+                                <option value="@acc.Id">@acc.AccountNumber - @acc.AccountType (@acc.FormattedBalance)</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-target-iban" class="form-label">Alıcı IBAN</label>
+                        <input type="text" name="TargetIban" id="input-target-iban" class="form-control" value="@Model.TargetIban" placeholder="TR..." required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-target-recipient" class="form-label">Alıcı Adı Soyadı / Unvanı</label>
+                        <input type="text" name="TargetRecipient" id="input-target-recipient" class="form-control" value="@Model.TargetRecipient" placeholder="Ad Soyad" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-transfer-amount" class="form-label">Transfer Tutarı (TRY)</label>
+                        <input type="number" step="0.01" name="Amount" id="input-transfer-amount" class="form-control" value="@Model.Amount" placeholder="0.00" required />
+                        <div style="margin-top:6px; display:flex; gap:8px;">
+                            <button type="button" class="btn btn-outline quick-amount-btn" data-amount="100" id="btn-quick-amount-100">100 TL</button>
+                            <button type="button" class="btn btn-outline quick-amount-btn" data-amount="500" id="btn-quick-amount-500">500 TL</button>
+                            <button type="button" class="btn btn-outline quick-amount-btn" data-amount="1000" id="btn-quick-amount-1000">1.000 TL</button>
+                            <button type="button" class="btn btn-outline quick-amount-btn" data-amount="2500" id="btn-quick-amount-2500">2.500 TL</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-transfer-description" class="form-label">Açıklama</label>
+                        <input type="text" name="Description" id="input-transfer-description" class="form-control" placeholder="Açıklama giriniz..." />
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <button type="button" class="btn btn-primary" id="btn-open-transfer-confirm-modal">Devam Et &rarr;</button>
+                    </div>
+
+                    <!-- Transfer Onay Modalı -->
+                    <div class="modal-overlay" id="transfer-confirm-modal">
+                        <div class="modal-box">
+                            <h3>Transfer Onayı</h3>
+                            <p>Lütfen bilgileri kontrol edip transferi onaylayınız:</p>
+                            <ul>
+                                <li>Alıcı: <strong id="modal-confirm-recipient">-</strong></li>
+                                <li>IBAN: <strong id="modal-confirm-iban">-</strong></li>
+                                <li>Tutar: <strong id="modal-confirm-amount">-</strong> TL</li>
+                            </ul>
+                            <div style="text-align:right; margin-top:20px;">
+                                <button type="button" class="btn btn-outline modal-close-btn" id="btn-cancel-transfer-modal">Vazgeç</button>
+                                <button type="submit" class="btn btn-primary" id="btn-confirm-transfer-submit">Onayla ve Gönder</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </bank-card>
+        </div>
+
+        <div>
+            <bank-card title="Kayıtlı Transfer Şablonları" variant="default" card-id="card-transfer-templates">
+                <p style="font-size:13px; color:#64748b;">Hızlı transfer yapmak için kayıtlı bir şablon seçebilirsiniz:</p>
+                <div class="form-group">
+                    <label for="select-transfer-template-quick" class="form-label">Şablon Seç:</label>
+                    <select id="select-transfer-template-quick" class="form-control" onchange="if(this.value) location.href='/transfers?template='+this.value">
+                        <option value="">-- Şablon Seçiniz --</option>
+                        @foreach (var t in Model.Templates)
+                        {
+                            <option value="@t.Id" selected="@(Model.SelectedTemplateId == t.Id)">@t.Title (@t.TargetRecipient)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="template-list" style="margin-top:16px;">
+                    @foreach (var t in Model.Templates)
+                    {
+                        <div class="template-box" id="template-card-@t.Id" style="border:1px solid #e2e8f0; padding:12px; border-radius:6px; margin-bottom:10px;">
+                            <strong>@t.Title</strong><br>
+                            <small class="text-muted">@t.TargetRecipient</small><br>
+                            <small><code>@t.TargetIban</code></small><br>
+                            <a href="/transfers?template=@t.Id" class="btn btn-outline" id="link-apply-template-@t.Id" style="font-size:12px; padding:4px 8px; margin-top:6px;">Bu Şablonu Kullan</a>
+                        </div>
+                    }
+                </div>
+            </bank-card>
+
+            <bank-card title="Hızlı Transfer Formu" variant="default" card-id="card-quick-transfer">
+                <form method="post" asp-controller="Transfers" asp-action="QuickTransfer" id="form-quick-transfer">
+                    <input type="hidden" name="SourceAccountId" value="@Model.Accounts.FirstOrDefault()?.Id" />
+                    <div class="form-group">
+                        <label for="quick-target-iban" class="form-label">IBAN</label>
+                        <input type="text" name="TargetIban" id="quick-target-iban" class="form-control" placeholder="TR..." required />
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-target-recipient" class="form-label">Alıcı</label>
+                        <input type="text" name="TargetRecipient" id="quick-target-recipient" class="form-control" placeholder="Alıcı adı" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="quick-amount" class="form-label">Tutar</label>
+                        <input type="number" step="0.01" name="Amount" id="quick-amount" class="form-control" placeholder="Tutar" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-quick-transfer" style="width:100%;">Hızlı Gönder</button>
+                </form>
+            </bank-card>
+        </div>
+    </div>
+</div>

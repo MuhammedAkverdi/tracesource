@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_04_same_sp_two_dbs",
+    "page": "/reporting",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,217 @@
+{
+  "package": "conf-map-cov61",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "228aac5a4b99bef475a6012d467000da1e7a4535140df2f9e2a4419586312255",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "R52-detail",
+      "input": {
+        "page": "/api/records/1",
+        "selector": "GET /api/records/{id:int}",
+        "interaction": "http"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /api/records/{id:int}",
+          "route": "/api/records/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "RecordsController.Detail(int id, CancellationToken ct)",
+          "route": "/api/records/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "RecordService.Detail(int id, CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_4",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "RecordRepository.Detail(int id, CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_9",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "LedgerDb.Records: DbSet<Record>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "LedgerDb.OnModelCreating(ModelBuilder b)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "Records",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R52-history",
+      "input": {
+        "page": "/api/records/history",
+        "selector": "GET /api/records/history",
+        "interaction": "http"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /api/records/history",
+          "route": "/api/records/history",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "RecordsController.History(CancellationToken ct)",
+          "route": "/api/records/history",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "RecordService.History(CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_5",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "LedgerDb.Records: DbSet<Record>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "LedgerDb.OnModelCreating(ModelBuilder b)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "Records",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

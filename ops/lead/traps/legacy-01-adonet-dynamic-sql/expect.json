@@ -1,0 +1,15 @@
+{
+  "trapId": "legacy-01-adonet-dynamic-sql",
+  "description": "Dynamic SQL concatenation (\"INSERT INTO \" + dynamicTargetTable) must not produce static TABLE link with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "dynamicTargetTable",
+    "AuditWriter",
+    "AuditController",
+    "table"
+  ],
+  "forbiddenOperations": []
+}

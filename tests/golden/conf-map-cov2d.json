@@ -1,0 +1,49 @@
+{
+  "package": "conf-map-cov2d",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE",
+    "RAZOR/UI"
+  ],
+  "fixtureHash": "c4083a87e4f050fc979cd3aeb654b6cdba4ba026945ef113b1017249159dba91",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov2d",
+      "input": {
+        "page": "/dock",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.65,
+          "symbol": "a #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROUTE_GENERATION_UNVERIFIED",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.65,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ROUTE_GENERATION_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0,
+          "reasons": [
+            "ROUTE_GENERATION_UNVERIFIED"
+          ]
+        }
+      ]
+    }
+  ]
+}

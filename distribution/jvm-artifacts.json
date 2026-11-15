@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "traceVersion": "1.0.0",
+  "modules": [
+    {
+      "directory": "services/java-indexer",
+      "groupId": "dev.trace",
+      "artifactId": "java-indexer",
+      "version": "1.0.0",
+      "jarFilename": "java-indexer-1.0.0.jar",
+      "pomFilename": "java-indexer-1.0.0.pom",
+      "artifactType": "executable-jar",
+      "mainClass": "dev.trace.indexer.Main",
+      "runtimeDependencies": [],
+      "jarFiles": [
+        "META-INF/MANIFEST.MF",
+        "META-INF/maven/dev.trace/java-indexer/pom.properties",
+        "META-INF/maven/dev.trace/java-indexer/pom.xml",
+        "dev/trace/indexer/CallsiteRecord.class",
+        "dev/trace/indexer/IndexRecord.class",
+        "dev/trace/indexer/JavaIndexer$1.class",
+        "dev/trace/indexer/JavaIndexer$2.class",
+        "dev/trace/indexer/JavaIndexer$EntityMetadata.class",
+        "dev/trace/indexer/JavaIndexer$LineMap.class",
+        "dev/trace/indexer/JavaIndexer$RepoInfo.class",
+        "dev/trace/indexer/JavaIndexer.class",
+        "dev/trace/indexer/Main$GitIdentity.class",
+        "dev/trace/indexer/Main.class"
+      ]
+    },
+    {
+      "directory": "services/spring-runtime",
+      "groupId": "dev.trace",
+      "artifactId": "trace-spring-runtime",
+      "version": "1.0.0",
+      "jarFilename": "trace-spring-runtime-1.0.0.jar",
+      "pomFilename": "trace-spring-runtime-1.0.0.pom",
+      "artifactType": "maven-library",
+      "mainClass": null,
+      "runtimeDependencies": [
+        "org.springframework.boot:spring-boot-starter-aop:3.2.0",
+        "org.springframework.boot:spring-boot-starter-web:3.2.0"
+      ],
+      "jarFiles": [
+        "META-INF/MANIFEST.MF",
+        "META-INF/maven/dev.trace/trace-spring-runtime/pom.properties",
+        "META-INF/maven/dev.trace/trace-spring-runtime/pom.xml",
+        "META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
+        "dev/trace/runtime/TraceAccessGuard.class",
+        "dev/trace/runtime/TraceAccessInterceptor.class",
+        "dev/trace/runtime/TraceAutoConfiguration.class",
+        "dev/trace/runtime/TraceConfig.class",
+        "dev/trace/runtime/TraceContextHolder.class",
+        "dev/trace/runtime/TraceController$EvidenceResponse.class",
+        "dev/trace/runtime/TraceController$GitMetadata.class",
+        "dev/trace/runtime/TraceController.class",
+        "dev/trace/runtime/TraceEvidence.class",
+        "dev/trace/runtime/TraceEvidenceStore.class",
+        "dev/trace/runtime/TraceInterceptor.class",
+        "dev/trace/runtime/TraceRepositoryAspect.class",
+        "dev/trace/runtime/TraceRepositoryConfiguration.class",
+        "dev/trace/runtime/TraceRepositoryEvidence.class",
+        "dev/trace/runtime/TraceServiceAspect.class",
+        "dev/trace/runtime/TraceServiceEvidence.class"
+      ]
+    }
+  ]
+}

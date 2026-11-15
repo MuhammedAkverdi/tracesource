@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route6_02_loop_conventional_route",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

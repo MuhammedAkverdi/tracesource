@@ -1,0 +1,75 @@
+{
+  "package": "conf-map-cov2int3",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE",
+    "RAZOR/UI",
+    "JS"
+  ],
+  "fixtureHash": "1842b654b9e80becbf7c100fdf9ad82fe2300287e551ef0387fb1ac632a11aab",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov2int3",
+      "input": {
+        "page": "/dock",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.45,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.65,
+          "symbol": "send(...)",
+          "reasons": [
+            "INLINE_EVENT_FORWARD",
+            "NAMED_HANDLER_UNIQUE",
+            "SCRIPT_MARKUP_CONDITIONAL"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.65,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION",
+            "SCRIPT_MARKUP_CONDITIONAL"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.45,
+          "symbol": "GET /dock/result",
+          "route": "/dock/result",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE",
+            "SCRIPT_MARKUP_CONDITIONAL"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.45,
+          "symbol": "DockController.Result()",
+          "route": "/dock/result",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    }
+  ]
+}

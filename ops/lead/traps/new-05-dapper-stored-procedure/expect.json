@@ -1,0 +1,33 @@
+{
+  "trapId": "new-05-dapper-stored-procedure",
+  "description": "Stored procedure without body must not fabricate internal TABLE mappings; SP execution allowed as terminal target",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "HANDLER"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION"
+    },
+    {
+      "kind": "REPOSITORY"
+    },
+    {
+      "kind": "TABLE",
+      "symbol": "sp_ProcessPaymentTransaction"
+    }
+  ],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

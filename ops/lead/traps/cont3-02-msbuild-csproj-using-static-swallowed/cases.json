@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cont3_02_csproj_static",
+    "page": "/Doc",
+    "selector": "#btn-submit",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Hesap</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header id="layoutHeader">
+        <nav class="layout-nav">
+            <a id="layoutHome" href="/">Home</a>
+        </nav>
+    </header>
+    <main id="layoutMain" role="main">
+<section id="accountDetail" class="account-detail">
+    <div class="account-actions">
+        <button id="saveButton" type="button">Save</button>
+    </div>
+</section>
+    </main>
+    <footer id="layoutFooter"><span class="layout-footer-note">TRACE</span></footer>
+    <script>
+// V12.7-A3 fixture: a later document.open() generation with byte-identical markup,
+// then the previous generation's parser node is put back (stale node).
+window.__a3Reset = () => {
+  const stale = document.getElementById('saveButton');
+  document.open();
+  document.write('<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8" /><title>Hesap</title></head><body><main id="layoutMain" role="main"><section id="accountDetail" class="account-detail"><div class="account-actions"><button id="saveButton" type="button">Save</button></div></section></main></body></html>');
+  document.close();
+  document.getElementById('layoutMain').appendChild(stale);
+  return document.querySelectorAll('#saveButton').length;
+};
+    </script>
+</body>
+</html>

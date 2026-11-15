@@ -1,0 +1,32 @@
+{
+  "trapId": "new-16-dead-code-uncalled-service",
+  "description": "Uncalled method CloseAccountAndWipeData in injected service must never appear in trace with high confidence",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION"
+    },
+    {
+      "kind": "SERVICE",
+      "symbol": "AccountService.GetProfile"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "CloseAccountAndWipeData"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

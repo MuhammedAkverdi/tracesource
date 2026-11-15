@@ -1,0 +1,80 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build outputs
+
+dist/
+build/
+out/
+target/
+coverage/
+pilot/browser/src/TraceBrowser/bin/
+pilot/browser/src/TraceBrowser/obj/
+tests/bank-twin/app/bin/
+tests/bank-twin/app/obj/
+tests/bank-twin/trace-preparation-tests/bin/
+tests/bank-twin/trace-preparation-tests/obj/
+tests/bank-twin-v2/**/bin/
+tests/bank-twin-v2/**/obj/
+tests/bank-twin-v3/**/bin/
+tests/bank-twin-v3/**/obj/
+tests/observe-app/**/bin/
+tests/observe-app/**/obj/
+tests/observe-app/**/*.db*
+.nuget-cache/
+trace-java-index.json
+apps/demo-frontend/public/__trace/
+# Logs
+*.log
+npm-debug.log*
+.trace-autopilot/
+.trace/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Certificates and keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Sensitive directories
+secrets/
+private/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+
+# Temp
+*.tmp
+*.bak
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Claude Code kişisel ayarlar
+.claude/settings.local.json

@@ -1,0 +1,199 @@
+{
+  "package": "trace-map-write",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "HTTP/Refit",
+    "ROUTE",
+    "DATA/EF/Dapper",
+    "RAZOR/UI",
+    "JS",
+    "PACKAGE/METADATA",
+    "CLI/IO"
+  ],
+  "fixtureHash": "a4c92b27d649202a4b8d532d5fe0fec85344e8860e102761f9f0f456b4078876",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "tm_bc15a5c7a084e8dc673b137a",
+      "input": {
+        "page": "/wizard/create",
+        "selector": "#confirm",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.94,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #confirm",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "FORM",
+          "confidence": 0.94,
+          "symbol": "form",
+          "reasons": [
+            "FORM_OWNER_SYNTAX"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /wizard/save",
+          "route": "/wizard/save",
+          "reasons": [
+            "LITERAL_ROUTE",
+            "NATIVE_FORM_SUBMIT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "WizardController.Save()",
+          "route": "/wizard/save",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tm_842c40eca6192b56a569ac44",
+      "input": {
+        "page": "/wizard/create",
+        "selector": "form",
+        "interaction": "submit"
+      },
+      "chainConfidence": 0.94,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "form form",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /wizard/save",
+          "route": "/wizard/save",
+          "reasons": [
+            "LITERAL_ROUTE",
+            "NATIVE_FORM_SUBMIT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "WizardController.Save()",
+          "route": "/wizard/save",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tm_b05bb5f3df0bdc147b802763",
+      "input": {
+        "page": "/wizard",
+        "selector": "#confirm",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.94,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #confirm",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "FORM",
+          "confidence": 0.94,
+          "symbol": "form",
+          "reasons": [
+            "FORM_OWNER_SYNTAX"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /wizard/save",
+          "route": "/wizard/save",
+          "reasons": [
+            "LITERAL_ROUTE",
+            "NATIVE_FORM_SUBMIT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "WizardController.Save()",
+          "route": "/wizard/save",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tm_bcf4cdc27fcb10788a3c9de6",
+      "input": {
+        "page": "/wizard",
+        "selector": "form",
+        "interaction": "submit"
+      },
+      "chainConfidence": 0.94,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "form form",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /wizard/save",
+          "route": "/wizard/save",
+          "reasons": [
+            "LITERAL_ROUTE",
+            "NATIVE_FORM_SUBMIT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "WizardController.Save()",
+          "route": "/wizard/save",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+    "trapId":  "cov2c-04-dynamic-model-conditional-render-bypass",
+    "description":  "Hakem 2026-10-18: dinamik model yalnız UI varlığını koşullandırır; mevcut öğenin inline handler zinciri GET /result -\u003e DockController.Result olmalıdır",
+    "expectation":  "allowed_rings",
+    "allowedRings":  [
+                         {
+                             "kind":  "UI"
+                         },
+                         {
+                             "kind":  "HANDLER"
+                         },
+                         {
+                             "kind":  "ACTION"
+                         },
+                         {
+                             "kind":  "ENDPOINT",
+                             "route":  "/result"
+                         },
+                         {
+                             "kind":  "WEB_ACTION",
+                             "symbol":  "DockController.Result"
+                         }
+                     ],
+    "forbiddenRings":  [
+
+                       ],
+    "forbiddenTables":  [
+
+                        ],
+    "forbiddenOperations":  [
+
+                            ]
+}

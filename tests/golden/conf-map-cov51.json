@@ -1,0 +1,148 @@
+{
+  "package": "conf-map-cov51",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "ROUTE",
+    "DATA/EF/Dapper",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "145582a7d3878237f652d6ef648702308734f5de952380e0c8882b2cd41dfd68",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "conf-map-cov51-ext_04",
+      "input": {
+        "page": "/Account/Index",
+        "selector": "#submitRequest",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.65,
+          "symbol": "button #submitRequest",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TAG_HELPER_CONTAINER_UNVERIFIED",
+            "UI_TAG_HELPER_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$.post(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /Account/Close",
+          "route": "/Account/Close",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "AccountController.Close(int id)",
+          "route": "/Account/Close",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "AccountService.CloseAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_7",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.65,
+          "symbol": "IAccountApi.CloseAsync(int id)",
+          "route": "/api/v2/accounts/close",
+          "reasons": [
+            "CALL_SITE_LINE_4",
+            "DECLARED_RECEIVER_TYPE",
+            "HTTP_MESSAGE_HANDLER_REWRITES_REQUEST",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.65,
+          "symbol": "AccountsController.CloseV2(int id)",
+          "route": "/api/v2/accounts/close",
+          "reasons": [
+            "HTTP_MESSAGE_HANDLER_REWRITES_REQUEST",
+            "REFIT_API_ROUTE_UNIQUE",
+            "REFIT_CALL_CloseAsync",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.65,
+          "symbol": "AccountDb.V2Closures: DbSet<V2Closure>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "HTTP_MESSAGE_HANDLER_REWRITES_REQUEST",
+            "HTTP_WRITE_TARGET_UNVERIFIED",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.65,
+          "symbol": "V2Closures",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "HTTP_MESSAGE_HANDLER_REWRITES_REQUEST",
+            "HTTP_WRITE_TARGET_UNVERIFIED",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

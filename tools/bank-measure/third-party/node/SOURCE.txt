@@ -1,0 +1,6 @@
+Node.js LICENSE (v24.18.0)
+URL=https://raw.githubusercontent.com/nodejs/node/v24.18.0/LICENSE
+NODE_VERSION=v24.18.0
+DOWNLOADED=2026-11-10
+SHA256=148eacf7863ef4329224a29398623077200a27194aa075569faf4a0a85566ca5
+NOTE=Resmi Node.js deposundan alinan metin dosyasi; calistirilabilir dosya degildir. Paketlenen node.exe surumu degisirse bu dosya yeniden alinmali.

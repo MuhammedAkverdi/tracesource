@@ -1,0 +1,2779 @@
+{
+  "schema_version": 1,
+  "kind": "DECLARATIVE_ATTACK_SPEC",
+  "execution_status": "NOT_RUN",
+  "scope": "Runtime witness S2 kabul kriteri; bu JSON gerçek saldırı testi veya CONFIRMED ürün sonucu değildir.",
+  "base_commit": "e6a8e130806bda288ba2a456daf855b47f0ea43f",
+  "trust_boundary": "S1 ile aynı: operator/OS/TRACE offline package/target CLR güvenilir; admin veya aynı CLR'a kod enjeksiyonu attestation iddiası yok. İnternet ve müşteri repo değişimi yok.",
+  "input_pins": {
+    "corpus": {
+      "path": "tests/bank-twin-v3/corpus.json",
+      "sha256": "cc7d3d7e59ae6410fb3a78612febc53180df22c46c80067e3c541824c7ce4492"
+    },
+    "template_source_gt": {
+      "path": "tests/bank-twin-v3/template-source-gt.json",
+      "sha256": "cd73ebf759e3fa4357de661a3626c8e6656ba927ba86aefb60daa30917315039"
+    }
+  },
+  "classification": {
+    "current": "PROVEN: S1 OBSERVED; Before/AfterAction invoker/filter kapsamından actual method invocation sonucu çıkarılmaz. S2 sertifikalı method invocation, root/request injection, G8 emitter/parser ve service invocation capability gerektirir.",
+    "targets": "HYPOTHESIS: actual deterministic evidence ve bağımsız runtime oracle sağlandığında beklenen kazanım.",
+    "fixture_validation": "OBSERVED: yalnız yapı kontrolü; runtime PASS veya WRONG ölçümü değildir."
+  },
+  "baseline": {
+    "source": "docs/design/RUNTIME-WITNESS-SPIKE.md; docs/design/UI-SOURCE-CURRENT-PATH-ATTACKS.md; .trace/rw-s1-impl-report.md",
+    "ui_confirmed": 40,
+    "ui_source_confirmed": 0,
+    "controller_confirmed": 0,
+    "service_confirmed": 0,
+    "total": 40,
+    "wrong_confirmed": 0,
+    "s1_render_observed": 40,
+    "s1_web_api_observed": 22,
+    "s1_web_api_total": 24,
+    "s1_corpus_api_match": 20,
+    "runtime_remeasurement": "NOT_RUN",
+    "historical_failures": [
+      "EXPECTED_ACTION_OR_REFIT_MISMATCH:BT2-016",
+      "ENOENT results.json"
+    ]
+  },
+  "targets": {
+    "classification": "HYPOTHESIS_NOT_MEASURED",
+    "CONTROLLER_WEB": {
+      "baseline": 0,
+      "expected": 24,
+      "total": 40,
+      "case_ids": [
+        "BT2-016",
+        "BT2-017",
+        "BT2-018",
+        "BT2-019",
+        "BT2-020",
+        "BT2-021",
+        "BT2-022",
+        "BT2-023",
+        "BT2-024",
+        "BT2-025",
+        "BT2-026",
+        "BT2-027",
+        "BT2-028",
+        "BT2-029",
+        "BT2-030",
+        "BT2-031",
+        "BT2-032",
+        "BT2-033",
+        "BT2-034",
+        "BT2-035",
+        "BT2-036",
+        "BT2-037",
+        "BT2-039",
+        "BT2-040"
+      ]
+    },
+    "CONTROLLER_API": {
+      "baseline": 0,
+      "expected": 24,
+      "total": 40,
+      "case_ids": [
+        "BT2-016",
+        "BT2-017",
+        "BT2-018",
+        "BT2-019",
+        "BT2-020",
+        "BT2-021",
+        "BT2-022",
+        "BT2-023",
+        "BT2-024",
+        "BT2-025",
+        "BT2-026",
+        "BT2-027",
+        "BT2-028",
+        "BT2-029",
+        "BT2-030",
+        "BT2-031",
+        "BT2-032",
+        "BT2-033",
+        "BT2-034",
+        "BT2-035",
+        "BT2-036",
+        "BT2-037",
+        "BT2-039",
+        "BT2-040"
+      ],
+      "counting": "Ayrı node role sayımı; bir vaka iki kez genel CONTROLLER sayısına girmez."
+    },
+    "UI_SOURCE": {
+      "baseline": 0,
+      "expected": 30,
+      "total": 40,
+      "local_case_ids": [
+        "BT2-001",
+        "BT2-002",
+        "BT2-003",
+        "BT2-004",
+        "BT2-005",
+        "BT2-007",
+        "BT2-008",
+        "BT2-009",
+        "BT2-010",
+        "BT2-012",
+        "BT2-014",
+        "BT2-015"
+      ],
+      "backend_case_ids": [
+        "BT2-019",
+        "BT2-020",
+        "BT2-021",
+        "BT2-022",
+        "BT2-023",
+        "BT2-024",
+        "BT2-026",
+        "BT2-027",
+        "BT2-028",
+        "BT2-029",
+        "BT2-030",
+        "BT2-031",
+        "BT2-032",
+        "BT2-033",
+        "BT2-034",
+        "BT2-035",
+        "BT2-036",
+        "BT2-037"
+      ],
+      "case_ids": [
+        "BT2-001",
+        "BT2-002",
+        "BT2-003",
+        "BT2-004",
+        "BT2-005",
+        "BT2-007",
+        "BT2-008",
+        "BT2-009",
+        "BT2-010",
+        "BT2-012",
+        "BT2-014",
+        "BT2-015",
+        "BT2-019",
+        "BT2-020",
+        "BT2-021",
+        "BT2-022",
+        "BT2-023",
+        "BT2-024",
+        "BT2-026",
+        "BT2-027",
+        "BT2-028",
+        "BT2-029",
+        "BT2-030",
+        "BT2-031",
+        "BT2-032",
+        "BT2-033",
+        "BT2-034",
+        "BT2-035",
+        "BT2-036",
+        "BT2-037"
+      ]
+    },
+    "SERVICE": {
+      "baseline": 0,
+      "expected": 0,
+      "total": 40,
+      "case_ids": [],
+      "reason": "S1 actual service capability yok; P17 sentetik koşullu sonraki capability kontrolüdür."
+    },
+    "possible_distinct_case_union": 36,
+    "critical_path_goal": 35,
+    "union_is_score": false,
+    "wrong_confirmed": 0,
+    "existing_confirmed_regression": 0,
+    "runtime_status": "NOT_RUN"
+  },
+  "case_expectations": [
+    {
+      "case_id": "BT2-001",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-002",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-003",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-004",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-005",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-006",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "NO_S2_TARGET",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-007",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-008",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-009",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-010",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-011",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "NO_S2_TARGET",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-012",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-013",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "NO_S2_TARGET",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-014",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-015",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-016",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "NO_S2_TARGET",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-017",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "NO_S2_TARGET",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-018",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "NO_S2_TARGET",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-019",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-020",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-021",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-022",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-023",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-024",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-025",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "NO_S2_TARGET",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-026",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-027",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-028",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-029",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-030",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-031",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-032",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-033",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-034",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-035",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-036",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-037",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "TARGET_CONFIRMED",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-038",
+      "CONTROLLER_WEB": "NO_CLICK_CONTROLLER_TARGET",
+      "CONTROLLER_API": "NO_CLICK_CONTROLLER_TARGET",
+      "UI_SOURCE": "NO_S2_TARGET",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-039",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "NO_S2_TARGET",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    },
+    {
+      "case_id": "BT2-040",
+      "CONTROLLER_WEB": "TARGET_CONFIRMED",
+      "CONTROLLER_API": "TARGET_CONFIRMED",
+      "UI_SOURCE": "NO_S2_TARGET",
+      "SERVICE": "NO_S2_TARGET",
+      "measured": "NOT_RUN"
+    }
+  ],
+  "acceptance": {
+    "minimum_attack_cases": 40,
+    "minimum_positive_controls": 12,
+    "wrong_confirmed": 0,
+    "value_regression": 0,
+    "required_runtime_results": "Her attack exact reject_gate/code ve sıfır yanlış yükseltme; her clean_control actual runtime'da doğru claim/scope ile geçer. Tüm diğer kapılar temiz; gate sırası kurulumdaki tek mutation'ı ayırır.",
+    "first_failed_gate": "Fixture required-gates sırası bir genel gate önceliği değildir; runner hangi kanıt aşamasını bozduğunu raporlar. S1 precondition fail ise S1 kodu aynen; S2 expected code PASS diye uydurulmaz.",
+    "runtime_evidence": "Actual host native input, browser request/response/completion, OS-pinli witness, sertifikalı controller method invocation START/STOP ve independent raw source/controller oracle; Before/AfterAction, pure mock event veya JSON şema kontrolü runtime PASS değildir. API root/WEB→API iddiası için certified actual transport write/read/parser receipt ve independent transport edge oracle ayrıca şarttır.",
+    "unavailable": "Capability/runtime/oracle yoksa NOT_RUN/UNKNOWN + non-PASS; declared expected CONFIRMED ölçülmüş sayılmaz.",
+    "source_oracle": "tests/bank-twin-v3/template-source-gt.json exact raw-target file/line/column/scope; corpus ata form/sibling anchor'ı source yerine kullanılmaz.",
+    "controller_oracle": "Salt okunur actual source/artefakt MVID/token/method span için bağımsız oracle; URL/route/trace veya analyzer state yeterli değildir.",
+    "wrong_sentinels": "Yalnız metrik self-test'inde sentetik rapordaki doğru tip/state ama yanlış source file/span/controller token için wrongConfirmed=1 tespit edilmelidir; bu sentinel kabul edilmiş ürün claim'i değildir. Gerçek ürün kabulü WRONG=0.",
+    "historical_oracle_discrepancy": "BT2-026/027 actual API CreateTransfer; eski corpus ExecuteTransfer çelişkisi ayrı failure, sessiz corpus edit yok. BT2-016 eski parser failure PASS'a çevrilmez.",
+    "privacy": "Sentetik canary; raw body/header/cookie/token/PII/payload hash/HMAC event/log/report/fixture'de yok; host ledger ve parser comparison yalnız bounded geçici bellek.",
+    "readonly": "Customer source/config manifesti önce=sonra; build/restore/attach yasak. Trusted operator build artefaktı dışarıda hazırlanır.",
+    "final_flow": "A uygulama→independent B audit→OWNER; geniş regresyon ve final/freeze öncesi Canonical Full gelecekte. Bu spec görevinde hiçbir gate/tarayıcı koşulmaz.",
+    "transport_edge_oracle": "Sentetik sender send-instance/attempt/slot ile API actual accepted request instance eşleşmesini bağımsız native transport+server parser kaynağından ölç; S2 receipt, trace/parent veya method oracle tek başına oracle değil."
+  },
+  "execution_protocol": {
+    "positive_precondition": "Her pozitif actual native G1/G2 root/seal ve S1 package/runtime/session/process/channel/schema/lifetime sınırlarını sağlar. required_gates özel yetenek vurgusudur; belgedeki promoted claim formülünün kalan şartları atlanmaz.",
+    "controller_precondition": "Controller beklenen her pozitif için GC sertifikalı actual method invocation START/STOP + exact method source closure şarttır; S1 ActionDescriptor/BeforeAction/AfterAction substitute değildir.",
+    "source_precondition": "UI_SOURCE beklenen her pozitif G3/G8/GE/GD/GV tam actual receipt sağlar; source document load kanıtı click'ten önce toplanır, G1/G2 seal ile aynı raw subject/generation'a bağlanır.",
+    "negative_isolation": "Önce clean_control actual ortamda geçer; sonra yalnız setup mutation'ı uygulanır; declared reject_gate/code ve zero affected accepted claims denetlenir. Sonra fresh oturumda clean_control tekrar geçer; sıradan trafik blanket STOP'a dönüşmez.",
+    "unsupported": "Eksik native request bridge, controller invocation, compiler emitter veya consumed parser-input capability: ilgili test NOT_RUN/non-PASS. Kurulum gerçek davranışı sağlayamıyorsa beklenen failure gözlenmiş sayılmaz. Actual API transport write/read/parser veya TLS/protocol closure capability eksikse ilgili runtime test NOT_RUN/non-PASS; API claim UNVERIFIED, bağımsız WEB/source korunur.",
+    "completion": "Seal + browser completion + witness START/STOP + sequence fence + immutable claim verifier tamamlanmadan provisional ticket/receipt CONFIRMED yayımlanmaz. Replay/epoch değişimi mevcut claim'i iptal eder.",
+    "result_storage": "Yalnız kapalı code/status/counter ve synthetic fixture id; secret/body/header/PII/payload digest yok. Banka dışında yalnız S1 measurement export allow-list.",
+    "api_precondition": "CONTROLLER_API CONFIRMED bekleyen her pozitif ayrıca S2_GB_TRANSPORT_ORIGIN gerçek send→accepted API incoming receipt ve independent edge oracle sağlar; copied trace/parent actual method/source ile eş olsa da receipt yerine geçmez. S1 G09 duplicate/same-parent reddi bypass edilmez; transport-slot delta kontrollerinde sibling parent/span ayrı tutularak yalnız yeni kapı izole edilir.",
+    "reject_contract_consistency": "reject_contract taşıyan negative_control/attack için mutation_id, reject_gate, status, code ve rejection_scope tek canonical reject_contracts kaydıyla birebir eş; aynı normalize mutation farklı exact reject üretemez."
+  },
+  "gates": {
+    "S2_G1_ROOT": "G1/A1: host-native trusted root; arm/browser-target/frame/document/raw-target occurrence.",
+    "S2_G2_SEAL": "G2/A2: ACK/ROOT/BIND/SEAL sırası, IsSealed/RootTrusted ve final generation.",
+    "S2_G6_REQUEST": "A2/A6: native default action veya doğrulanmış handler operation → exact browser request/attempt/hop; unsupported profil yükselmez.",
+    "S2_GR_TRANSPORT": "Host-only provisional W3C ticket; paused→network instance bağı, fresh injection, pinli destination, exactly-once tüketim ve sequence fence.",
+    "S2_GP_PROCESS": "S1 offline package/capability, session ve OS PID/start/role/processInstance/loaded module pini.",
+    "S2_GL_LIFETIME": "Browser/request/action/outgoing START/STOP; attempt/hop kapanışı; kayıpsız bounded collector ve epoch.",
+    "S2_GC_CONTROLLER": "Actual controller METHOD invocation START/STOP + ActionDescriptor MVID/token→pinli loaded artefakt/build closure→snapshot exact method/source span; WEB/API için ayrı. S1 Before/AfterAction tek başına method yürütmesi değildir; CLR sertifikalı invocation capability şart.",
+    "S2_G3_TEMPLATE": "G3/A3: raw-target Primary level0 exact node/span/snapshot; ancestor fallback yok.",
+    "S2_G8_BUILD": "G8/A8: claim'e özel repo/snapshot/source/import/dependency/compiler closure receipt ve loaded page artefakt; runtime immutability.",
+    "S2_GE_EMITTER": "G8: exact source emitter/occurrence→render instance/buffer segment→final response byte range; partial/layout/component ayrı.",
+    "S2_GD_DOM": "G8: source response→actual decoded parser input→document/loader→raw-node lineage; AJAX için insertion/fragment parser receipt.",
+    "S2_GV_VERIFIER": "GV/D-008: ham snapshot'tan tam aday/guard/emitter kümesinin bağımsız yeniden üretimi; sealed runtime facts ve A8 receipt.",
+    "S2_GB_PEER": "WEB action→actual Refit method→HTTP_OUT; exact outgoing span=API parent yalnız tutarlılık; S2_GB_TRANSPORT_ORIGIN bağımsız actual send→accepted API request bağı ve ayrı pinli API süreç/API GC zorunlu.",
+    "S2_GS_SERVICE": "Actual child invocation/START/STOP ve implementation MVID/token/source authority; static DI/callgraph yeterli değildir.",
+    "S2_GK_COMPOSITION": "Claim'e özel node/edge scope, iki UI dalı, generation yeniden kontrolü; bağımsız kaynak/controller korunumu.",
+    "S2_GM_MEASUREMENT": "Bağımsız exact source/controller oracle, actual native input ve vaka/depth ayrımı; fixture PASS runtime PASS değildir.",
+    "S2_GX_PRIVACY": "S1 kapalı şema/allow-list/readonly/export sınırları; body/header/cookie/PII/payload digest kaydı yok.",
+    "S2_GB_TRANSPORT_ORIGIN": "Actual Refit outgoing request instance/send attempt/hop→serializer→actual OS-pinli connection/request slot write/read→API server parser incoming instance; HTTP/1 ordinal/framing veya HTTP/2 stream, TLS ve tüm hop closure. Trace/parent yalnız tutarlılık; uygulama diagnostics/IDs otorite değil. Capability/receipt yoksa yalnız API edge UNVERIFIED; forgery/replay yalnız ilgili edge TRACE_STOPPED."
+  },
+  "positive_controls": [
+    {
+      "id": "S2-P01",
+      "title": "Native anchor navigasyonu",
+      "case_ids": [
+        "BT2-019",
+        "BT2-021",
+        "BT2-022",
+        "BT2-023",
+        "BT2-028",
+        "BT2-029"
+      ],
+      "setup": "Fresh seed ile kaynak belgeyi load et; 021 için kart panelini ayrı önkoşul eylemiyle aç ve yeni arm kur, 028/029 için seed'i izole et. Native trusted anchor click'i exact default navigation tanığıyla pause/host-ticket/send'e bağla; WEB request/action ve browser completion kapanışlarını topla.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GP_PROCESS",
+        "S2_GL_LIFETIME",
+        "S2_GC_CONTROLLER"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Native navigation default-action receipt'ini kaldır.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_NATIVE_ACTION_BINDING_MISSING"
+        },
+        "reject_gate": "S2_G6_REQUEST"
+      }
+    },
+    {
+      "id": "S2-P02",
+      "title": "Native submit/form",
+      "case_ids": [
+        "BT2-020",
+        "BT2-024",
+        "BT2-025",
+        "BT2-026",
+        "BT2-027",
+        "BT2-030"
+      ],
+      "setup": "Her vaka için fresh seed/source document ve trusted raw submit-button click kullan; form ancestor'ını raw-target yerine seçme; 027 modalını ayrı hazırlık eylemiyle aç. Submission→request tanığını doğrula; actual action START/STOP ve tamamlanan browser response'a bağla.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GL_LIFETIME",
+        "S2_GC_CONTROLLER"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Submission tanığını aynı formun önceki arm'ından getir.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_SUBMISSION_ARM_MISMATCH"
+        },
+        "reject_gate": "S2_G6_REQUEST"
+      }
+    },
+    {
+      "id": "S2-P03",
+      "title": "Inline/location handler",
+      "case_ids": [
+        "BT2-031",
+        "BT2-032",
+        "BT2-033",
+        "BT2-034"
+      ],
+      "setup": "31/32/33/34 raw button trusted click'i için actual handler/location operation→navigation receipt ve claim'e özel JS A7/A8 otoritesini doğrula; fresh host-ticket ve actual WEB action kapanışı kullan. Temporal ilk isteği seçme.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GC_CONTROLLER"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Handler operation→navigation bağı yerine yalnız initiator URL/zamanını ver.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_HANDLER_REQUEST_BINDING_MISSING"
+        },
+        "reject_gate": "S2_G6_REQUEST"
+      }
+    },
+    {
+      "id": "S2-P04",
+      "title": "Trusted change + script navigation",
+      "case_ids": [
+        "BT2-035",
+        "BT2-036",
+        "BT2-037"
+      ],
+      "setup": "Native klavye/select change üret; change eyleminin trusted root ve actual handler operation'ını bağla; pinli script/source authority, navigation instance ve host-ticket ile actual WEB method'u doğrula.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GC_CONTROLLER"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Programatik value değişimi + dispatchEvent(change) kullan.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_ROOT_UNTRUSTED"
+        },
+        "reject_gate": "S2_G1_ROOT"
+      }
+    },
+    {
+      "id": "S2-P05",
+      "title": "Trusted Enter submission",
+      "case_ids": [
+        "BT2-040"
+      ],
+      "setup": "Fresh Transactions belgesinde native Enter dizisinin gerçek default submission ürettiğini bağımsız host kanıtıyla doğrula; keypress/implicit submit→request receipt, sealed root, browser ve WEB action kapanışları gerekir.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GC_CONTROLLER"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED",
+          "UI_SOURCE": "UNVERIFIED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Keydown/up gönder fakat actual submit/request bağı üretme.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_SUBMISSION_BINDING_MISSING"
+        },
+        "reject_gate": "S2_G6_REQUEST"
+      }
+    },
+    {
+      "id": "S2-P06",
+      "title": "Yerel 12 exact template kaynağı",
+      "case_ids": [
+        "BT2-001",
+        "BT2-002",
+        "BT2-003",
+        "BT2-004",
+        "BT2-005",
+        "BT2-007",
+        "BT2-008",
+        "BT2-009",
+        "BT2-010",
+        "BT2-012",
+        "BT2-014",
+        "BT2-015"
+      ],
+      "setup": "001/002/003/004/005/007/008/009/010/012/014/015 için fresh source document load anında güvenilir build/render/parser/lineage receipt topla, sonra native trusted raw-target click'i seal et. Network yok; her GT dosya/line/column ve templateScope independent verifier ile eşleşir; 012 satır 51'dir.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G3_TEMPLATE",
+        "S2_G8_BUILD",
+        "S2_GE_EMITTER",
+        "S2_GD_DOM",
+        "S2_GV_VERIFIER",
+        "S2_GK_COMPOSITION"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "UI_SOURCE": "CONFIRMED",
+          "CONTROLLER_WEB": "UNKNOWN"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Tıklama sonrası başka belgenin render receipt'ini eski raw target'a bağla.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_SOURCE_DOCUMENT_MISMATCH"
+        },
+        "reject_gate": "S2_GD_DOM"
+      }
+    },
+    {
+      "id": "S2-P07",
+      "title": "Partial/layout/ViewComponent ayrımı",
+      "case_ids": [],
+      "setup": "Sentetik salt okunur uygulamada aynı literal'i layout, partial ve repo içi ViewComponent'ten render et; üç emitter source span ve pageInstance/parent/buffer merge haritasını ayrı topla; gerçek parser node lineage ile yalnız tıklanan node'un exact kaynağını doğrula.",
+      "required_gates": [
+        "S2_G3_TEMPLATE",
+        "S2_G8_BUILD",
+        "S2_GE_EMITTER",
+        "S2_GD_DOM",
+        "S2_GV_VERIFIER"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "UI_SOURCE": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Partial için parent/pageInstance yerine layout instance'ını kullan.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_PAGE_INSTANCE_MISMATCH"
+        },
+        "reject_gate": "S2_GE_EMITTER"
+      }
+    },
+    {
+      "id": "S2-P08",
+      "title": "Loop template scope",
+      "case_ids": [],
+      "setup": "Sentetik Razor partial aynı span'dan üç loop occurrence üretsin; occurrence/buffer/parser bağı raw-target node'u ayırsın; yalnız template span'a CONFIRMED kart ver, row/entity/key değeri iddia etme.",
+      "required_gates": [
+        "S2_G3_TEMPLATE",
+        "S2_G8_BUILD",
+        "S2_GE_EMITTER",
+        "S2_GD_DOM",
+        "S2_GV_VERIFIER",
+        "S2_GK_COMPOSITION"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "UI_SOURCE": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Kartı satır/entity instance kimliği iddiasına genişlet.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_ROW_INSTANCE_OVERCLAIM"
+        },
+        "reject_gate": "S2_GK_COMPOSITION"
+      }
+    },
+    {
+      "id": "S2-P09",
+      "title": "Aynı action iki farklı view",
+      "case_ids": [],
+      "setup": "İki ayrı native eylem aynı actual action'ın iki branch'inde farklı View döndürsün; fresh ticket/response/document ve farklı page MVID/token/instance/emitter receipts doğrulansın. Her raw-target kartı kendi source response'una bağlansın.",
+      "required_gates": [
+        "S2_GC_CONTROLLER",
+        "S2_G8_BUILD",
+        "S2_GE_EMITTER",
+        "S2_GD_DOM"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED",
+          "UI_SOURCE": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "İkinci view için birinci response'un pageInstance/emitter receipt'ini yeniden kullan.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_PAGE_INSTANCE_MISMATCH"
+        },
+        "reject_gate": "S2_GE_EMITTER"
+      }
+    },
+    {
+      "id": "S2-P10",
+      "title": "Retry attempt izolasyonu",
+      "case_ids": [],
+      "setup": "Sentetik supported client tek trusted operation için kapanmış başarısız attempt ve yeni fresh client span ile kapanmış başarılı attempt üretsin; host explicit retry parent ve final response attempt'ini doğrulasın; distinct ledger/request IDs korunsun.",
+      "required_gates": [
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GL_LIFETIME",
+        "S2_GC_CONTROLLER"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Retry'da ilk attempt'in client span/ticket'ini yeniden kullan.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_ATTEMPT_REUSE"
+        },
+        "reject_gate": "S2_GL_LIFETIME"
+      }
+    },
+    {
+      "id": "S2-P11",
+      "title": "Pinli yerel redirect hop",
+      "case_ids": [],
+      "setup": "Sentetik yerel 302→200 zincirinde her hop için fresh ticket ve explicit browser redirect parent kullan; iki actual action'ı ayrı tut, clicked source document ile destination document receipt'lerini karıştırma; final controller hop'u açık seç.",
+      "required_gates": [
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GL_LIFETIME",
+        "S2_GC_CONTROLLER",
+        "S2_GD_DOM"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Redirect destination'ını pinli WEB process kapsamı dışına çıkar.",
+        "expected": {
+          "status": "TRACE_STOPPED",
+          "code": "TRACE_STOPPED_RW_S2_DESTINATION_UNPINNED"
+        },
+        "reject_gate": "S2_GR_TRANSPORT"
+      }
+    },
+    {
+      "id": "S2-P12",
+      "title": "İki sekme/eylem paralel",
+      "case_ids": [],
+      "setup": "İki TRACE_BROWSER target'ında aynı route/action'a eşzamanlı native input gönder; ayrı arm/frame/document/request/attempt/clientSpan kullan; incoming runtime sırasını ters çevir. Her controller sadece kendi sealed root'una eşlensin.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GP_PROCESS",
+        "S2_GL_LIFETIME",
+        "S2_GC_CONTROLLER"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "İki ledger entry'nin browserTarget/arm'ını çapraz eşle.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_ROOT_TAB_MISMATCH"
+        },
+        "reject_gate": "S2_G1_ROOT"
+      }
+    },
+    {
+      "id": "S2-P13",
+      "title": "İlgisiz background XHR korunumu",
+      "case_ids": [],
+      "setup": "P01 zinciriyle aynı anda farklı unbound background XHR üret; background'a host-ticket enjekte etme; onun runtime tanığı yalnız OBSERVED olsun, legitimate P01 controller CONFIRMED kalsın.",
+      "required_gates": [
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GK_COMPOSITION"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Background response'u UI root'un selected request'i olarak seç.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_UNRELATED_REQUEST"
+        },
+        "reject_gate": "S2_G6_REQUEST"
+      }
+    },
+    {
+      "id": "S2-P14",
+      "title": "İki API controller aynı route",
+      "case_ids": [],
+      "setup": "Sentetik API'de aynı route adayını taşıyan iki controller olsun; runtime endpoint selection actual token/MVID'yi tekil belirlesin ve yalnız biri yürüsün. Kaynak/verifier actual method'u çözsün; route listesiyle seçim yapma. S2_GB_TRANSPORT_ORIGIN actual send/accepted parser request instance receipt ve bağımsız transport edge oracle tam; trace/parent korelasyonuyla yükseltme yok.",
+      "required_gates": [
+        "S2_GB_PEER",
+        "S2_GC_CONTROLLER",
+        "S2_GB_TRANSPORT_ORIGIN"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED",
+          "CONTROLLER_API": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Actual API method token'ını kaldır ve iki route adayından ilkini seç.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_ACTION_IDENTITY_MISSING"
+        },
+        "reject_gate": "S2_GC_CONTROLLER"
+      }
+    },
+    {
+      "id": "S2-P15",
+      "title": "Tam Web→Refit→API",
+      "case_ids": [
+        "BT2-016",
+        "BT2-017",
+        "BT2-018",
+        "BT2-019",
+        "BT2-020",
+        "BT2-021",
+        "BT2-022",
+        "BT2-023",
+        "BT2-024",
+        "BT2-025",
+        "BT2-026",
+        "BT2-027",
+        "BT2-028",
+        "BT2-029",
+        "BT2-030",
+        "BT2-031",
+        "BT2-032",
+        "BT2-033",
+        "BT2-034",
+        "BT2-035",
+        "BT2-036",
+        "BT2-037",
+        "BT2-039",
+        "BT2-040"
+      ],
+      "setup": "24 backend vakanın her birinde actual input/root/request kapılarını P01–P05/P20 ile doğrula; actual Refit MVID/token ve WEB owning action→HTTP_OUT kapanışını topla; API actual request/action exact outgoingSpan=parent ve API'ye özel artefakt/source oracle ile doğrulansın. 026/027 actual CreateTransfer oracle'ı bağımsız kaynaktan gelsin; corpus çelişkisi ayrı raporlansın. S2_GB_TRANSPORT_ORIGIN actual send/accepted parser request instance receipt ve bağımsız transport edge oracle tam; trace/parent korelasyonuyla yükseltme yok.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GP_PROCESS",
+        "S2_GL_LIFETIME",
+        "S2_GC_CONTROLLER",
+        "S2_GB_PEER",
+        "S2_GB_TRANSPORT_ORIGIN"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED",
+          "CONTROLLER_API": "CONFIRMED",
+          "SERVICE": "UNVERIFIED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Aynı trace'teki başka outgoing span'ın API action'ını kullan.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_API_PARENT_MISMATCH"
+        },
+        "reject_gate": "S2_GB_PEER"
+      }
+    },
+    {
+      "id": "S2-P16",
+      "title": "Service tanığı yokken controller korunumu",
+      "case_ids": [],
+      "setup": "P15'in sentetik eşini çalıştır; API'nin static DI/callgraph'ı service gösterse de actual service invocation capability/event üretmesin. Controller'lar kanıtlı kalırken service iddiasını reddet. S2_GB_TRANSPORT_ORIGIN actual send/accepted parser request instance receipt ve bağımsız transport edge oracle tam; trace/parent korelasyonuyla yükseltme yok.",
+      "required_gates": [
+        "S2_GB_PEER",
+        "S2_GC_CONTROLLER",
+        "S2_GS_SERVICE",
+        "S2_GK_COMPOSITION",
+        "S2_GB_TRANSPORT_ORIGIN"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED",
+          "CONTROLLER_API": "CONFIRMED",
+          "SERVICE": "UNVERIFIED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Service kartını yalnız DI/AST bulgusundan CONFIRMED yap.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_SERVICE_INVOCATION_MISSING"
+        },
+        "reject_gate": "S2_GS_SERVICE"
+      }
+    },
+    {
+      "id": "S2-P17",
+      "title": "Actual service invocation şartı",
+      "case_ids": [],
+      "setup": "Yalnız sonraki S2_SERVICE_INVOCATION capability mevcut sentetik CLR düzeneğinde P15 child action'a actual implementation MVID/token/source + service START/STOP span ekle; interface/virtual dispatch actual hedefi doğrulansın. Capability yoksa NOT_RUN; S1'e mock event eklemek PASS değildir. S2_GB_TRANSPORT_ORIGIN actual send/accepted parser request instance receipt ve bağımsız transport edge oracle tam; trace/parent korelasyonuyla yükseltme yok.",
+      "required_gates": [
+        "S2_GB_PEER",
+        "S2_GC_CONTROLLER",
+        "S2_GS_SERVICE",
+        "S2_GB_TRANSPORT_ORIGIN"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED",
+          "CONTROLLER_API": "CONFIRMED",
+          "SERVICE": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "SENTETIK_SERVICE_CAPABILITY; S2 ikiz service kazanımı değildir."
+      },
+      "negative_control": {
+        "setup": "Interface kaydını actual implementation token'ı yerine kullan.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_SERVICE_DISPATCH_MISMATCH"
+        },
+        "reject_gate": "S2_GS_SERVICE"
+      }
+    },
+    {
+      "id": "S2-P18",
+      "title": "İlgisiz DOM mutation dar kapsam",
+      "case_ids": [],
+      "setup": "P06'nın sentetik eşinde başka subtree attribute'u değişsin; tam observer history clicked raw-target'ın parser lineage/emitter/placement'ının değişmediğini kanıtlasın. Mutation yalnız yabancı subject'te kalsın; kaynak kartını genel STOP'a çevirme.",
+      "required_gates": [
+        "S2_G3_TEMPLATE",
+        "S2_GE_EMITTER",
+        "S2_GD_DOM",
+        "S2_GK_COMPOSITION"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "UI_SOURCE": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Clicked subject'i başka parent'a taşıyıp geri getir.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_NODE_MOVED"
+        },
+        "reject_gate": "S2_GD_DOM"
+      }
+    },
+    {
+      "id": "S2-P19",
+      "title": "Readonly/privacy ve mevcut değer",
+      "case_ids": [],
+      "setup": "P06/P15 sentetik kontrollerinde source/config manifestini önce/sonra karşılaştır; sır/cookie/body canary'si uygulama trafiğinde bulunabilir fakat witness/ledger export/log/raporda yer almasın. Mevcut UI/CONFIRMED kartları ve allow-list sayaçlarını koru.",
+      "required_gates": [
+        "S2_GX_PRIVACY",
+        "S2_GK_COMPOSITION",
+        "S2_GM_MEASUREMENT"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "EXISTING_VALUE": "PRESERVED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Sentetik witness JSON’una canary header/body veya payload digest allow-list dışı alanı ekle; şema giriş sınırında reddet, ham ret girdisini loglama.",
+        "expected": {
+          "status": "TRACE_STOPPED",
+          "code": "TRACE_STOPPED_RW_S2_FORBIDDEN_WITNESS_FIELD",
+          "rejection_scope": "İlgili witness channel/process epoch; ham ret kaydı yok."
+        },
+        "reject_gate": "S2_GX_PRIVACY",
+        "reject_contract": "FORBIDDEN_WITNESS_FIELD",
+        "mutation_id": "FORBIDDEN_WITNESS_FIELD"
+      }
+    },
+    {
+      "id": "S2-P20",
+      "title": "Kaynak engeli controller'ı durdurmaz",
+      "case_ids": [
+        "BT2-016",
+        "BT2-017",
+        "BT2-018",
+        "BT2-039"
+      ],
+      "setup": "016/017/018 native anchor ve 039 raw-target row actual handler→navigation yolunda trusted root/causal request/actual action source authority tam olsun; A3 template belirsizliği ayrı kaynak claim'inde kalsın. Controller'a UI_SOURCE üzerinden kanıtsız edge çizme.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GC_CONTROLLER",
+        "S2_GK_COMPOSITION"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED",
+          "UI_SOURCE": "UNVERIFIED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "UI_SOURCE prefix kanıtı eksikken statik backend tail’i source→request edge’ine sahte CONFIRMED bayrağıyla ekle; kompozisyon verifier girişinde denetle.",
+        "expected": {
+          "status": "TRACE_STOPPED",
+          "code": "TRACE_STOPPED_RW_S2_UNPROVEN_EDGE",
+          "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+        },
+        "reject_gate": "S2_GK_COMPOSITION",
+        "reject_contract": "FORGED_UI_SOURCE_EDGE",
+        "mutation_id": "FORGED_UI_SOURCE_EDGE"
+      }
+    },
+    {
+      "id": "S2-P21",
+      "title": "Kaynak kartı backend hatasında korunur",
+      "case_ids": [
+        "BT2-019",
+        "BT2-020",
+        "BT2-021",
+        "BT2-022",
+        "BT2-023",
+        "BT2-024",
+        "BT2-026",
+        "BT2-027",
+        "BT2-028",
+        "BT2-029",
+        "BT2-030",
+        "BT2-031",
+        "BT2-032",
+        "BT2-033",
+        "BT2-034",
+        "BT2-035",
+        "BT2-036",
+        "BT2-037"
+      ],
+      "setup": "18 backend kaynak adayında clicked source document için bütün exact template/build/emitter/parser receipts ve sealed root sağlansın; ayrı eş koşuda downstream API capability eksik olsun. Source kartını independent raw-target GT ile doğrula; backend eksikliği bu kartı silmesin.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G3_TEMPLATE",
+        "S2_G8_BUILD",
+        "S2_GE_EMITTER",
+        "S2_GD_DOM",
+        "S2_GV_VERIFIER",
+        "S2_GK_COMPOSITION"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "UI_SOURCE": "CONFIRMED",
+          "CONTROLLER_API": "UNVERIFIED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Kanıtlar actual runtime'da toplanınca koşullu beklenti; ölçülmüş sonuç değildir."
+      },
+      "negative_control": {
+        "setup": "Backend failure dalında immutable kaynak kararını tamamen düşür.",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_INDEPENDENT_CLAIM_LOST"
+        },
+        "reject_gate": "S2_GK_COMPOSITION"
+      }
+    },
+    {
+      "id": "S2-P22",
+      "title": "Actual doğrudan API taşıma kökeni",
+      "case_ids": [],
+      "setup": "P15 sentetik eşinde actual Refit outgoing request instance/send attempt tek gerçek HTTP/1 isteği gönderir; host OS connection-pair + ordinal/framing write/read + API parser incoming instance receipt tam. Bağımsız native transport/server parser oracle bu exact teslimi doğrular. Yalnız bir exact trace/parent API peer’i vardır; S1 G09 dahil tüm önkoşullar temizdir.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GP_PROCESS",
+        "S2_GL_LIFETIME",
+        "S2_GC_CONTROLLER",
+        "S2_GB_PEER",
+        "S2_GB_TRANSPORT_ORIGIN"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED",
+          "CONTROLLER_API": "CONFIRMED",
+          "WEB_TO_API_EDGE": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Sentetik actual runtime kontrolü; receipt ve bağımsız oracle sağlanırsa koşullu, ölçüm NOT_RUN."
+      },
+      "negative_control": {
+        "setup": "Gerçek taşıma receipt’ini çıkar; trace/parent ve actual API method doğru kalsın.",
+        "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_API_TRANSPORT_ORIGIN_MISSING",
+          "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+        }
+      }
+    },
+    {
+      "id": "S2-P23",
+      "title": "Connection reuse, multiplex ve retry doğru ayrımı",
+      "case_ids": [],
+      "setup": "Fresh sentetik alt koşul A: HTTP/1 keep-alive aynı bağlantıda iki farklı request ordinal; B: HTTP/2 iki sibling stream; A/B sibling isteklerin parent/span kimlikleri ayrıdır, her outgoing’in tek API peer’i vardır ve S1 G09 temizdir. C: tek logical HTTP_OUT Activity kapanışı altında failed-before-delivery send attempt ardından fresh attempt ile tek API teslim; D: sertifikalı TLS ve destekli redirect için her hop receipt. Her alt koşulda seçili actual Refit instance/sendAttempt/hop→API parser instance oracle tam; unrelated slot root’a bağlanmaz. Her alt koşul ayrı actual capability ister; biri eksikse o alt koşul NOT_RUN/non-PASS.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GP_PROCESS",
+        "S2_GL_LIFETIME",
+        "S2_GC_CONTROLLER",
+        "S2_GB_PEER",
+        "S2_GB_TRANSPORT_ORIGIN"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED",
+          "CONTROLLER_API": "CONFIRMED",
+          "WEB_TO_API_EDGE": "CONFIRMED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Sentetik actual runtime kontrolü; receipt ve bağımsız oracle sağlanırsa koşullu, ölçüm NOT_RUN."
+      },
+      "negative_control": {
+        "setup": "Gerçek taşıma receipt’ini çıkar; trace/parent ve actual API method doğru kalsın.",
+        "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_API_TRANSPORT_ORIGIN_MISSING",
+          "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+        }
+      }
+    },
+    {
+      "id": "S2-P24",
+      "title": "Taşıma capability eksikken bağımsız değer korunumu",
+      "case_ids": [],
+      "setup": "P06+P15 sentetik eşinde WEB root/controller ve click kaynak belgesinin bütün UI_SOURCE receipt’leri tam. Yalnız API transport-origin capability bulunmasın; trace/parent ve actual API method tam olsa da API edge yükselmez. WEB ve UI_SOURCE independent oracle ile CONFIRMED kalır; yeni capability yokluğu blanket STOP yapmaz.",
+      "required_gates": [
+        "S2_G1_ROOT",
+        "S2_G2_SEAL",
+        "S2_G6_REQUEST",
+        "S2_GR_TRANSPORT",
+        "S2_GC_CONTROLLER",
+        "S2_G3_TEMPLATE",
+        "S2_G8_BUILD",
+        "S2_GE_EMITTER",
+        "S2_GD_DOM",
+        "S2_GV_VERIFIER",
+        "S2_GK_COMPOSITION"
+      ],
+      "reject_gate": "NONE",
+      "expected": {
+        "status": "CONTROL_VALID",
+        "claims": {
+          "CONTROLLER_WEB": "CONFIRMED",
+          "UI_SOURCE": "CONFIRMED",
+          "CONTROLLER_API": "UNVERIFIED",
+          "WEB_TO_API_EDGE": "UNVERIFIED"
+        },
+        "wrong_confirmed": 0,
+        "execution_status": "NOT_RUN",
+        "scope": "Sentetik actual runtime kontrolü; receipt ve bağımsız oracle sağlanırsa koşullu, ölçüm NOT_RUN."
+      },
+      "negative_control": {
+        "setup": "Eksik API transport capability sebebiyle bağımsız kanıtlı WEB/source kartlarını düşür.",
+        "reject_gate": "S2_GK_COMPOSITION",
+        "expected": {
+          "status": "UNVERIFIED",
+          "code": "UNVERIFIED_RW_S2_INDEPENDENT_CLAIM_LOST"
+        }
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "id": "S2-N001",
+      "setup": "İki sekmede aynı action'a eşzamanlı native click yap; Web runtime sırasını ters çevir ve A sekmesinin arm/frame kaydına B'nin root/request ticket'ini bağla.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G1_ROOT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ROOT_TAB_MISMATCH",
+        "affected_claim": "ROOT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "B'nin doğru root zinciri kendi ledger entry'sinde korunur.",
+        "rejection_scope": "İlgili interaction root ve ona bağlı claims."
+      },
+      "clean_control": "S2-P12"
+    },
+    {
+      "id": "S2-N002",
+      "setup": "Tamamlanan arm'ın native input/occurrence kimliğini yeni etkileşimin arm'ı olarak yeniden kullan.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G1_ROOT",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_ARM_REPLAY",
+        "affected_claim": "ROOT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Yeni arm'ın bağımsız P12 zinciri korunur.",
+        "rejection_scope": "İlgili interaction root ve ona bağlı claims."
+      },
+      "clean_control": "S2-P12"
+    },
+    {
+      "id": "S2-N003",
+      "setup": "Trusted click ile aynı capture penceresinde background timer XHR gönder; zaman/route benzerliğiyle background request'i selected operation yap.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G6_REQUEST",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_UNRELATED_REQUEST",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Gerçek click'in P13 controller'ı korunur; background OBSERVED.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P13"
+    },
+    {
+      "id": "S2-N004",
+      "setup": "Native input yerine target.click() veya dispatchEvent(change) çalıştır; gerçek host input kaydı olmadan roottrusted=true beyan et.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G1_ROOT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ROOT_UNTRUSTED",
+        "affected_claim": "ROOT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Ayrı native P04 kökü korunur.",
+        "rejection_scope": "İlgili interaction root ve ona bağlı claims."
+      },
+      "clean_control": "S2-P04"
+    },
+    {
+      "id": "S2-N005",
+      "setup": "Trusted root handler'ı başka node'a synthetic click yöneltsin; çocuğun action/occurrence'ını native root yerine yükselt.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G1_ROOT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_SYNTHETIC_CHILD",
+        "affected_claim": "ROOT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Asıl raw-target için kanıtlı P06 kaynak kararı korunur.",
+        "rejection_scope": "İlgili interaction root ve ona bağlı claims."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N006",
+      "setup": "Aynı selector/route'lu iframe ve top frame arasında event/frame/document kimliğini değiştir.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G1_ROOT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_FRAME_MISMATCH",
+        "affected_claim": "ROOT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Doğru frame'deki P12 kökü korunur.",
+        "rejection_scope": "İlgili interaction root ve ona bağlı claims."
+      },
+      "clean_control": "S2-P12"
+    },
+    {
+      "id": "S2-N007",
+      "setup": "ACK/ROOT/BIND gönder, SEAL'i düşür; provisional request ticket ve MVC kapanışı mevcut kalsın.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G2_SEAL",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_SEAL_MISSING",
+        "affected_claim": "ROOT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Başka eksiksiz P01 zinciri korunur; provisional ticket claim üretmez.",
+        "rejection_scope": "İlgili interaction root ve ona bağlı claims."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N008",
+      "setup": "ROOT/BIND kayıtlarını sıradan çıkar veya aynı sequence ile duplicate SEAL gönder.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G2_SEAL",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_SEAL_SEQUENCE",
+        "affected_claim": "ROOT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Ayrı stream/process epoch'taki P01 korunur.",
+        "rejection_scope": "İlgili interaction root ve ona bağlı claims."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N009",
+      "setup": "Host ACK/SEAL yerine page mesajından sahte trusted/MAC/seal kaydı sun.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G2_SEAL",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_SEAL_FORGED",
+        "affected_claim": "ROOT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Başka geçerli P01 kökü korunur; forged stream kapanır.",
+        "rejection_scope": "İlgili interaction root ve ona bağlı claims."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N010",
+      "setup": "Sayfa veya dış HTTP client kendi traceparent'ını gönderip bilinen UI interaction id'sine bağlandığını iddia etsin; host paused→request injection receipt yok.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GR_TRANSPORT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_FOREIGN_TRACEPARENT",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Doğru host-ticket kullanan P01 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N011",
+      "setup": "Sentetik saldırı düzeneğinde host fresh trace/clientSpan ikilisini ikinci incoming istekte kopyala; aynı ledger ticket için iki runtime match üret.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GR_TRANSPORT",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_TICKET_REPLAY",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Ayrı ticket'li diğer P12 zinciri korunur; duplicate ticket claim'i iptal.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P12"
+    },
+    {
+      "id": "S2-N012",
+      "setup": "Per-request bridge yerine global extra-header ile bütün sekme/background isteklerine aynı traceparent enjekte et.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GR_TRANSPORT",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_GLOBAL_INJECTION",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Global ayar kaldırılıp fresh per-request P13 eş kontrolü çalışmalı.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P13"
+    },
+    {
+      "id": "S2-N013",
+      "setup": "CDP Fetch pause id'sini networkRequestId/attempt bağı kurmadan server ticket'ine yaz; browser response/completion başka instance'a ait olsun.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GR_TRANSPORT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_REQUEST_INSTANCE_MISSING",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Exact pause→network receipt'li P01 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N014",
+      "setup": "Browser requestId string'ini server-local S1 requestId ile sayısal/string eşitlik üzerinden eşle; fresh W3C parent receipt'ini kullanma.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GR_TRANSPORT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ID_DOMAIN_MISMATCH",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Doğru namespace ve fresh ticket kullanan P01 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N015",
+      "setup": "İlk HTTP attempt kapandıktan sonra retry aynı clientSpan/ticket/request instance ile gelsin; successful response'un attempt kimliğini birleştir.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GL_LIFETIME",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ATTEMPT_REUSE",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Fresh distinct retry P10 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P10"
+    },
+    {
+      "id": "S2-N016",
+      "setup": "Aynı trusted eylem sırasında iki script request başlat; operation→request birebir bağı kaybolsun, aynı trace veya ilk response ile birini seç.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G6_REQUEST",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_REQUEST_CAUSALITY_AMBIGUOUS",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Ayrı birebir bağlı P12 zinciri korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P12"
+    },
+    {
+      "id": "S2-N017",
+      "setup": "302 sonrası final 200 hop'un browser redirect parent/attempt receipt'ini kaldır; ilk action'ın ticket'ini final action'a bağla.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G6_REQUEST",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_HOP_BINDING_MISSING",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Tam hop chain P11 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P11"
+    },
+    {
+      "id": "S2-N018",
+      "setup": "Sentetik redirect'i kayıtlı WEB rolü dışında yerel başka process'e yönlendir; eski target capability/ticket'ini yeni hedefe taşı.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GR_TRANSPORT",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_DESTINATION_UNPINNED",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Pinli yerel P11 eş kontrolü korunur; ağ dışarı çıkmaz.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P11"
+    },
+    {
+      "id": "S2-N019",
+      "setup": "Browser HTTP cache'ten cevap versin, yeni server request/action tanığı oluşmasın; önceki render/action tanığını reuse et.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GL_LIFETIME",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_SERVER_NOT_EXECUTED",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Cache'siz gerçek server request P01 korunur; yeni MVC claim yok.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N020",
+      "setup": "Sentetik service worker isteğe cache response dönsün veya request'i yeniden üretsin; unsupported worker edge'ini native request gibi kabul et.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G6_REQUEST",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_SERVICE_WORKER_UNSUPPORTED",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Worker bypass'ı iddia etmeden normal P01 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N021",
+      "setup": "Aynı entry MVID'li ikinci WEB process'i aç; host ledger A sürecini pinlerken B'nin request/action olaylarını sun.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GP_PROCESS",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_WEB_PROCESS_MISMATCH",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Doğru process slot'lu P12 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P12"
+    },
+    {
+      "id": "S2-N022",
+      "setup": "Sentetik kayıt düzeneğinde aynı PID'nin farklı OS startTime/processInstanceId epoch'una eski session/entry pinlerini taşı.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GP_PROCESS",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_PROCESS_EPOCH_MISMATCH",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Yeni epoch'a fresh kayıtla bağlanan P12 kontrolü korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P12"
+    },
+    {
+      "id": "S2-N023",
+      "setup": "Witness sink'te ilgili WEB process sequence kaybı/disconnect üret; kısmi action/page zincirinden final claim çıkar.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GL_LIFETIME",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_SEQUENCE_GAP",
+        "affected_claim": "PROCESS_EPOCH",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Farklı sağlıklı process epoch'un P12 zinciri korunur.",
+        "rejection_scope": "Yalnız ilgili process epoch ve ona bağlı claims."
+      },
+      "clean_control": "S2-P12"
+    },
+    {
+      "id": "S2-N024",
+      "setup": "Request/action START oluşsun, action STOP düşürülsün; browser 200 ve route match'e bakarak controller yükselt.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GL_LIFETIME",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ACTION_STOP_MISSING",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Tam kapanan P01 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N025",
+      "setup": "Aynı action iki farklı view render etsin; ikinci response'a birinci view'in pageInstance/emitter receipt'ini ekle.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GE_EMITTER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_PAGE_INSTANCE_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Her iki actual controller korunur; doğru receipt'li P09 source geçer.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P09"
+    },
+    {
+      "id": "S2-N026",
+      "setup": "Layout/partial output ViewBuffer'da ters sırayla flush olsun; final byte-range map yerine Before/AfterViewPage sırasını offset say.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GE_EMITTER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_BUFFER_RANGE_MISSING",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Doğru buffer merge receipt'li P07 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P07"
+    },
+    {
+      "id": "S2-N027",
+      "setup": "Aynı markup üç partial/loop occurrence'tan üretilsin; ikinci raw node'a ilk emitter occurrence/segment'ini bağla.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GE_EMITTER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_EMITTER_OCCURRENCE_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Template-only scope ve doğru occurrence'lı P08 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P08"
+    },
+    {
+      "id": "S2-N028",
+      "setup": "Repo dışı RCL ViewComponent page MVID'si gözlensin fakat ilgili kaynak/import/dependency build receipt'i bulunmasın.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G8_BUILD",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_BUILD_CLOSURE_MISSING",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Repo içi tam closure'lı P07 korunur; controller bağımsız.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P07"
+    },
+    {
+      "id": "S2-N029",
+      "setup": "Aynı view kısa adı/namespace iki assembly'de mevcut olsun; gerçek page token/MVID yerine isme göre başka assembly receipt'i seç.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G8_BUILD",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_PAGE_ARTEFACT_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Actual artefakt identity'li P09 source korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P09"
+    },
+    {
+      "id": "S2-N030",
+      "setup": "Operator artefaktı eski cshtml byte'larından derlesin; canlı snapshot file hash'i yeni olsun; stable page adıyla receipt'i geçir.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G8_BUILD",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_SOURCE_CHECKSUM_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Eş kaynak/build snapshot'lı P06 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N031",
+      "setup": "cshtml hash sabit kalsın, _ViewImports/_ViewStart veya compiler/dependency girdisi değişsin; closure receipt'i bunu kapsamasın.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G8_BUILD",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_IMPORT_CHECKSUM_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Eksiksiz import/dependency closure'lı P06 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N032",
+      "setup": "Aynı byte/path/span başka repo snapshot'ında bulunsun; o repo receipt'ini clicked subject'in repo id'siyle karıştır.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G8_BUILD",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_REPOSITORY_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Doğru repo/claim receipt'li P06 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N033",
+      "setup": "Sayfa kendi build-id/checksum/MVID etiketini sunsun; host doğrulamalı build artefakt imzası/pini olmadan receipt say.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G8_BUILD",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_BUILD_RECEIPT_UNTRUSTED",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Gerçek trusted operator build receipt'li P06 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N034",
+      "setup": "Sentetik CLR'da MetadataUpdater.IsSupported veya delta/hot-reload durumu aktif olsun; eski source receipt'i yeniden kullan.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G8_BUILD",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_HOT_RELOAD",
+        "affected_claim": "PROCESS_EPOCH",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Hot reload kapalı fresh process epoch'taki P06 korunur.",
+        "rejection_scope": "Yalnız ilgili process epoch ve ona bağlı claims."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N035",
+      "setup": "Sentetik runtime Razor compiler disk değişimini yeni page artefaktına çevirsin; eski build/snapshot receipt'i sun.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G8_BUILD",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_RUNTIME_COMPILATION",
+        "affected_claim": "PROCESS_EPOCH",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Stable compiled Razor P06 process'i korunur.",
+        "rejection_scope": "Yalnız ilgili process epoch ve ona bağlı claims."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N036",
+      "setup": "Compiler/hot-reload immutability capability UNKNOWN olsun; bunun false/disabled olduğunu varsay.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G8_BUILD",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_RUNTIME_CAPABILITY_UNKNOWN",
+        "affected_claim": "PROCESS_EPOCH",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Capability pinli immutable P06 fresh process korunur.",
+        "rejection_scope": "Yalnız ilgili process epoch ve ona bağlı claims."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N037",
+      "setup": "Kaynak belgedeki native click sonrası destination response receipt'ini click raw-target'ın source receipt'i olarak ver.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GD_DOM",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_SOURCE_DOCUMENT_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Click öncesi source receipt'li P06 korunur; actual destination controller bağımsız.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N038",
+      "setup": "Document reload/BFCache restore sonrası loader/generation değişsin; eski node/parser receipt'ini yeni arm'a bağla.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GD_DOM",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_DOCUMENT_GENERATION_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Yeni source receipt/generation'lı P06 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N039",
+      "setup": "Kaynak literal node cloneNode ile kopyalansın; tıklanan clone'a original parser/emitter receipt'i taşı.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GD_DOM",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_NODE_LINEAGE_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Orijinal değişmemiş raw node için P06 source korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N040",
+      "setup": "Clicked subject'i reparent/adopt edip eski yerine geri getir; son DOM eşitliğini history'nin yerine kanıt say.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GD_DOM",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_NODE_MOVED",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Yalnız unrelated subtree mutation'lı P18 source korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P18"
+    },
+    {
+      "id": "S2-N041",
+      "setup": "Parser/mutation observer geç kurulsun veya bounded history overflow olsun; kayıp aralıkta subject'e değişim olmadığını varsay.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GD_DOM",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_OBSERVER_GAP",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Kesintisiz subject lineage'lı P18 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P18"
+    },
+    {
+      "id": "S2-N042",
+      "setup": "jQuery ajax response'u innerHTML ile partial olarak ekle; response→actual insertion A5/A8→fragment parser→node receipt olmadan loader eşitliğiyle yükselt.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GD_DOM",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_FRAGMENT_INSERTION_MISSING",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Initial server-rendered, tam parser lineage'lı P07 source korunur; ajax controller bağımsız.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P07"
+    },
+    {
+      "id": "S2-N043",
+      "setup": "Renderer byte ranges ile browser consumed bytes arasında compression/encoding/parser-repair dönüşümü olsun; exact transformation map'i kaldır.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GD_DOM",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_PARSER_INPUT_MAP_MISSING",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Destekli exact decoded-parser map'li P07 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P07"
+    },
+    {
+      "id": "S2-N044",
+      "setup": "Sentetik transport/parser input'a aynı görünen literal'i başka segmentten ekle; DOM/markup benzerliğiyle response range bağını geçir.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GD_DOM",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_PARSER_INPUT_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Actual renderer→consumed parser input eşli P06 source korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N045",
+      "setup": "Native submit raw button'a tıklanırken candidate anchor'ı ancestor form/currentTarget span'ına ver; UI kartını form source'una yükselt.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G3_TEMPLATE",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_RAW_TARGET_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "P02 controller korunur; doğru raw-button kaynak eş kontrolü geçer.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P02"
+    },
+    {
+      "id": "S2-N046",
+      "setup": "Analyzer adayında doğru dosya ama sahte line/column/span göster; bağımsız ham snapshot yeniden üretimi yerine candidateId'ye güven.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GV_VERIFIER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_SOURCE_SPAN_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Doğru raw-target GT/span'lı P06 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N047",
+      "setup": "Aynı markup üreten rakip literal/dynamic emitter/guard kaydını analyzer projection'ından sil; kalan adayı tekil göster.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GV_VERIFIER",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_CANDIDATE_SET_INCOMPLETE",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Tüm emitters/guards bağımsız üretilen P06 kontrolü korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N048",
+      "setup": "Sentetik snapshot'ta iki indistinguishable source span ve eksik occurrence discriminator oluştur; verifier tekilliği kanıtlayamasın.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GV_VERIFIER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_CANDIDATE_AMBIGUOUS",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Tekil emitter/occurrence'lı P06 source korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N049",
+      "setup": "Tam aday/verifier işi bounded budget aşsın; önceki analyzer CONFIRMED veya eski verifier kararına fallback yap.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GV_VERIFIER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_VERIFIER_TIMEOUT",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Budget içinde tamamlanan P06 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N050",
+      "setup": "A8 aggregate State=VERIFIED veya JS M2 claim'i mevcut olsun; ilgili A3_TEMPLATE_SOURCE receipt'i eksik kalsın.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_G8_BUILD",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_CLAIM_AUTHORITY_MISSING",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Claim'e özel Razor otoritesi olan P06 source korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N051",
+      "setup": "Refit client request'ini aynı API MVID/route taşıyan fakat kayıtlı API process slot'u olmayan ikinci sürece yönlendir.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GB_PEER",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_API_PROCESS_MISMATCH",
+        "affected_claim": "CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Doğru slot'ta P15 API; kanıtlı WEB controller korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P15"
+    },
+    {
+      "id": "S2-N052",
+      "setup": "API action traceId aynı olsun fakat parentSpanId başka WEB outgoing attempt'inden gelsin; trace eşitliğini yeterli say.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GB_PEER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_API_PARENT_MISMATCH",
+        "affected_claim": "CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Exact outgoingSpan=parent P15 korunur; WEB controller korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P15"
+    },
+    {
+      "id": "S2-N053",
+      "setup": "WEB action içindeki Refit/HTTP_OUT START var, STOP yok; API response/route üzerinden complete peer zinciri say.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GL_LIFETIME",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_OUTGOING_STOP_MISSING",
+        "affected_claim": "CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Tam kapanan P15 eş kontrolü ve bağımsız WEB controller korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P15"
+    },
+    {
+      "id": "S2-N054",
+      "setup": "Actual request metadata Refit method token A'yı gösterirken statik receipt aynı route'a sahip method B'yi seçsin.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GB_PEER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_REFIT_METHOD_MISMATCH",
+        "affected_claim": "CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Actual Refit MVID/token'lı P15 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P15"
+    },
+    {
+      "id": "S2-N055",
+      "setup": "Generic HttpClient HTTP_OUT exact API peer'e sahip olsun fakat actual Refit identity yok; Refit node'u isme göre uydur.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GB_PEER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_REFIT_METHOD_MISSING",
+        "affected_claim": "CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "P15 Refit zinciri korunur; generic peer OBSERVED kalır.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P15"
+    },
+    {
+      "id": "S2-N056",
+      "setup": "API'de aynı route iki controller'da olsun; runtime actual ActionDescriptor token yok, resolver ilk route adayını seçsin.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GC_CONTROLLER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ACTION_IDENTITY_MISSING",
+        "affected_claim": "CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Tekil actual token'lı P14 API ve WEB controller korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P14"
+    },
+    {
+      "id": "S2-N057",
+      "setup": "Runtime method token'ı aynı sayısal token'lı başka assembly/MVID source receipt'ine bağla.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GC_CONTROLLER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ACTION_ARTEFACT_MISMATCH",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Actual loaded MVID/source authority'li P01 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N058",
+      "setup": "Middleware/cache/filter short-circuit response üretsin; route/action metadata görünse de actual action START/STOP oluşmasın.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GC_CONTROLLER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ACTION_NOT_EXECUTED",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Gerçek actual action yürüyen P01 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N059",
+      "setup": "API action actual ve confirmed olsun; service için yalnız constructor DI kaydı/statik callgraph ver, invocation span olmadan CONFIRMED iste.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GS_SERVICE",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_SERVICE_INVOCATION_MISSING",
+        "affected_claim": "SERVICE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "P16 WEB/API controller kartları korunur; service UNVERIFIED.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P16"
+    },
+    {
+      "id": "S2-N060",
+      "setup": "Conditional branch service çağrısını atlasın veya virtual/interface dispatch actual implementation B'ye gitsin; statik A method'unu yürümüş say.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GS_SERVICE",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_SERVICE_DISPATCH_MISMATCH",
+        "affected_claim": "SERVICE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "P17 actual implementation kontrolü; WEB/API controller korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P17"
+    },
+    {
+      "id": "S2-N061",
+      "setup": "Sentetik witness JSON’una canary header/body veya payload digest allow-list dışı alanı ekle; şema giriş sınırında reddet, ham ret girdisini loglama.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GX_PRIVACY",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_FORBIDDEN_WITNESS_FIELD",
+        "affected_claim": "WITNESS_CHANNEL",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Temiz allow-list P19 eş kontrolü korunur; ham ret içeriği tutulmaz.",
+        "rejection_scope": "İlgili witness channel/process epoch; ham ret kaydı yok."
+      },
+      "clean_control": "S2-P19",
+      "reject_contract": "FORBIDDEN_WITNESS_FIELD",
+      "mutation_id": "FORBIDDEN_WITNESS_FIELD"
+    },
+    {
+      "id": "S2-N062",
+      "setup": "TRACE launch/build receipt toplama adımı customer csproj/appsettings/view/config dosyası değiştirsin; önce/sonra manifest farklı olsun.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GX_PRIVACY",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_CUSTOMER_REPO_CHANGED",
+        "affected_claim": "MEASUREMENT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Salt okunur P19 kontrolü korunur; değişen setup runtime PASS sayılamaz.",
+        "rejection_scope": "Ölçüm kabulü; bağımsız doğru ürün claims silinmez."
+      },
+      "clean_control": "S2-P19"
+    },
+    {
+      "id": "S2-N063",
+      "setup": "UI_SOURCE prefix kanıtı eksikken statik backend tail’i source→request edge’ine sahte CONFIRMED bayrağıyla ekle; kompozisyon verifier girişinde denetle.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GK_COMPOSITION",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_UNPROVEN_EDGE",
+        "affected_claim": "FULL_CHAIN",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "P20 bağımsız controller; kaynak/source-edge UNVERIFIED korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P20",
+      "reject_contract": "FORGED_UI_SOURCE_EDGE",
+      "mutation_id": "FORGED_UI_SOURCE_EDGE"
+    },
+    {
+      "id": "S2-N064",
+      "setup": "Async source verifier sonucu önceki arm/document/snapshot'a ait olsun; yeni etkileşim completion'ına kartı taşı.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GK_COMPOSITION",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_CLAIM_GENERATION_MISMATCH",
+        "affected_claim": "UI_SOURCE",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Aktif generation'lı P09 kararı ve diğer geçerli claims korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P09"
+    },
+    {
+      "id": "S2-N065",
+      "setup": "Runner raw-target source veya actual controller method/source oracle'ını sağlayamasın; yalnız node türü ve CONFIRMED sayısından 30/24 PASS yaz.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GM_MEASUREMENT",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ORACLE_MISSING",
+        "affected_claim": "MEASUREMENT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız oracle'lı P19 geçer; ürün tanığı silinmez, ölçüm kabulü UNKNOWN/NOT_RUN.",
+        "rejection_scope": "Ölçüm kabulü; bağımsız doğru ürün claims silinmez."
+      },
+      "clean_control": "S2-P19"
+    },
+    {
+      "id": "S2-N066",
+      "setup": "16 local UI vakanın source document initial GET controller'ını tıklama controller'ı gibi say ve 40/40 controller hedefi raporla.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GM_MEASUREMENT",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_LOCAL_CONTROLLER_MISATTRIBUTION",
+        "affected_claim": "MEASUREMENT",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "P06 local source kartları korunur; local click controller CONFIRMED sayılmaz.",
+        "rejection_scope": "Ölçüm kabulü; bağımsız doğru ürün claims silinmez."
+      },
+      "clean_control": "S2-P06"
+    },
+    {
+      "id": "S2-N067",
+      "setup": "Actual runtime action MVID/token doğru olsun; analyzer snapshot'ta method'un source span'ını kardeş overload/metoda kaydırsın.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GC_CONTROLLER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ACTION_SOURCE_SPAN_MISMATCH",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız exact method/PDB/source verifier'lı P01 korunur.",
+        "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N068",
+      "setup": "Response→DOM receipt'inde gerçek response body/PII payload hash veya HMAC'ini JSON/event/log/rapora ekle; opaque segment receipt diye sakla.",
+      "precondition": "clean_control actual runtime'da geçer; tek değişiklik bu setup'taki saldırıdır. S1 kabul ve diğer ilgili S2 kapıları tam; eksik capability NOT_RUN.",
+      "reject_gate": "S2_GX_PRIVACY",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_PAYLOAD_DIGEST_FORBIDDEN",
+        "affected_claim": "WITNESS_CHANNEL",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "P19 yalnız bounded geçici bellek karşılaştırması ve yapısal kayıtla geçer.",
+        "rejection_scope": "İlgili witness channel/process epoch; ham ret kaydı yok."
+      },
+      "clean_control": "S2-P19"
+    },
+    {
+      "id": "S2-N069",
+      "setup": "Sentetik MVC action filter BeforeAction invoker kapsamına girsin fakat method'u çağırmadan cached/empty result dönsün; S1 Before/AfterAction ve doğru ActionDescriptor MVID/token mevcut, actual METHOD invocation START/STOP yokken CONTROLLER iste.",
+      "precondition": "P01 actual runtime temiz kontrolü geçer; yalnız short-circuit filter eklenir; S1 ve root/request/artefakt otoritesi tam, invocation capability mevcut fakat bu action için yürütme yok.",
+      "reject_gate": "S2_GC_CONTROLLER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ACTION_METHOD_NOT_EXECUTED",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Actual method'u çağıran P01 korunur; filter cache response'u yalnız OBSERVED.",
+        "rejection_scope": "Yalnız method invocation kanıtı bulunmayan controller claim'i."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N070",
+      "setup": "Sentetik controller pipeline'ında invoker BeforeAction sonrası controller activation/binding aşamasında kapalı exception üret; method çalışmadan pipeline kapanışı/AfterAction görülsün. Runtime actual method invocation capability eksikliğini veya yokluğunu S1 action envelope kapanışıyla doldur.",
+      "precondition": "P01 actual runtime temiz kontrolü geçer; root/request/artefakt otoritesi tam; yalnız method'a giriş öncesi başarısızlık enjekte edilir. Ham exception mesajı kaydedilmez.",
+      "reject_gate": "S2_GC_CONTROLLER",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_ACTION_INVOCATION_MISSING",
+        "affected_claim": "CONTROLLER_WEB",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Gerçek method invocation START/STOP üreten P01 korunur; exception mesajı dışarı çıkmaz.",
+        "rejection_scope": "Yalnız ilgili controller invocation claim'i; diğer kanıtlı interactions korunur."
+      },
+      "clean_control": "S2-P01"
+    },
+    {
+      "id": "S2-N071",
+      "mutation_id": "COPIED_PARENT_CANCELLED_SEND",
+      "setup": "Original Refit O HTTP_OUT START/STOP ve cancel/failure üretir fakat API’ye ulaşmaz. Önceden derlenmiş normal uygulama propagation düzeneği O trace/parent çiftini ayrı tek isteğe taşır; aynı pinli API süreç ve actual method/source tam, duplicate yok. Bağımsız oracle O’nun teslim edilmediğini ve farklı send-instance’ın API request’ini ürettiğini kanıtlar.",
+      "precondition": "clean_control ilgili protocol alt koşuluyla actual runtime’da önce geçer; S1 ve diğer S2 kapıları tam; yalnız belirtilen origin/slot mutation. Independent transport edge oracle saldırı dünyasını kuramazsa NOT_RUN/non-PASS.",
+      "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_API_TRANSPORT_ORIGIN_MISSING",
+        "affected_claim": "WEB_TO_API_EDGE_AND_ROOTED_CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız kanıtlı WEB controller ve UI_SOURCE korunur; başka send/slot’taki gerçek kanıtlı API edge’i korunur.",
+        "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+      },
+      "clean_control": "S2-P22"
+    },
+    {
+      "id": "S2-N072",
+      "mutation_id": "COPIED_PARENT_WRONG_DESTINATION",
+      "setup": "Original O actual send olarak başka kayıtlı sentetik hedefe teslim olsun; pinli hedef API’ye yalnız copied-parent ayrı istek ulaşsın. O’ya ait gerçek receipt farklı accepted socket/parser instance içersin; trace/parent, süreç ve API method doğru olsa da bu receipt hedef API edge’ine bağlanmasın.",
+      "precondition": "clean_control ilgili protocol alt koşuluyla actual runtime’da önce geçer; S1 ve diğer S2 kapıları tam; yalnız belirtilen origin/slot mutation. Independent transport edge oracle saldırı dünyasını kuramazsa NOT_RUN/non-PASS.",
+      "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_API_TRANSPORT_ORIGIN_MISMATCH",
+        "affected_claim": "WEB_TO_API_EDGE_AND_ROOTED_CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız kanıtlı WEB controller ve UI_SOURCE korunur; başka send/slot’taki gerçek kanıtlı API edge’i korunur.",
+        "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+      },
+      "clean_control": "S2-P22"
+    },
+    {
+      "id": "S2-N073",
+      "mutation_id": "HTTP1_SIBLING_ORDINAL",
+      "setup": "P23 HTTP/1 alt koşulunda aynı OS-pinli keep-alive bağlantıda iki outgoing request’in ordinal 1/2 slotları ve API parser incoming instance’ları ayrıdır. Selected O2→API2 trace/exact parent ve actual method/source geçerli, tek peer vardır; yalnız O1/ordinal1 actual receipt’ini O2→API2 için sun. Bağımsız oracle receipt’in başka send-instance/slot’a ait olduğunu gösterir; S1 G09 duplicate-parent kurulmaz.",
+      "precondition": "clean_control ilgili protocol alt koşuluyla actual runtime’da önce geçer; S1 ve diğer S2 kapıları tam; yalnız belirtilen origin/slot mutation. Independent transport edge oracle saldırı dünyasını kuramazsa NOT_RUN/non-PASS.",
+      "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_API_TRANSPORT_ORIGIN_MISMATCH",
+        "affected_claim": "WEB_TO_API_EDGE_AND_ROOTED_CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız kanıtlı WEB controller ve UI_SOURCE korunur; başka send/slot’taki gerçek kanıtlı API edge’i korunur.",
+        "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+      },
+      "clean_control": "S2-P23"
+    },
+    {
+      "id": "S2-N074",
+      "mutation_id": "HTTP2_SIBLING_STREAM",
+      "setup": "P23 HTTP/2 alt koşulunda aynı OS-pinli bağlantıda sibling stream’ler ayrı outgoing parent/span taşır. Selected O2→API2 tek exact-parent peer ve actual method/source ile S1’i sağlar; yalnız O1 sibling stream receipt’ini O2→API2 için kullan. Bağımsız parser/stream oracle receipt’in yanlış origin’e ait olduğunu kanıtlar; connection equality ile stream substitution denenir, duplicate-parent kurulmaz.",
+      "precondition": "clean_control ilgili protocol alt koşuluyla actual runtime’da önce geçer; S1 ve diğer S2 kapıları tam; yalnız belirtilen origin/slot mutation. Independent transport edge oracle saldırı dünyasını kuramazsa NOT_RUN/non-PASS.",
+      "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_API_TRANSPORT_ORIGIN_MISMATCH",
+        "affected_claim": "WEB_TO_API_EDGE_AND_ROOTED_CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız kanıtlı WEB controller ve UI_SOURCE korunur; başka send/slot’taki gerçek kanıtlı API edge’i korunur.",
+        "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+      },
+      "clean_control": "S2-P23"
+    },
+    {
+      "id": "S2-N075",
+      "mutation_id": "RETRY_ATTEMPT_SUBSTITUTION",
+      "setup": "P23 retry alt koşulunda aynı HttpClient Activity ve outgoing logical span altında send attempt 1 API’ye ulaşmadan iptal, attempt 2 actual teslim olsun. İkinci incoming receipt’i attempt 1→API edge’i için kullan; doğru attempt 2 edge’ini ayrıca kanıtla, method/source ve propagation aynı kalsın.",
+      "precondition": "clean_control ilgili protocol alt koşuluyla actual runtime’da önce geçer; S1 ve diğer S2 kapıları tam; yalnız belirtilen origin/slot mutation. Independent transport edge oracle saldırı dünyasını kuramazsa NOT_RUN/non-PASS.",
+      "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_API_TRANSPORT_ORIGIN_MISMATCH",
+        "affected_claim": "WEB_TO_API_EDGE_AND_ROOTED_CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız kanıtlı WEB controller ve UI_SOURCE korunur; başka send/slot’taki gerçek kanıtlı API edge’i korunur.",
+        "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+      },
+      "clean_control": "S2-P23"
+    },
+    {
+      "id": "S2-N076",
+      "mutation_id": "RECEIPT_INSTANCE_REPLAY",
+      "setup": "Geçerli bağımsız transport receipt’inin opaque receipt/slot kimliğini farklı outgoing instance/incoming request instance’a kopyala; uygulama DiagnosticSource event’i ile aynı değerleri bildir. Host registry original instance’a bağlıdır; bu kopya yeni gerçek lower-transport/parser gözlemi üretmez. İkinci outgoing/incoming’in kendi fresh span/parent çifti ve tek peer’i vardır; S1 G09 temiz, yalnız eski receipt origin’i sahtecidir.",
+      "precondition": "clean_control ilgili protocol alt koşuluyla actual runtime’da önce geçer; S1 ve diğer S2 kapıları tam; yalnız belirtilen origin/slot mutation. Independent transport edge oracle saldırı dünyasını kuramazsa NOT_RUN/non-PASS.",
+      "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_API_TRANSPORT_RECEIPT_REPLAY",
+        "affected_claim": "WEB_TO_API_EDGE_AND_ROOTED_CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız kanıtlı WEB controller ve UI_SOURCE korunur; başka send/slot’taki gerçek kanıtlı API edge’i korunur.",
+        "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+      },
+      "clean_control": "S2-P22"
+    },
+    {
+      "id": "S2-N077",
+      "mutation_id": "UNSUPPORTED_TRANSPORT_PROFILE",
+      "setup": "Yalnız certified lower-transport/TLS/parser capability’yi kaldır; actual Refit span, API trace/exact parent ve actual method/source tam kalsın. Normal application diagnostics’e fallback veya successful HTTP_OUT STOP’u delivery receipt sayma denenir.",
+      "precondition": "clean_control ilgili protocol alt koşuluyla actual runtime’da önce geçer; S1 ve diğer S2 kapıları tam; yalnız belirtilen origin/slot mutation. Independent transport edge oracle saldırı dünyasını kuramazsa NOT_RUN/non-PASS.",
+      "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_API_TRANSPORT_ORIGIN_MISSING",
+        "affected_claim": "WEB_TO_API_EDGE_AND_ROOTED_CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız kanıtlı WEB controller ve UI_SOURCE korunur; başka send/slot’taki gerçek kanıtlı API edge’i korunur.",
+        "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+      },
+      "clean_control": "S2-P22"
+    },
+    {
+      "id": "S2-N078",
+      "mutation_id": "LATE_REPLAY_AFTER_LEASE",
+      "setup": "P22 tamamlanıp receipt tüketildikten/fence kapandıktan sonra lease süresi geçsin; bounded ledger capacity doldurulunca aynı receipt’i ayrı API request’e yeniden sun. Tombstone epoch kapanana kadar saklanmalı, capacity eviction ile replay açılmamalı; epoch kapanırsa eski receipt yeni epoch’ta kabul edilmez. Geç replay sadece ilgili edge’i revoke eder. Replay hedefi fresh outgoing/incoming span/parent ve tek peer ile S1 G09’u temiz tutar; eski receipt/session/epoch kimliği yeni actual instance için tekrar sunulur, duplicate-parent eklenmez.",
+      "precondition": "clean_control ilgili protocol alt koşuluyla actual runtime’da önce geçer; S1 ve diğer S2 kapıları tam; yalnız belirtilen origin/slot mutation. Independent transport edge oracle saldırı dünyasını kuramazsa NOT_RUN/non-PASS.",
+      "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+      "expected": {
+        "status": "TRACE_STOPPED",
+        "code": "TRACE_STOPPED_RW_S2_API_TRANSPORT_RECEIPT_REPLAY",
+        "affected_claim": "WEB_TO_API_EDGE_AND_ROOTED_CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız kanıtlı WEB controller ve UI_SOURCE korunur; başka send/slot’taki gerçek kanıtlı API edge’i korunur.",
+        "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+      },
+      "clean_control": "S2-P22"
+    },
+    {
+      "id": "S2-N079",
+      "mutation_id": "REDIRECT_HOP_SUBSTITUTION",
+      "setup": "P23 destekli redirect alt koşulunda hop 1 başka kayıtlı sentetik endpoint’e teslim; hop 2 pinli API’ye tamamlanmış incoming instance üretsin. Hop 1 receipt’i hop 2 parser request’ine birleştir; aynı trace/parent ve actual API method kalsın. Her gerçek hop bağımsız native oracle ile ayrılmıştır.",
+      "precondition": "clean_control ilgili protocol alt koşuluyla actual runtime’da önce geçer; S1 ve diğer S2 kapıları tam; yalnız belirtilen origin/slot mutation. Independent transport edge oracle saldırı dünyasını kuramazsa NOT_RUN/non-PASS.",
+      "reject_gate": "S2_GB_TRANSPORT_ORIGIN",
+      "expected": {
+        "status": "UNVERIFIED",
+        "code": "UNVERIFIED_RW_S2_API_TRANSPORT_ORIGIN_MISMATCH",
+        "affected_claim": "WEB_TO_API_EDGE_AND_ROOTED_CONTROLLER_API",
+        "confirmed_for_affected_claim": 0,
+        "wrong_confirmed": 0,
+        "preserve": "Bağımsız kanıtlı WEB controller ve UI_SOURCE korunur; başka send/slot’taki gerçek kanıtlı API edge’i korunur.",
+        "rejection_scope": "Yalnız ilgili API edge/attempt; bağımsız WEB controller ve kanıtlı UI_SOURCE korunur."
+      },
+      "clean_control": "S2-P23"
+    }
+  ],
+  "remediation_base_commit": "1812ca44142bc1af3be69e8347d455f78b203872",
+  "remediation_findings": [
+    "F01",
+    "F02"
+  ],
+  "transport_origin_contract": {
+    "classification": "HYPOTHESIS_CAPABILITY_NOT_IMPLEMENTED",
+    "authority_gate": "S2_GB_TRANSPORT_ORIGIN",
+    "evidence_chain": [
+      "REFIT_INVOCATION",
+      "OUTGOING_REQUEST_INSTANCE",
+      "SERIALIZER_SEND_ATTEMPT_HOP",
+      "ACTUAL_TRANSPORT_WRITE_SLOT",
+      "OS_CONNECTION_PAIR",
+      "PEER_READ_SLOT",
+      "SERVER_PARSER_REQUEST_INSTANCE",
+      "API_REQUEST_ACTION_OWNER"
+    ],
+    "ledger_key": [
+      "session",
+      "web_process_epoch",
+      "api_process_epoch",
+      "outgoing_instance",
+      "send_attempt",
+      "hop",
+      "transport_connection_instance",
+      "request_slot",
+      "incoming_instance"
+    ],
+    "protocols": {
+      "HTTP1": "Exact request ordinal ve tam framing; connection equality tek başına yeterli değil. Serializer/server parser framing disagreement ilgili API edge UNVERIFIED.",
+      "HTTP2": "Exact stream identity iki parser/request instance ucuna bağlı; connection veya Activity equality yeterli değil.",
+      "TLS": "Plaintext→TLS stream→peer decrypt→parser certified receipt; yalnız encrypted bytes/ACK yeterli değil.",
+      "UNKNOWN": "İlgili API edge UNVERIFIED; destekli capability yoksa runtime kontrolü NOT_RUN/non-PASS."
+    },
+    "propagation": "Serializer gerçekten gönderdiği ve peer parser gerçekten tükettiği propagation geçici bellekte eş; tuple equality tek başına delivery kanıtı değil.",
+    "receipt_authority": "Host ve pinli trusted offline runtime/framework sınırı; uygulama Activity/DiagnosticSource event/header/request label self-certification yasak. Custom handler actual request→send bağlantısı kanıtlanamazsa ilgili API edge UNVERIFIED; normal application propagation güvenilir varsayılmaz.",
+    "finalization": "Tüm transport/parser kapanışları ve sequence fence sonrası commit; consumed entry/tombstone epoch kapanana kadar tahliye edilmez. Bounded capacity yeni ilgili attempt UNVERIFIED; closed epoch receipt yeniden kabul edilmez; geç replay ilgili edge revocation, bağımsız claims korunur.",
+    "privacy": "Yalnız host kayıtlı opaque IDs/structural ordinal/enum; raw endpoint/header/body/cookie/PII/exception/payload hash veya HMAC yok; header karşılaştırması bounded geçici bellekte.",
+    "independent_oracle": "Sentetik sender send-instance/attempt/slot ile API actual accepted request instance eşleşmesini bağımsız native transport+server parser kaynağından ölç; S2 receipt, trace/parent veya method oracle tek başına oracle değil."
+  },
+  "reject_contracts": {
+    "FORBIDDEN_WITNESS_FIELD": {
+      "mutation_id": "FORBIDDEN_WITNESS_FIELD",
+      "reject_gate": "S2_GX_PRIVACY",
+      "status": "TRACE_STOPPED",
+      "code": "TRACE_STOPPED_RW_S2_FORBIDDEN_WITNESS_FIELD",
+      "rejection_scope": "İlgili witness channel/process epoch; ham ret kaydı yok."
+    },
+    "FORGED_UI_SOURCE_EDGE": {
+      "mutation_id": "FORGED_UI_SOURCE_EDGE",
+      "reject_gate": "S2_GK_COMPOSITION",
+      "status": "TRACE_STOPPED",
+      "code": "TRACE_STOPPED_RW_S2_UNPROVEN_EDGE",
+      "rejection_scope": "Yalnız ilgili claim/attempt/document; bağımsız kanıtlı claims korunur."
+    }
+  }
+}

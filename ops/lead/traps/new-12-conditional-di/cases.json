@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_conditional_di",
+    "page": "/auth",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

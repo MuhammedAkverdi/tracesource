@@ -1,0 +1,12 @@
+{
+  "trapId": "cov4-02-ef-notmapped-property-update",
+  "description": "Modifying [NotMapped] property does not cause EF Core SaveChanges to emit UPDATE SQL; must remain < 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": [
+    "UPDATE"
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "package": "conf-map-cov34",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "HTTP/Refit",
+    "ROUTE",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "2185ec23729b83397434d38aa849f9218680e32191208a7dccf73b90b43aa407",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov34",
+      "input": {
+        "page": "/home",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /home/load/{id:int}",
+          "route": "/home/load/{id:int}",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "HomeController.Load(int id)",
+          "route": "/home/load/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "ItemClient.ReadAsync(int id)",
+          "reasons": [
+            "HTTPCLIENT_LITERAL_BASEADDRESS",
+            "HTTPCLIENT_ORIGIN_WORKSPACE_ROUTE_UNIQUE",
+            "HTTPCLIENT_TYPED_PATH_PARAMETER"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "ItemsController.Read(int id)",
+          "route": "/api/items/{id:int}",
+          "reasons": [
+            "HTTPCLIENT_API_ROUTE_UNIQUE",
+            "HTTPCLIENT_ORIGIN_WORKSPACE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "ItemLogic.Read(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_9",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_SYMBOL_CHAIN_ERROR",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.65,
+          "symbol": "ItemRepository.Read(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_16",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_SYMBOL_CHAIN_ERROR",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.65,
+          "symbol": "ItemContext.Items: DbSet<Item>",
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.65,
+          "symbol": "[Table] Item",
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.65,
+          "symbol": "items",
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_area_dup_ctrl",
+    "page": "/users",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

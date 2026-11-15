@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_06_table_attr_partial",
+    "page": "/accounts",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2int_02_env_ext_script",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

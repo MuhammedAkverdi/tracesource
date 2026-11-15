@@ -1,0 +1,15 @@
+{
+  "trapId": "b4-02-mvc-button-action",
+  "description": "Button specifies asp-action='Delete' inside form with asp-action='Save'; must not bind to Save action with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "DocumentsController.Save()"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

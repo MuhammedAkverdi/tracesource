@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2a_01_th_prefix_unprefixed",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

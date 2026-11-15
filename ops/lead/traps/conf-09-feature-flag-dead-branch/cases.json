@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_09_feature_flag_branch",
+    "page": "/checkout",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

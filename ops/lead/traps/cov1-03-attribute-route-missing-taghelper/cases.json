@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov1_03_attr_taghelper",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

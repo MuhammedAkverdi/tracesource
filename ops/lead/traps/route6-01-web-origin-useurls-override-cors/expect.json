@@ -1,0 +1,15 @@
+{
+  "trapId": "route6-01-web-origin-useurls-override-cors",
+  "description": "In ASP.NET Core, getWebProjectOrigins reads launchSettings.json (http://localhost:5000) instead of honoring code-level builder.WebHost.UseUrls(\"http://localhost:9000\"); client in browser at http://localhost:9000 sends cross-origin preflight to Backend.Api which only allows http://localhost:5000; at runtime Api rejects preflight with CORS error and POST is never sent, but conf-map confirms DataController.Post with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "DataController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

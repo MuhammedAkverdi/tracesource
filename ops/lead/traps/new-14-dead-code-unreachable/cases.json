@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_dead_code_unreachable",
+    "page": "/audit",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "trapId": "b9-04-area-prefix-strip",
+  "description": "Action template starting with area name must not strip controller route prefix; /billing/status must not resolve to api/v1/Billing/Report ReportController.Status with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "ReportController.Status()"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

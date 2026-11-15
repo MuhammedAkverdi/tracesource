@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route2_01_maproute_order",
+    "page": "/shop/special",
+    "selector": "#link",
+    "interaction": "click"
+  }
+]

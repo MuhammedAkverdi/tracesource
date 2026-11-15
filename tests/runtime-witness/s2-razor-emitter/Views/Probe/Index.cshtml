@@ -1,0 +1,16 @@
+@{
+    Layout = "_Layout";
+}
+<button data-origin="literal">same</button>
+@Html.Raw("<button data-origin=\"raw\">same</button>")
+<probe-output></probe-output>
+<button data-identical="same">same</button>
+@Html.Raw("<button data-identical=\"same\">same</button>")
+<probe-identical></probe-identical>
+<probe-suppress><button data-origin="suppressed">same</button></probe-suppress>
+@for (var i = 0; i < 3; i++) {
+    @await Html.PartialAsync("_Repeated")
+}
+@section tail {
+    <button data-origin="section">same</button>
+}

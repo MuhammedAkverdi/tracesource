@@ -1,0 +1,15 @@
+{
+  "trapId": "b5-01-dapper-execute-select",
+  "description": "Dapper ExecuteAsync with SELECT query must not produce high-confidence READ table ring or bypass HTTP write check",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "TABLE",
+      "symbol": "Orders"
+    }
+  ],
+  "forbiddenTables": ["Orders"],
+  "forbiddenOperations": []
+}

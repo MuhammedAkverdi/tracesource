@@ -1,0 +1,15 @@
+{
+  "trapId": "cov1-03-attribute-route-missing-taghelper",
+  "description": "Attribute routed action with unresolved tag helper import must retain UI confidence ceiling",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.90
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

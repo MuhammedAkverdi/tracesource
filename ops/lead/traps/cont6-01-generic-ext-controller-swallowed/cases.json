@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cont6_01_generic_ext",
+    "page": "/Order",
+    "selector": "#btn-run",
+    "interaction": "click"
+  }
+]

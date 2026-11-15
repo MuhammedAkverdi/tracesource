@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov3_04_jq_dup_id",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

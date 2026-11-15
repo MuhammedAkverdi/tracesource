@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta charset="utf-8"></head><body style="margin:0">
+<button id="frame-btn" type="button">Frame</button>
+<script>
+  (() => {
+    window.__a2FrameCalls = 0;
+    document.getElementById('frame-btn').addEventListener('click', () => { window.__a2FrameCalls++; });
+    window.__a2FrameOracle = window.__traceEventRegistryV2 ? window.__traceEventRegistryV2.summary().registrationCount : -1;
+  })();
+</script>
+</body></html>

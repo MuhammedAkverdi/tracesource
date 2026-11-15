@@ -1,0 +1,27 @@
+{
+  "name": "@trace/language-adapter-sdk",
+  "version": "1.0.0",
+  "description": "Deterministic, fail-closed language adapter contract for TRACE",
+  "main": "./src/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "README.md",
+    "src/index.js"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test ../../tests/language-adapter-sdk/"
+  },
+  "dependencies": {
+    "evidence-model": "1.0.0"
+  },
+  "peerDependencies": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

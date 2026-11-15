@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2b_04_ajax_beginform_netcore",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route7_02_cors_wildcard_origin_with_credentials",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

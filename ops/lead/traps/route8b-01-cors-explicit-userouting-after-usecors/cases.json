@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route8b_01_cors_explicit_userouting_after_usecors",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

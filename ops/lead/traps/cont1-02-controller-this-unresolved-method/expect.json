@@ -1,0 +1,10 @@
+{
+  "trapId": "cont1-02-controller-this-unresolved-method",
+  "description": "Unresolved/external business method invoked via this on Controller must not be assumed to be a framework action with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

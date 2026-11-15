@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_10_extension_namespace",
+    "page": "/card",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

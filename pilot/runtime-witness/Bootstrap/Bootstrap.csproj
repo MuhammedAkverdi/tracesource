@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>TraceRuntimeWitnessS2Bootstrap</AssemblyName>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit><EnableNETAnalyzers>false</EnableNETAnalyzers>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../HostingStartup/HostingStartup.csproj" />
+    <!-- The executable owns the runtime dependency manifest. Project-reference
+         copy-local files alone do not make SDK compiler assemblies resolvable. -->
+    <EmbeddedResource Include="CompilerDependencies.props" LogicalName="Trace.CompilerDependencies" />
+  </ItemGroup>
+  <Import Project="CompilerDependencies.props" />
+</Project>

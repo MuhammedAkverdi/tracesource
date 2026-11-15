@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b2_h02a",
+    "page": "/board",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_03_generic_repo_dynamic",
+    "page": "/dynamic-data",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

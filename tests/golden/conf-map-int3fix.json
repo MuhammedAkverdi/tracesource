@@ -1,0 +1,76 @@
+{
+  "package": "conf-map-int3fix",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "HTTP/Refit",
+    "ROUTE",
+    "DATA/EF/Dapper",
+    "RAZOR/UI"
+  ],
+  "fixtureHash": "ff62dd71a0c9085a63d24a4659b8c06698ff4df6257621ffa3448faccb473004",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "G-009",
+      "input": {
+        "page": "/musteri",
+        "selector": "#vc-musteri-ozet-link",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.94,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.965,
+          "symbol": "a #vc-musteri-ozet-link",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "VIEW_COMPONENT",
+          "confidence": 0.94,
+          "symbol": "MusteriOzetViewComponent.InvokeAsync(int musteriId)",
+          "reasons": [
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX",
+            "VIEW_COMPONENT_INVOKE_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /Musteri/Detay/{id}",
+          "route": "/Musteri/Detay/{id}",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "RAZOR_ROUTE_TEMPLATE_UNIQUE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "MusteriController.Detay(int id)",
+          "route": "/Musteri/Detay/{id}",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    }
+  ]
+}

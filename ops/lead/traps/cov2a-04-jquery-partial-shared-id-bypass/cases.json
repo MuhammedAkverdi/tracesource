@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2a_04_jquery_partial_id",
+    "page": "/Dock/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

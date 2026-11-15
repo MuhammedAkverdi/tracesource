@@ -1,0 +1,15 @@
+{
+  "trapId": "cov2a-04-jquery-partial-shared-id-bypass",
+  "description": "Shared cross-view jQuery ID selector across partial views must not produce high confidence UI link or chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

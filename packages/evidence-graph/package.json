@@ -1,0 +1,53 @@
+{
+  "name": "@trace/evidence-graph",
+  "version": "1.0.0",
+  "description": "Deterministik kanit grafigi semalari, kanonik kimlik, GraphAssembler, PromotionPolicy v1, EffectClosure, PromotionEngine v1, LegacyFactAdapter ve LegacyProjector (RFC-001 M3-02..M3-05)",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./index.js": "./index.js",
+    "./schema": "./schema.js",
+    "./schema.js": "./schema.js",
+    "./identity": "./identity.js",
+    "./identity.js": "./identity.js",
+    "./canonical-json": "./canonical-json.js",
+    "./canonical-json.js": "./canonical-json.js",
+    "./assembler": "./assembler.js",
+    "./assembler.js": "./assembler.js",
+    "./policy": "./policy.js",
+    "./policy.js": "./policy.js",
+    "./closure": "./closure.js",
+    "./closure.js": "./closure.js",
+    "./promotion": "./promotion.js",
+    "./promotion.js": "./promotion.js",
+    "./legacy-adapter": "./legacy-adapter.js",
+    "./legacy-adapter.js": "./legacy-adapter.js",
+    "./legacy-projector": "./legacy-projector.js",
+    "./legacy-projector.js": "./legacy-projector.js",
+    "./shadow-safety": "./shadow-safety.js",
+    "./shadow-safety.js": "./shadow-safety.js"
+  },
+  "files": [
+    "README.md",
+    "index.js",
+    "schema.js",
+    "identity.js",
+    "canonical-json.js",
+    "assembler.js",
+    "policy.js",
+    "closure.js",
+    "promotion.js",
+    "legacy-adapter.js",
+    "legacy-projector.js",
+    "shadow-safety.js",
+    "providers"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=900000 ../../tests/m3-02-graph-schema.test.mjs ../../tests/m3-03-promotion.test.mjs ../../tests/m3-04-closure.test.mjs ../../tests/m3-05-projector.test.mjs ../../tests/m3-05b-projector-fix.test.mjs ../../tests/m3-05b-shadow-safety.test.mjs ../../tests/m3-06-di-provider.test.mjs ../../tests/m3-06-shadow.test.mjs"
+  },
+  "license": "ISC"
+}

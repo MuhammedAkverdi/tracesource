@@ -1,0 +1,183 @@
+{
+  "schema": "trace-g8-offline-vendor-v1",
+  "packages": [
+    {
+      "name": "parse5",
+      "version": "7.2.1",
+      "license": "MIT",
+      "approvedIntegrity": "sha512-BuBYQYlv1ckiPdQi/ohiivi9Sagc9JG+Ozs0r7b/0iK3sKmrb0b9FdWdBbOdx6hBCM/F9Ir82ofnBhtZOjCRPQ=="
+    },
+    {
+      "name": "entities",
+      "version": "4.5.0",
+      "license": "BSD-2-Clause",
+      "approvedIntegrity": "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw=="
+    }
+  ],
+  "origin": "LEADER_PROVIDED_LOCAL_DISTRIBUTION",
+  "tarballIntegrityVerified": false,
+  "files": [
+    {
+      "path": "entities-4.5.0/lib/esm/decode_codepoint.js",
+      "sha256": "9da79851b2a0213ba13ba8a393a730f9f9779d111baf6d6f6f335a8fb091537e",
+      "sourceSha256": "9da79851b2a0213ba13ba8a393a730f9f9779d111baf6d6f6f335a8fb091537e",
+      "modified": false
+    },
+    {
+      "path": "entities-4.5.0/lib/esm/decode.js",
+      "sha256": "cf3b65f4843c7dde17e938492454a95c6c24cff25cb6e9355ba915f37de1ca1f",
+      "sourceSha256": "cf3b65f4843c7dde17e938492454a95c6c24cff25cb6e9355ba915f37de1ca1f",
+      "modified": false
+    },
+    {
+      "path": "entities-4.5.0/lib/esm/encode.js",
+      "sha256": "c79e3ffa191a5fba999eaafc975d9888a073f38562ee036dd55a856b01510823",
+      "sourceSha256": "c79e3ffa191a5fba999eaafc975d9888a073f38562ee036dd55a856b01510823",
+      "modified": false
+    },
+    {
+      "path": "entities-4.5.0/lib/esm/escape.js",
+      "sha256": "cff4eb409e374c49311df5868a8957e9216955ec5207be1951deee2a54c8abf0",
+      "sourceSha256": "cff4eb409e374c49311df5868a8957e9216955ec5207be1951deee2a54c8abf0",
+      "modified": false
+    },
+    {
+      "path": "entities-4.5.0/lib/esm/generated/decode-data-html.js",
+      "sha256": "d7d493875740395ad71eaee1457a4e0d53feb5d82eaae98a8640e57754fcb2ac",
+      "sourceSha256": "d7d493875740395ad71eaee1457a4e0d53feb5d82eaae98a8640e57754fcb2ac",
+      "modified": false
+    },
+    {
+      "path": "entities-4.5.0/lib/esm/generated/decode-data-xml.js",
+      "sha256": "c016ab8ce42a686bfe2267c25120ac3440a4db292cc91399ffa91831e995adbe",
+      "sourceSha256": "c016ab8ce42a686bfe2267c25120ac3440a4db292cc91399ffa91831e995adbe",
+      "modified": false
+    },
+    {
+      "path": "entities-4.5.0/lib/esm/generated/encode-html.js",
+      "sha256": "45150e9a9796346d068dafeee1be8a26eb338456b662da5f3a4dd906816e3112",
+      "sourceSha256": "45150e9a9796346d068dafeee1be8a26eb338456b662da5f3a4dd906816e3112",
+      "modified": false
+    },
+    {
+      "path": "entities-4.5.0/lib/esm/index.js",
+      "sha256": "5b66e3763067098506cc3c12ff2c94d5d815691285bf8e4b902f77d612724b61",
+      "sourceSha256": "5b66e3763067098506cc3c12ff2c94d5d815691285bf8e4b902f77d612724b61",
+      "modified": false
+    },
+    {
+      "path": "entities-4.5.0/LICENSE",
+      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+      "sourceSha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+      "modified": false
+    },
+    {
+      "path": "entities-4.5.0/package.json",
+      "sha256": "f6d2be8963a6b1d11fd2229c519c548f469be28bfcca26d0648dde21f4d28b1f",
+      "sourceSha256": "c92f657f679669a91bc32cd98f0b4812b3f4a9c6f3b3af3022a70cb25b7efc7c",
+      "modified": true
+    },
+    {
+      "path": "parse5-7.2.1/dist/common/doctype.js",
+      "sha256": "855d8cd764782cdc73003a9847d03ed261c5158f6a6901e563ccd4d3b92c8b16",
+      "sourceSha256": "855d8cd764782cdc73003a9847d03ed261c5158f6a6901e563ccd4d3b92c8b16",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/common/error-codes.js",
+      "sha256": "b38ae5ac4f2a31ce2e1cfeca35cf7b89cc66736cd5be068cc433a3ccaca78be2",
+      "sourceSha256": "b38ae5ac4f2a31ce2e1cfeca35cf7b89cc66736cd5be068cc433a3ccaca78be2",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/common/foreign-content.js",
+      "sha256": "129a84a9d04b6050b6896de45a70e1ee468434e19bdd6486e3aef3405d137cac",
+      "sourceSha256": "129a84a9d04b6050b6896de45a70e1ee468434e19bdd6486e3aef3405d137cac",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/common/html.js",
+      "sha256": "e6cf93f387be70ddcd4f2bec67fbeb53161094f6306d834de461ec888a9dab76",
+      "sourceSha256": "e6cf93f387be70ddcd4f2bec67fbeb53161094f6306d834de461ec888a9dab76",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/common/token.js",
+      "sha256": "52dac9efba3a637771818d633a5cf1df30c7913d05ff23235150c88319ea035a",
+      "sourceSha256": "52dac9efba3a637771818d633a5cf1df30c7913d05ff23235150c88319ea035a",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/common/unicode.js",
+      "sha256": "69a0a52be895d2bcf88850beead4a098c5305c0b5669d1e8a0fe26f621ea25c6",
+      "sourceSha256": "69a0a52be895d2bcf88850beead4a098c5305c0b5669d1e8a0fe26f621ea25c6",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/index.js",
+      "sha256": "b825162aced2e79be8d68d45efb1f89ec34ed4189467195a071a0d7b694a19d4",
+      "sourceSha256": "b825162aced2e79be8d68d45efb1f89ec34ed4189467195a071a0d7b694a19d4",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/parser/formatting-element-list.js",
+      "sha256": "b57aa26bc6340bfdb55b405e02f11173c3faf2627b0016a08e6cb3c9dc3c189e",
+      "sourceSha256": "b57aa26bc6340bfdb55b405e02f11173c3faf2627b0016a08e6cb3c9dc3c189e",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/parser/index.js",
+      "sha256": "fc06bc41b3f69dbee4894fe61c7b524000889350f4b8019cacf30d54ddeb7805",
+      "sourceSha256": "fc06bc41b3f69dbee4894fe61c7b524000889350f4b8019cacf30d54ddeb7805",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/parser/open-element-stack.js",
+      "sha256": "f5b299089fca3616279b779b639b46ca833fea22d846f4563de7cff7fdad665e",
+      "sourceSha256": "f5b299089fca3616279b779b639b46ca833fea22d846f4563de7cff7fdad665e",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/serializer/index.js",
+      "sha256": "b7cf2f8aa89641639ae6a7f54f0d638f1e66d0a1c15f619e15529ef78e253be2",
+      "sourceSha256": "37e2464a7564bada61a351e1f1f4a5d4d40f5f1eb7c0c9e8ad869d8536bca1b6",
+      "modified": true
+    },
+    {
+      "path": "parse5-7.2.1/dist/tokenizer/index.js",
+      "sha256": "a2a87a3c449fadd7d96add997db05f6430c1614d88cb72ee42e33dfa4006849f",
+      "sourceSha256": "987e90ac999435aabb42dc1324e9589bbc0ecfdf4efbe8ee8eb2fdb324d29d06",
+      "modified": true
+    },
+    {
+      "path": "parse5-7.2.1/dist/tokenizer/preprocessor.js",
+      "sha256": "12199175a31eb461dcecefa10ce2536c69ab92cdd2a1f67da3ea20b214599ac1",
+      "sourceSha256": "12199175a31eb461dcecefa10ce2536c69ab92cdd2a1f67da3ea20b214599ac1",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/tree-adapters/default.js",
+      "sha256": "14b6408b0abb1c041e645644f977db34da280239be8a59a2eb3c9e282e89b7c4",
+      "sourceSha256": "14b6408b0abb1c041e645644f977db34da280239be8a59a2eb3c9e282e89b7c4",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/dist/tree-adapters/interface.js",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "sourceSha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/LICENSE",
+      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
+      "sourceSha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
+      "modified": false
+    },
+    {
+      "path": "parse5-7.2.1/package.json",
+      "sha256": "829aaff0763fd646f3e0ea552eade9874e2f9ee6a7764dafa0f9d1b2a526762c",
+      "sourceSha256": "b44cccf4b2cf4b4d07a2464b3021aa284f9b3d2222f9ef0503dc66b4f8f4f197",
+      "modified": true
+    }
+  ]
+}

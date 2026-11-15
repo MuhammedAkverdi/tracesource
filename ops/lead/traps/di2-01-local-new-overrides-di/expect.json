@@ -1,0 +1,15 @@
+{
+  "trapId": "di2-01-local-new-overrides-di",
+  "description": "Local instantiation of interface must not be overridden by DI registration producing chainConfidence >= 0.90 for DI service",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "DatabaseStoreService.Read"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

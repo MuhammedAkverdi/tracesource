@@ -1,0 +1,159 @@
+{
+  "package": "conf-map-cov66b",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE"
+  ],
+  "fixtureHash": "de6170acc2e263610d54e26d96a3570389c449b05c28647f6c423971a9c9bbec",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov66b-context",
+      "input": {
+        "page": "/api/test/1",
+        "selector": "GET /api/test/{id}",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.94,
+          "symbol": "GET /api/test/{id:int}",
+          "route": "/api/test/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_INPUT"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.65,
+          "symbol": "MapGet lambda",
+          "route": "/api/test/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "MINIMAL_API_BINDING_UNVERIFIED",
+            "MINIMAL_API_LAMBDA_SOURCE",
+            "ROSLYN_SEMANTIC_MODEL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov66b-rd",
+      "input": {
+        "page": "/api/rd/1",
+        "selector": "GET /api/rd/{id}",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.88,
+          "symbol": "GET /api/rd/{id:int}",
+          "route": "/api/rd/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_INPUT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.65,
+          "symbol": "MapGet(handler)",
+          "route": "/api/rd/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "MINIMAL_API_BINDING_UNVERIFIED",
+            "MINIMAL_API_LAMBDA_SOURCE",
+            "ROSLYN_SEMANTIC_MODEL",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "MINIMAL_HANDLER_CONTINUATION_UNRESOLVED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov66b-mg",
+      "input": {
+        "page": "/api/mg/1",
+        "selector": "GET /api/mg/{id}",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.94,
+          "symbol": "GET /api/mg/{id:int}",
+          "route": "/api/mg/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_INPUT"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.65,
+          "symbol": "Handlers.Get(HttpContext context)",
+          "route": "/api/mg/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "MINIMAL_API_BINDING_UNVERIFIED",
+            "ROSLYN_SEMANTIC_MODEL",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov66b-direct",
+      "input": {
+        "page": "/api/direct",
+        "selector": "GET /api/direct",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.94,
+          "symbol": "GET /api/direct",
+          "route": "/api/direct",
+          "reasons": [
+            "HTTP_ENTRY_INPUT"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.94,
+          "symbol": "MapGet(handler)",
+          "route": "/api/direct",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "MINIMAL_API_LAMBDA_SOURCE",
+            "ROSLYN_SEMANTIC_MODEL"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "MINIMAL_HANDLER_CONTINUATION_UNRESOLVED"
+          ]
+        }
+      ]
+    }
+  ]
+}

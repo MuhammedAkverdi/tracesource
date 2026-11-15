@@ -1,0 +1,19 @@
+<h1>Kart sikayet operasyonu</h1>
+<button id="help-toggle">Yardım</button>
+<button id="density-toggle">Görünüm</button>
+<section id="help" hidden>İtiraz işlem açıklamaları</section>
+<div id="inceleme-grid">
+  <button id="talep-detail">Detay</button>
+  <button id="talep-active">Aktif sikayetlar</button>
+  <button id="talep-docs">Belgeler</button>
+  <button id="talep-summary">Özet</button>
+  <button id="talep-approve">Onayla</button>
+  <button id="talep-reject">Reddet</button>
+  <button id="talep-register">Kaydet</button>
+  <button id="talep-escalate">Üst inceleme</button>
+</div>
+<form asp-controller="Inceleme" asp-action="Create" asp-route-id="41" method="post">
+  <button id="talep-create" type="submit">İtiraz oluştur</button>
+</form>
+<script src="/_content/Kurum.OrtakUi/vendor/jquery.min.js"></script>
+<script src="/js/inceleme.js"></script>

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_preproc_dead_ctrl",
+    "page": "/home",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

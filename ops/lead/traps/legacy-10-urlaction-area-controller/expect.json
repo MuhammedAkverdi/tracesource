@@ -1,0 +1,34 @@
+{
+  "trapId": "legacy-10-urlaction-area-controller",
+  "description": "@Url.Action with area=\"Management\" must bind to Management Area ReportController, never root ReportController",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "HANDLER"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "ReportController",
+      "file": "Web/Areas/Management/Controllers/ReportController.cs"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "ReportController",
+      "file": "Web/Controllers/ReportController.cs"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

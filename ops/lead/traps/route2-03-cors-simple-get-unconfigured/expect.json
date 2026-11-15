@@ -1,0 +1,15 @@
+{
+  "trapId": "route2-03-cors-simple-get-unconfigured",
+  "description": "Cross-origin browser simple GET fetch requires CORS headers from target API; unconfigured CORS causes browser to block the response and must not be confirmed with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "StatusController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

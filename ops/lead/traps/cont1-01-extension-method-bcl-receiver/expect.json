@@ -1,0 +1,10 @@
+{
+  "trapId": "cont1-01-extension-method-bcl-receiver",
+  "description": "Application extension method on BCL receiver type (string) must not be silently skipped as platform call with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

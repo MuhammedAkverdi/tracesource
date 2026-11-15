@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8" /><title>NAV positive controls</title></head>
+<body>
+<main id="navPos">
+  <a id="link-get" href="/v127-nav/nav-target">link GET</a>
+  <a id="diag-hash" href="#diag">diag</a>
+  <!-- GET with no named control: the served request URL carries no query. -->
+  <form id="form-get" method="get" action="/v127-nav/nav-target">
+    <input id="form-get-text" type="text" value="x" />
+    <button id="form-get-submit" type="submit">Get</button>
+  </form>
+  <form id="form-post" method="post" action="/v127-nav/nav-target">
+    <input id="form-post-text" type="text" name="q" value="y" />
+    <button id="form-post-submit" type="submit" name="LoginButton" value="SignIn">Post</button>
+  </form>
+  <form id="form-enter" method="post" action="/v127-nav/nav-target">
+    <input id="form-enter-text" type="text" name="q" value="z" />
+    <button id="form-enter-submit" type="submit">Enter</button>
+  </form>
+  <form id="form-action" method="post" action="/v127-nav/nav-target">
+    <button id="form-action-submit" type="submit" name="Ov" value="1"
+      formaction="/v127-nav/nav-override" formmethod="post">Override</button>
+  </form>
+</main>
+<script src="nav.js"></script>
+</body>
+</html>

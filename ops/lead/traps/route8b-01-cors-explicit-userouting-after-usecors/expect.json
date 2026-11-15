@@ -1,0 +1,15 @@
+{
+  "trapId": "route8b-01-cors-explicit-userouting-after-usecors",
+  "description": "Calling app.UseCors() explicitly before app.UseRouting() executes CorsMiddleware before endpoint routing has run; HttpContext.GetEndpoint() returns null so action-level [EnableCors(\"Custom\")] metadata cannot be read and preflight fails closed with low confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "DataController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,19 @@
+{
+  "trapId": "cov2b-03-unresolved-model-local-alias-conditional-bypass",
+  "description": "Conditional render guarded by aliased unresolved model property must not produce high confidence chain without positive proof",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    },
+    {
+      "kind": "ACTION",
+      "confidence": 0.94
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

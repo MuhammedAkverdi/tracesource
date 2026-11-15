@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_01_adonet_dynamic_sql",
+    "page": "/audit",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

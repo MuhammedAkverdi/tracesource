@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b11_02_id_synth",
+    "page": "/Admin/Users/Index",
+    "selector": "#lnkDetail",
+    "interaction": "click"
+  }
+]

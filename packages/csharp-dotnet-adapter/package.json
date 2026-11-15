@@ -1,0 +1,48 @@
+{
+  "name": "@trace/csharp-dotnet-adapter",
+  "version": "1.0.0",
+  "description": "Production C# and .NET language adapter and semantic verifier for TRACE",
+  "main": "./src/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "README.md",
+    "src/index.js",
+    "src/descriptors.js",
+    "src/compiler.js",
+    "src/compiler-options.js",
+    "src/compiler-references.js",
+    "src/analyzer-metadata.js",
+    "src/worker.js",
+    "src/adapter.js",
+    "src/verifier.js",
+    "src/errors.js",
+    "src/package-closure.js",
+    "src/compile-membership.js",
+    "src/source-decoding.js",
+    "src/global-usings.js",
+    "src/nuget-semantics.js",
+    "src/nuget-assets.js",
+    "src/semantic-closure.js",
+    "src/project-model.js",
+    "src/dotnet-sdk-backend.js",
+    "engine/TraceCSharpEngine.cs",
+    "engine/AnalyzerMetadata.cs",
+    "engine/SdkRegexGeneration.cs"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test ../../tests/csharp-dotnet-adapter/"
+  },
+  "dependencies": {
+    "@trace/language-adapter-sdk": "1.0.0",
+    "evidence-model": "1.0.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

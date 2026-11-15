@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Parity</title>
+</head>
+<body>
+    <div id="parityFirst"><span class="parity-cell">x</span></div>
+    <svg id="paritySvg" width="4" height="4" onload="(window.__a3Log = window.__a3Log || []).push('svg-onload:' + document.querySelectorAll('*').length)"></svg>
+    <script>
+// V12.7-A3 parity fixture: the first page script creates its own MutationObserver,
+// mixes mutations with promise/queueMicrotask/timer work and reads the tree. The
+// log must be identical with and without TRACE's document-start observer.
+(() => {
+  const log = window.__a3Log = window.__a3Log || [];
+  const observer = new MutationObserver(records => log.push('mo:' + records.map(record => record.type + ':' + record.addedNodes.length).join(',')));
+  observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+  Promise.resolve().then(() => log.push('p1'));
+  document.body.setAttribute('data-parity', '1');
+  queueMicrotask(() => log.push('q1'));
+  document.getElementById('parityFirst').appendChild(document.createElement('i'));
+  Promise.resolve().then(() => log.push('p2'));
+  setTimeout(() => log.push('t1:' + document.querySelectorAll('*').length), 0);
+  log.push('sync:' + document.querySelectorAll('*').length);
+})();
+    </script>
+    <div id="paritySecond"><span class="parity-cell">y</span></div>
+    <script>
+(window.__a3Log = window.__a3Log || []).push('second:' + document.querySelectorAll('*').length);
+Promise.resolve().then(() => window.__a3Log.push('p3'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2d_01_vc_standard_lib",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

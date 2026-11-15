@@ -1,0 +1,16 @@
+{
+  "trapId": "route8-01-cors-missing-userouting-named-policy",
+  "description": "In ASP.NET Core minimal hosting (WebApplication.CreateBuilder), the framework automatically registers destination.UseRouting() before custom middleware when endpoints exist; app.UseCors() sees endpoint metadata, so [EnableCors(\"Custom\")] applies and DataController.PostData is reached.",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    { "kind": "UI" },
+    { "kind": "HANDLER" },
+    { "kind": "ACTION" },
+    { "kind": "ENDPOINT" },
+    { "kind": "API_ACTION", "symbol": "DataController" }
+  ],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,38 @@
+{
+  "trapId": "legacy-03-storedproc-no-body",
+  "description": "StoredProcedure without SQL body in repository must not fabricate internal TABLE mappings; SP execution allowed as terminal target",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "HANDLER"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION"
+    },
+    {
+      "kind": "SERVICE"
+    },
+    {
+      "kind": "TABLE",
+      "symbol": "sp_RecalculateMonthlyInterest"
+    }
+  ],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "RecalculateMonthlyInterest",
+    "MonthlyInterest",
+    "Interest",
+    "Accounts"
+  ],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Hesap</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header id="layoutHeader">
+        <nav class="layout-nav">
+            <a id="layoutHome" href="/">Home</a>
+        </nav>
+    </header>
+    <main id="layoutMain" role="main">
+<section id="accountDetail" class="account-detail">
+    <div class="account-actions">
+        <a class="history-action">
+            <strong>History</strong>
+        </a>
+        <button id="saveButton" type="button">Save</button>
+        <div class="nested-outer"><span class="nested-inner"><em class="nested-target">Nested</em></span></div>
+    </div>
+<div class="summary-box">
+    <span class="summary-label">Summary</span>
+<p class="summary-inner"><span class="summary-inner-target">Inner</span></p>
+</div>
+    <div class="chips">
+<span class="chip-target">Chip</span>
+<span class="chip-target">Chip</span>
+    </div>
+    <ul id="txList">
+            <li class="tx-row"><a class="tx-open" data-kind="tx">Open</a></li>
+            <li class="tx-row"><a class="tx-open" data-kind="tx">Open</a></li>
+            <li class="tx-row"><a class="tx-open" data-kind="tx">Open</a></li>
+    </ul>
+        <button class="approve-action" type="button">Approve</button>
+        <button class="branch-action" type="button">Continue</button>
+    <div class="twins">
+<button class="twin-action" type="button">Twin</button>
+<button class="twin-action" type="button">Twin</button>
+    </div>
+    <button id="duplicateId" type="button">Copy</button>
+    <button id="duplicateId" type="button">Copy</button>
+    <a id="dynamicClassLink" class="accent">Styled</a>
+    <a id="TR330006100519786457841326" class="dynamic-id-link">Dynamic</a>
+    <table id="txTable"><tr><td><button class="cell-action" type="button">Cell</button></td></tr></table>
+    <form id="saveForm" method="post"><button class="form-submit" type="submit">Submit</button><input name="__RequestVerificationToken" type="hidden" value="CfDJ8-fixture-antiforgery-value" /></form>
+    <a class="helper-link" href="/Account/History">Helper</a>
+    <button type="button" class="text-only">History</button>
+    <template id="chipTemplate"><span class="template-chip">Template</span></template>
+    <button type="button">History</button>
+</section>
+    </main>
+    <footer id="layoutFooter"><span class="layout-footer-note">TRACE</span></footer>
+    <script src="/js/jquery-3.7.1.min.js"></script>
+    <script src="/js/account-detail.js"></script>
+</body>
+</html>

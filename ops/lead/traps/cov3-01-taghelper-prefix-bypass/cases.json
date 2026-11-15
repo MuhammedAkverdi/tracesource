@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov3_01_th_prefix",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

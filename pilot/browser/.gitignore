@@ -1,0 +1,4 @@
+# Local self-contained publish output; sources and fixture resources stay tracked.
+/*.exe
+/*.dll
+/runtimes/

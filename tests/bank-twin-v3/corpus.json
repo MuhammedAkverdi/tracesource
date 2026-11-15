@@ -1,0 +1,793 @@
+{
+  "meta": {
+    "name": "bank-twin-v3-corpus",
+    "version": 3,
+    "description": "BankTwin v3 sentetik banka uygulaması için 40 etkileşim vakası. Gerçek banka profiline uygun (D-039 ve Refit / EF Core eki). TEST ALTYAPISI.",
+    "appRoot": "tests/bank-twin-v3",
+    "webBaseUrl": "http://127.0.0.1:5199",
+    "apiBaseUrl": "http://127.0.0.1:5188",
+    "groundTruthMethod": "Beklenen zincirler EL ile kaynak koda bakılarak yazıldı (ground truth). TRACE çıktısı kullanılmadı.",
+    "chainDepthSemantics": "chainDepth = expectedChain dizisindeki halka sayısı. YEREL_UI vakalarında backend HTTP yoktur. Backend zinciri: WebController -> Refit -> ApiController -> Service -> Repository -> DbSet -> EntityTypeConfiguration -> Table.",
+    "routeStyles": {
+      "conventional": 0,
+      "attribute": "Tüm controller'lar attribute route kullanır (Dashboard, Accounts, Transactions, Transfers, Cards). Konvansiyonel route yoktur."
+    },
+    "categoryCounts": {
+      "local-ui": 15,
+      "navigation": 15,
+      "other": 10
+    }
+  },
+  "cases": [
+    {
+      "id": "BT2-001",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#tab-overview",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Dashboard/Index.cshtml:12 | button#tab-overview.tab-btn",
+        "Handler | wwwroot/js/bank-app.js:6 | $(document).on('click', '.tab-btn', ...)",
+        "Action | wwwroot/js/bank-app.js:10 | Sekme değişimi: #panel-overview gösterimi"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-002",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#tab-accounts",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Dashboard/Index.cshtml:13 | button#tab-accounts.tab-btn",
+        "Handler | wwwroot/js/bank-app.js:6 | $(document).on('click', '.tab-btn', ...)",
+        "Action | wwwroot/js/bank-app.js:10 | Sekme değişimi: #panel-accounts gösterimi"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-003",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#tab-cards",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Dashboard/Index.cshtml:14 | button#tab-cards.tab-btn",
+        "Handler | wwwroot/js/bank-app.js:6 | $(document).on('click', '.tab-btn', ...)",
+        "Action | wwwroot/js/bank-app.js:10 | Sekme değişimi: #panel-cards gösterimi"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-004",
+      "page": "/accounts",
+      "pageName": "Hesap Listesi",
+      "selector": "#btn-toggle-details-accordion",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Shared/_AccountFilterBar.cshtml:20 | button#btn-toggle-details-accordion",
+        "Handler | wwwroot/js/bank-app.js:15 | $(document).on('click', '#btn-toggle-details-accordion', ...)",
+        "Action | wwwroot/js/bank-app.js:16 | slideToggle('#accounts-accordion-details')"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-005",
+      "page": "/cards",
+      "pageName": "Kart Listesi",
+      "selector": "#btn-toggle-card-security-accordion",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Cards/Index.cshtml:10 | button#btn-toggle-card-security-accordion",
+        "Handler | wwwroot/js/bank-app.js:20 | $(document).on('click', '#btn-toggle-card-security-accordion', ...)",
+        "Action | wwwroot/js/bank-app.js:21 | slideToggle('#card-security-accordion-panel')"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-006",
+      "page": "/accounts/1",
+      "pageName": "Hesap Detayı",
+      "selector": "#tx-filter-input",
+      "interaction": "keyup",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Accounts/Detail.cshtml:46 | input#tx-filter-input",
+        "Handler | wwwroot/js/bank-app.js:25 | $(document).on('keyup', '#tx-filter-input', ...)",
+        "Action | wwwroot/js/bank-app.js:29 | Tablo satır filtreleme"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-007",
+      "page": "/accounts/1",
+      "pageName": "Hesap Detayı",
+      "selector": "#btn-filter-out",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Accounts/Detail.cshtml:49 | button#btn-filter-out",
+        "Handler | wwwroot/js/bank-app.js:34 | $(document).on('click', '.tx-type-filter-btn', ...)",
+        "Action | wwwroot/js/bank-app.js:44 | Giden transfer filtresi: TransferOut satırları"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-008",
+      "page": "/accounts/1",
+      "pageName": "Hesap Detayı",
+      "selector": "#btn-filter-in",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Accounts/Detail.cshtml:50 | button#btn-filter-in",
+        "Handler | wwwroot/js/bank-app.js:34 | $(document).on('click', '.tx-type-filter-btn', ...)",
+        "Action | wwwroot/js/bank-app.js:44 | Gelen transfer filtresi: TransferIn satırları"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-009",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#btn-open-help-modal",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Shared/_QuickActions.cshtml:11 | button#btn-open-help-modal",
+        "Handler | wwwroot/js/bank-app.js:50 | $(document).on('click', '#btn-open-help-modal', ...)",
+        "Action | wwwroot/js/bank-app.js:51 | Modal açma: #help-support-modal flex gösterimi"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-010",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#btn-close-help-modal",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Dashboard/Index.cshtml:107 | button#btn-close-help-modal.modal-close-btn",
+        "Handler | wwwroot/js/bank-app.js:55 | $(document).on('click', '.modal-close-btn', ...)",
+        "Action | wwwroot/js/bank-app.js:56 | Modal kapatma: #help-support-modal gizleme"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-011",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#alert-box-1 .alert-dismiss-btn",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Bank.Core/Views/Shared/Components/NotificationAlerts/Default.cshtml:6 | button.alert-dismiss-btn",
+        "Handler | wwwroot/js/bank-app.js:60 | $(document).on('click', '.alert-dismiss-btn', ...)",
+        "Action | wwwroot/js/bank-app.js:61 | Bildirim kapatma: #alert-box-1 slideUp"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-012",
+      "page": "/transfers",
+      "pageName": "Para Transferi",
+      "selector": "#btn-quick-amount-100",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Transfers/Index.cshtml:54 | button#btn-quick-amount-100.quick-amount-btn",
+        "Handler | wwwroot/js/bank-app.js:65 | $(document).on('click', '.quick-amount-btn', ...)",
+        "Action | wwwroot/js/bank-app.js:67 | Tutar alanına 100 yazma (#input-transfer-amount)"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-013",
+      "page": "/accounts",
+      "pageName": "Hesap Listesi",
+      "selector": "#btn-copy-iban-1",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Accounts/Index.cshtml:41 | button#btn-copy-iban-1.btn-copy-iban",
+        "Handler | wwwroot/js/bank-app.js:71 | $(document).on('click', '.btn-copy-iban', ...)",
+        "Action | wwwroot/js/bank-app.js:75 | Pano kopyalama ve Kopyalandı geri bildirimi"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-014",
+      "page": "/transfers",
+      "pageName": "Para Transferi",
+      "selector": "#btn-open-transfer-confirm-modal",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Transfers/Index.cshtml:64 | button#btn-open-transfer-confirm-modal",
+        "Handler | wwwroot/js/bank-app.js:84 | $(document).on('click', '#btn-open-transfer-confirm-modal', ...)",
+        "Action | wwwroot/js/bank-app.js:97 | Transfer onay modalı açma (#transfer-confirm-modal)"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-015",
+      "page": "/accounts/1",
+      "pageName": "Hesap Detayı",
+      "selector": "#btn-export-statement",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Accounts/Detail.cshtml:39 | button#btn-export-statement",
+        "Handler | wwwroot/js/bank-app.js:101 | $(document).on('click', '#btn-export-statement', ...)",
+        "Action | wwwroot/js/bank-app.js:102 | Sentetik indirme alert bildirimi"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-016",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#dash-link-account-1",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /accounts/1",
+      "expectedChain": [
+        "UI | Views/Dashboard/Index.cshtml:41 | a#dash-link-account-1 (asp-controller=\"Accounts\" asp-action=\"Detail\" asp-route-id=\"1\")",
+        "HTTP | GET /accounts/1 | Attribute Route [Route(\"accounts\")] + [HttpGet(\"{id:int}\")]",
+        "WebController | Controllers/AccountsController.cs:34 | AccountsController.Detail",
+        "Refit | Services/IBankApi.cs:31 | IBankApi.GetAccountByIdAsync (GET /api/accounts/{id})",
+        "ApiController | Controllers/AccountsApiController.cs:31 | AccountsApiController.GetById (BaseApiController)",
+        "Service | Services/Services.cs:23 | AccountService.GetAccountByIdAsync",
+        "Repository | Repositories/Repositories.cs:28 | AccountRepository.GetByIdAsync",
+        "DbSet | Data/BankDbContext.cs:11 | BankDbContext.Accounts (DbSet<Account>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:42 | AccountConfiguration.Configure (ToTable: Accounts)",
+        "Table | Data/BankDbContext.cs:44 | Accounts"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-017",
+      "page": "/accounts",
+      "pageName": "Hesap Listesi",
+      "selector": "#link-account-detail-1",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /accounts/1",
+      "expectedChain": [
+        "UI | Views/Accounts/Index.cshtml:47 | a#link-account-detail-1 (asp-controller=\"Accounts\" asp-action=\"Detail\" asp-route-id=\"1\")",
+        "HTTP | GET /accounts/1 | Attribute Route [Route(\"accounts\")] + [HttpGet(\"{id:int}\")]",
+        "WebController | Controllers/AccountsController.cs:34 | AccountsController.Detail",
+        "Refit | Services/IBankApi.cs:31 | IBankApi.GetAccountByIdAsync (GET /api/accounts/{id})",
+        "ApiController | Controllers/AccountsApiController.cs:31 | AccountsApiController.GetById (BaseApiController)",
+        "Service | Services/Services.cs:23 | AccountService.GetAccountByIdAsync",
+        "Repository | Repositories/Repositories.cs:28 | AccountRepository.GetByIdAsync",
+        "DbSet | Data/BankDbContext.cs:11 | BankDbContext.Accounts (DbSet<Account>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:42 | AccountConfiguration.Configure (ToTable: Accounts)",
+        "Table | Data/BankDbContext.cs:44 | Accounts"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-018",
+      "page": "/accounts",
+      "pageName": "Hesap Listesi",
+      "selector": "#link-account-detail-2",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /accounts/2",
+      "expectedChain": [
+        "UI | Views/Accounts/Index.cshtml:47 | a#link-account-detail-2 (asp-controller=\"Accounts\" asp-action=\"Detail\" asp-route-id=\"2\")",
+        "HTTP | GET /accounts/2 | Attribute Route [Route(\"accounts\")] + [HttpGet(\"{id:int}\")]",
+        "WebController | Controllers/AccountsController.cs:34 | AccountsController.Detail",
+        "Refit | Services/IBankApi.cs:31 | IBankApi.GetAccountByIdAsync (GET /api/accounts/{id})",
+        "ApiController | Controllers/AccountsApiController.cs:31 | AccountsApiController.GetById (BaseApiController)",
+        "Service | Services/Services.cs:23 | AccountService.GetAccountByIdAsync",
+        "Repository | Repositories/Repositories.cs:28 | AccountRepository.GetByIdAsync",
+        "DbSet | Data/BankDbContext.cs:11 | BankDbContext.Accounts (DbSet<Account>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:42 | AccountConfiguration.Configure (ToTable: Accounts)",
+        "Table | Data/BankDbContext.cs:44 | Accounts"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-019",
+      "page": "/accounts",
+      "pageName": "Hesap Listesi",
+      "selector": "#link-account-settings-1",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /accounts/1/settings",
+      "expectedChain": [
+        "UI | Views/Accounts/Index.cshtml:48 | a#link-account-settings-1 (asp-controller=\"Accounts\" asp-action=\"Settings\" asp-route-id=\"1\")",
+        "HTTP | GET /accounts/1/settings | Attribute Route [Route(\"accounts\")] + [HttpGet(\"{id:int}/settings\")]",
+        "WebController | Controllers/AccountsController.cs:49 | AccountsController.Settings",
+        "Refit | Services/IBankApi.cs:31 | IBankApi.GetAccountByIdAsync (GET /api/accounts/{id})",
+        "ApiController | Controllers/AccountsApiController.cs:31 | AccountsApiController.GetById (BaseApiController)",
+        "Service | Services/Services.cs:23 | AccountService.GetAccountByIdAsync",
+        "Repository | Repositories/Repositories.cs:28 | AccountRepository.GetByIdAsync",
+        "DbSet | Data/BankDbContext.cs:11 | BankDbContext.Accounts (DbSet<Account>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:42 | AccountConfiguration.Configure (ToTable: Accounts)",
+        "Table | Data/BankDbContext.cs:44 | Accounts"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-020",
+      "page": "/accounts/1/settings",
+      "pageName": "Hesap Ayarları",
+      "selector": "#form-account-settings button[type=\"submit\"]",
+      "interaction": "click",
+      "category": "form-post",
+      "expectedEndpoint": "POST /accounts/1/settings",
+      "expectedChain": [
+        "UI | Views/Accounts/Settings.cshtml:14 | form#form-account-settings (asp-action=\"Settings\" asp-route-id=\"1\")",
+        "HTTP | POST /accounts/1/settings | Attribute Route [Route(\"accounts\")] + [HttpPost(\"{id:int}/settings\")]",
+        "WebController | Controllers/AccountsController.cs:64 | AccountsController.Settings",
+        "Refit | Services/IBankApi.cs:34 | IBankApi.UpdateAccountStatusAsync (POST /api/accounts/{id}/status)",
+        "ApiController | Controllers/AccountsApiController.cs:40 | AccountsApiController.UpdateStatus (BaseApiController)",
+        "Service | Services/Services.cs:24 | AccountService.UpdateAccountStatusAsync",
+        "Repository | Repositories/Repositories.cs:33 | AccountRepository.UpdateStatusAsync",
+        "DbSet | Data/BankDbContext.cs:11 | BankDbContext.Accounts (DbSet<Account>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:42 | AccountConfiguration.Configure (ToTable: Accounts)",
+        "Table | Data/BankDbContext.cs:44 | Accounts"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-021",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#dash-link-card-1",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /cards/1",
+      "expectedChain": [
+        "UI | Views/Dashboard/Index.cshtml:92 | a#dash-link-card-1 (asp-controller=\"Cards\" asp-action=\"Details\" asp-route-id=\"1\")",
+        "HTTP | GET /cards/1 | Attribute Route [Route(\"cards\")] + [HttpGet(\"{id:int}\")]",
+        "WebController | Controllers/CardsController.cs:24 | CardsController.Details",
+        "Refit | Services/IBankApi.cs:49 | IBankApi.GetCardByIdAsync (GET /api/cards/{id})",
+        "ApiController | Controllers/CardsApiController.cs:30 | CardsApiController.GetById (BaseApiController)",
+        "Service | Services/Services.cs:85 | CardService.GetCardByIdAsync",
+        "Repository | Repositories/Repositories.cs:146 | CardRepository.GetByIdAsync",
+        "DbSet | Data/BankDbContext.cs:13 | BankDbContext.Cards (DbSet<Card>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:60 | CardConfiguration.Configure (ToTable: Cards)",
+        "Table | Data/BankDbContext.cs:62 | Cards"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-022",
+      "page": "/cards",
+      "pageName": "Kart Listesi",
+      "selector": "#btn-card-details-1",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /cards/1",
+      "expectedChain": [
+        "UI | Views/Cards/Index.cshtml:45 | a#btn-card-details-1 (asp-controller=\"Cards\" asp-action=\"Details\" asp-route-id=\"1\")",
+        "HTTP | GET /cards/1 | Attribute Route [Route(\"cards\")] + [HttpGet(\"{id:int}\")]",
+        "WebController | Controllers/CardsController.cs:24 | CardsController.Details",
+        "Refit | Services/IBankApi.cs:49 | IBankApi.GetCardByIdAsync (GET /api/cards/{id})",
+        "ApiController | Controllers/CardsApiController.cs:30 | CardsApiController.GetById (BaseApiController)",
+        "Service | Services/Services.cs:85 | CardService.GetCardByIdAsync",
+        "Repository | Repositories/Repositories.cs:146 | CardRepository.GetByIdAsync",
+        "DbSet | Data/BankDbContext.cs:13 | BankDbContext.Cards (DbSet<Card>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:60 | CardConfiguration.Configure (ToTable: Cards)",
+        "Table | Data/BankDbContext.cs:62 | Cards"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-023",
+      "page": "/cards",
+      "pageName": "Kart Listesi",
+      "selector": "#btn-card-details-2",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /cards/2",
+      "expectedChain": [
+        "UI | Views/Cards/Index.cshtml:45 | a#btn-card-details-2 (asp-controller=\"Cards\" asp-action=\"Details\" asp-route-id=\"2\")",
+        "HTTP | GET /cards/2 | Attribute Route [Route(\"cards\")] + [HttpGet(\"{id:int}\")]",
+        "WebController | Controllers/CardsController.cs:24 | CardsController.Details",
+        "Refit | Services/IBankApi.cs:49 | IBankApi.GetCardByIdAsync (GET /api/cards/{id})",
+        "ApiController | Controllers/CardsApiController.cs:30 | CardsApiController.GetById (BaseApiController)",
+        "Service | Services/Services.cs:85 | CardService.GetCardByIdAsync",
+        "Repository | Repositories/Repositories.cs:146 | CardRepository.GetByIdAsync",
+        "DbSet | Data/BankDbContext.cs:13 | BankDbContext.Cards (DbSet<Card>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:60 | CardConfiguration.Configure (ToTable: Cards)",
+        "Table | Data/BankDbContext.cs:62 | Cards"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-024",
+      "page": "/cards/1",
+      "pageName": "Kart Detayı",
+      "selector": "#form-update-card-limit button[type=\"submit\"]",
+      "interaction": "click",
+      "category": "form-post",
+      "expectedEndpoint": "POST /cards/1/limit",
+      "expectedChain": [
+        "UI | Views/Cards/Details.cshtml:34 | form#form-update-card-limit (asp-controller=\"Cards\" asp-action=\"UpdateLimit\" asp-route-id=\"1\")",
+        "HTTP | POST /cards/1/limit | Attribute Route [Route(\"cards\")] + [HttpPost(\"{id:int}/limit\")]",
+        "WebController | Controllers/CardsController.cs:32 | CardsController.UpdateLimit",
+        "Refit | Services/IBankApi.cs:52 | IBankApi.UpdateCardLimitAsync (PUT /api/cards/{id}/limit)",
+        "ApiController | Controllers/CardsApiController.cs:40 | CardsApiController.UpdateLimit (BaseApiController)",
+        "Service | Services/Services.cs:86 | CardService.UpdateCardLimitAsync",
+        "Repository | Repositories/Repositories.cs:151 | CardRepository.UpdateLimitAsync",
+        "DbSet | Data/BankDbContext.cs:13 | BankDbContext.Cards (DbSet<Card>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:60 | CardConfiguration.Configure (ToTable: Cards)",
+        "Table | Data/BankDbContext.cs:62 | Cards"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-025",
+      "page": "/cards/1",
+      "pageName": "Kart Detayı",
+      "selector": "#form-freeze-card button[type=\"submit\"]",
+      "interaction": "click",
+      "category": "form-post",
+      "expectedEndpoint": "POST /cards/1/freeze",
+      "expectedChain": [
+        "UI | Views/Cards/Details.cshtml:46 | form#form-freeze-card (asp-controller=\"Cards\" asp-action=\"Freeze\" asp-route-id=\"1\")",
+        "HTTP | POST /cards/1/freeze | Attribute Route [Route(\"cards\")] + [HttpPost(\"{id:int}/freeze\")]",
+        "WebController | Controllers/CardsController.cs:39 | CardsController.Freeze",
+        "Refit | Services/IBankApi.cs:55 | IBankApi.ToggleFreezeCardAsync (POST /api/cards/{id}/freeze)",
+        "ApiController | Controllers/CardsApiController.cs:49 | CardsApiController.ToggleFreeze (BaseApiController)",
+        "Service | Services/Services.cs:87 | CardService.ToggleFreezeCardAsync",
+        "Repository | Repositories/Repositories.cs:163 | CardRepository.FreezeCardAsync",
+        "DbSet | Data/BankDbContext.cs:13 | BankDbContext.Cards (DbSet<Card>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:60 | CardConfiguration.Configure (ToTable: Cards)",
+        "Table | Data/BankDbContext.cs:62 | Cards"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-026",
+      "page": "/transfers",
+      "pageName": "Para Transferi",
+      "selector": "#btn-confirm-transfer-submit",
+      "interaction": "click",
+      "category": "form-post",
+      "expectedEndpoint": "POST /transfers/create",
+      "expectedChain": [
+        "UI | Views/Transfers/Index.cshtml:25 | form#form-main-transfer (asp-controller=\"Transfers\" asp-action=\"Create\")",
+        "HTTP | POST /transfers/create | Attribute Route [Route(\"transfers\")] + [HttpPost(\"create\")]",
+        "WebController | Controllers/TransfersController.cs:51 | TransfersController.Create",
+        "Refit | Services/IBankApi.cs:61 | IBankApi.CreateTransferAsync (POST /api/transfers)",
+        "ApiController | Controllers/TransfersApiController.cs:30 | TransfersApiController.ExecuteTransfer (BaseApiController)",
+        "Service | Services/Services.cs:108 | TransferService.ProcessTransferAsync",
+        "Repository | Repositories/Repositories.cs:199 | TransferRepository.ExecuteTransferAsync",
+        "DbSet | Data/BankDbContext.cs:14 | BankDbContext.TransferTemplates (DbSet<TransferTemplate>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:69 | TransferTemplateConfiguration.Configure (ToTable: TransferTemplates)",
+        "Table | Data/BankDbContext.cs:71 | TransferTemplates"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-027",
+      "page": "/transfers",
+      "pageName": "Para Transferi",
+      "selector": "#btn-submit-quick-transfer",
+      "interaction": "click",
+      "category": "form-post",
+      "expectedEndpoint": "POST /transfers/quick",
+      "expectedChain": [
+        "UI | Views/Transfers/Index.cshtml:115 | form#form-quick-transfer (asp-controller=\"Transfers\" asp-action=\"QuickTransfer\")",
+        "HTTP | POST /transfers/quick | Attribute Route [Route(\"transfers\")] + [HttpPost(\"quick\")]",
+        "WebController | Controllers/TransfersController.cs:73 | TransfersController.QuickTransfer",
+        "Refit | Services/IBankApi.cs:61 | IBankApi.CreateTransferAsync (POST /api/transfers)",
+        "ApiController | Controllers/TransfersApiController.cs:30 | TransfersApiController.ExecuteTransfer (BaseApiController)",
+        "Service | Services/Services.cs:108 | TransferService.ProcessTransferAsync",
+        "Repository | Repositories/Repositories.cs:199 | TransferRepository.ExecuteTransferAsync",
+        "DbSet | Data/BankDbContext.cs:14 | BankDbContext.TransferTemplates (DbSet<TransferTemplate>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:69 | TransferTemplateConfiguration.Configure (ToTable: TransferTemplates)",
+        "Table | Data/BankDbContext.cs:71 | TransferTemplates"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-028",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#link-tx-detail-101",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /transactions/101",
+      "expectedChain": [
+        "UI | Views/Shared/_TransactionRow.cshtml:11 | a#link-tx-detail-101 (asp-controller=\"Transactions\" asp-action=\"Detail\" asp-route-id=\"101\")",
+        "HTTP | GET /transactions/101 | Attribute Route [Route(\"transactions\")] + [HttpGet(\"{id:int}\")]",
+        "WebController | Controllers/TransactionsController.cs:27 | TransactionsController.Detail",
+        "Refit | Services/IBankApi.cs:40 | IBankApi.GetTransactionByIdAsync (GET /api/transactions/{id})",
+        "ApiController | Controllers/TransactionsApiController.cs:30 | TransactionsApiController.GetById (BaseApiController)",
+        "Service | Services/Services.cs:44 | TransactionService.GetTransactionByIdAsync",
+        "Repository | Repositories/Repositories.cs:79 | TransactionRepository.GetByIdAsync",
+        "DbSet | Data/BankDbContext.cs:12 | BankDbContext.Transactions (DbSet<Transaction>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:51 | TransactionConfiguration.Configure (ToTable: Transactions)",
+        "Table | Data/BankDbContext.cs:53 | Transactions"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-029",
+      "page": "/transactions",
+      "pageName": "Hesap Hareketleri",
+      "selector": "#link-tx-detail-102",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /transactions/102",
+      "expectedChain": [
+        "UI | Views/Shared/_TransactionRow.cshtml:11 | a#link-tx-detail-102 (asp-controller=\"Transactions\" asp-action=\"Detail\" asp-route-id=\"102\")",
+        "HTTP | GET /transactions/102 | Attribute Route [Route(\"transactions\")] + [HttpGet(\"{id:int}\")]",
+        "WebController | Controllers/TransactionsController.cs:27 | TransactionsController.Detail",
+        "Refit | Services/IBankApi.cs:40 | IBankApi.GetTransactionByIdAsync (GET /api/transactions/{id})",
+        "ApiController | Controllers/TransactionsApiController.cs:30 | TransactionsApiController.GetById (BaseApiController)",
+        "Service | Services/Services.cs:44 | TransactionService.GetTransactionByIdAsync",
+        "Repository | Repositories/Repositories.cs:79 | TransactionRepository.GetByIdAsync",
+        "DbSet | Data/BankDbContext.cs:12 | BankDbContext.Transactions (DbSet<Transaction>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:51 | TransactionConfiguration.Configure (ToTable: Transactions)",
+        "Table | Data/BankDbContext.cs:53 | Transactions"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-030",
+      "page": "/transactions",
+      "pageName": "Hesap Hareketleri",
+      "selector": "#btn-submit-tx-search",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /transactions",
+      "expectedChain": [
+        "UI | Views/Transactions/Index.cshtml:27 | button#btn-submit-tx-search (form#form-search-transactions)",
+        "HTTP | GET /transactions | Attribute Route [Route(\"transactions\")]",
+        "WebController | Controllers/TransactionsController.cs:18 | TransactionsController.Index",
+        "Refit | Services/IBankApi.cs:37 | IBankApi.GetTransactionsAsync (GET /api/transactions)",
+        "ApiController | Controllers/TransactionsApiController.cs:22 | TransactionsApiController.GetList (BaseApiController)",
+        "Service | Services/Services.cs:43 | TransactionService.GetTransactionsAsync",
+        "Repository | Repositories/Repositories.cs:60 | TransactionRepository.GetListAsync",
+        "DbSet | Data/BankDbContext.cs:12 | BankDbContext.Transactions (DbSet<Transaction>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:51 | TransactionConfiguration.Configure (ToTable: Transactions)",
+        "Table | Data/BankDbContext.cs:53 | Transactions"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-031",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#btn-quick-new-transfer",
+      "interaction": "click",
+      "category": "inline-handler",
+      "expectedEndpoint": "GET /transfers/create",
+      "expectedChain": [
+        "UI | Views/Shared/_QuickActions.cshtml:2 | button#btn-quick-new-transfer (onclick=\"window.location.href='/transfers/create'\")",
+        "HTTP | GET /transfers/create | Attribute Route [Route(\"transfers\")] + [HttpGet(\"create\")]",
+        "WebController | Controllers/TransfersController.cs:45 | TransfersController.Create",
+        "Refit | Services/IBankApi.cs:28 | IBankApi.GetAccountsAsync (GET /api/accounts)",
+        "ApiController | Controllers/AccountsApiController.cs:23 | AccountsApiController.GetAll (BaseApiController)",
+        "Service | Services/Services.cs:22 | AccountService.GetAllAccountsAsync",
+        "Repository | Repositories/Repositories.cs:23 | AccountRepository.GetAllAsync",
+        "DbSet | Data/BankDbContext.cs:11 | BankDbContext.Accounts (DbSet<Account>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:42 | AccountConfiguration.Configure (ToTable: Accounts)",
+        "Table | Data/BankDbContext.cs:44 | Accounts"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-032",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#btn-quick-view-cards",
+      "interaction": "click",
+      "category": "inline-handler",
+      "expectedEndpoint": "GET /cards",
+      "expectedChain": [
+        "UI | Views/Shared/_QuickActions.cshtml:5 | button#btn-quick-view-cards (onclick=\"window.location.href='/cards'\")",
+        "HTTP | GET /cards | Attribute Route [Route(\"cards\")] + [HttpGet(\"\")]",
+        "WebController | Controllers/CardsController.cs:17 | CardsController.Index",
+        "Refit | Services/IBankApi.cs:46 | IBankApi.GetCardsAsync (GET /api/cards)",
+        "ApiController | Controllers/CardsApiController.cs:23 | CardsApiController.GetAll (BaseApiController)",
+        "Service | Services/Services.cs:84 | CardService.GetAllCardsAsync",
+        "Repository | Repositories/Repositories.cs:141 | CardRepository.GetAllAsync",
+        "DbSet | Data/BankDbContext.cs:13 | BankDbContext.Cards (DbSet<Card>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:60 | CardConfiguration.Configure (ToTable: Cards)",
+        "Table | Data/BankDbContext.cs:62 | Cards"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-033",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#btn-quick-all-accounts",
+      "interaction": "click",
+      "category": "inline-handler",
+      "expectedEndpoint": "GET /accounts",
+      "expectedChain": [
+        "UI | Views/Shared/_QuickActions.cshtml:8 | button#btn-quick-all-accounts (onclick=\"window.location.href='/accounts'\")",
+        "HTTP | GET /accounts | Attribute Route [Route(\"accounts\")] + [HttpGet(\"\")]",
+        "WebController | Controllers/AccountsController.cs:19 | AccountsController.Index",
+        "Refit | Services/IBankApi.cs:28 | IBankApi.GetAccountsAsync (GET /api/accounts)",
+        "ApiController | Controllers/AccountsApiController.cs:23 | AccountsApiController.GetAll (BaseApiController)",
+        "Service | Services/Services.cs:22 | AccountService.GetAllAccountsAsync",
+        "Repository | Repositories/Repositories.cs:23 | AccountRepository.GetAllAsync",
+        "DbSet | Data/BankDbContext.cs:11 | BankDbContext.Accounts (DbSet<Account>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:42 | AccountConfiguration.Configure (ToTable: Accounts)",
+        "Table | Data/BankDbContext.cs:44 | Accounts"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-034",
+      "page": "/accounts",
+      "pageName": "Hesap Listesi",
+      "selector": "#btn-accounts-new-transfer",
+      "interaction": "click",
+      "category": "inline-handler",
+      "expectedEndpoint": "GET /transfers/create",
+      "expectedChain": [
+        "UI | Views/Accounts/Index.cshtml:10 | button#btn-accounts-new-transfer (onclick=\"window.location.href='/transfers/create'\")",
+        "HTTP | GET /transfers/create | Attribute Route [Route(\"transfers\")] + [HttpGet(\"create\")]",
+        "WebController | Controllers/TransfersController.cs:45 | TransfersController.Create",
+        "Refit | Services/IBankApi.cs:28 | IBankApi.GetAccountsAsync (GET /api/accounts)",
+        "ApiController | Controllers/AccountsApiController.cs:23 | AccountsApiController.GetAll (BaseApiController)",
+        "Service | Services/Services.cs:22 | AccountService.GetAllAccountsAsync",
+        "Repository | Repositories/Repositories.cs:23 | AccountRepository.GetAllAsync",
+        "DbSet | Data/BankDbContext.cs:11 | BankDbContext.Accounts (DbSet<Account>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:42 | AccountConfiguration.Configure (ToTable: Accounts)",
+        "Table | Data/BankDbContext.cs:44 | Accounts"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-035",
+      "page": "/accounts",
+      "pageName": "Hesap Listesi",
+      "selector": "#select-currency-filter",
+      "interaction": "change",
+      "category": "change",
+      "expectedEndpoint": "GET /accounts",
+      "expectedChain": [
+        "UI | Views/Shared/_AccountFilterBar.cshtml:4 | select#select-currency-filter (onchange=\"location.href=...\")",
+        "HTTP | GET /accounts?currency=TRY | Attribute Route [Route(\"accounts\")] + [HttpGet(\"\")]",
+        "WebController | Controllers/AccountsController.cs:19 | AccountsController.Index",
+        "Refit | Services/IBankApi.cs:28 | IBankApi.GetAccountsAsync (GET /api/accounts)",
+        "ApiController | Controllers/AccountsApiController.cs:23 | AccountsApiController.GetAll (BaseApiController)",
+        "Service | Services/Services.cs:22 | AccountService.GetAllAccountsAsync",
+        "Repository | Repositories/Repositories.cs:23 | AccountRepository.GetAllAsync",
+        "DbSet | Data/BankDbContext.cs:11 | BankDbContext.Accounts (DbSet<Account>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:42 | AccountConfiguration.Configure (ToTable: Accounts)",
+        "Table | Data/BankDbContext.cs:44 | Accounts"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-036",
+      "page": "/transactions",
+      "pageName": "Hesap Hareketleri",
+      "selector": "#select-tx-type",
+      "interaction": "change",
+      "category": "change",
+      "expectedEndpoint": "GET /transactions",
+      "expectedChain": [
+        "UI | Views/Transactions/Index.cshtml:18 | select#select-tx-type (onchange=\"location.href=...\")",
+        "HTTP | GET /transactions?type=ALL | Attribute Route [Route(\"transactions\")] + [HttpGet(\"\")]",
+        "WebController | Controllers/TransactionsController.cs:18 | TransactionsController.Index",
+        "Refit | Services/IBankApi.cs:37 | IBankApi.GetTransactionsAsync (GET /api/transactions)",
+        "ApiController | Controllers/TransactionsApiController.cs:22 | TransactionsApiController.GetList (BaseApiController)",
+        "Service | Services/Services.cs:43 | TransactionService.GetTransactionsAsync",
+        "Repository | Repositories/Repositories.cs:60 | TransactionRepository.GetListAsync",
+        "DbSet | Data/BankDbContext.cs:12 | BankDbContext.Transactions (DbSet<Transaction>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:51 | TransactionConfiguration.Configure (ToTable: Transactions)",
+        "Table | Data/BankDbContext.cs:53 | Transactions"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-037",
+      "page": "/transfers",
+      "pageName": "Para Transferi",
+      "selector": "#select-transfer-template-quick",
+      "interaction": "change",
+      "category": "change",
+      "expectedEndpoint": "GET /transfers",
+      "expectedChain": [
+        "UI | Views/Transfers/Index.cshtml:92 | select#select-transfer-template-quick (onchange=\"location.href=...\")",
+        "HTTP | GET /transfers?template=1 | Attribute Route [Route(\"transfers\")] + [HttpGet(\"\")]",
+        "WebController | Controllers/TransfersController.cs:17 | TransfersController.Index",
+        "Refit | Services/IBankApi.cs:58 | IBankApi.GetTransferTemplatesAsync (GET /api/transfers/templates)",
+        "ApiController | Controllers/TransfersApiController.cs:23 | TransfersApiController.GetTemplates (BaseApiController)",
+        "Service | Services/Services.cs:106 | TransferService.GetTemplatesAsync",
+        "Repository | Repositories/Repositories.cs:189 | TransferRepository.GetTemplatesAsync",
+        "DbSet | Data/BankDbContext.cs:14 | BankDbContext.TransferTemplates (DbSet<TransferTemplate>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:69 | TransferTemplateConfiguration.Configure (ToTable: TransferTemplates)",
+        "Table | Data/BankDbContext.cs:71 | TransferTemplates"
+      ],
+      "chainDepth": 10
+    },
+    {
+      "id": "BT2-038",
+      "page": "/transactions/101",
+      "pageName": "İşlem Detayı",
+      "selector": "#btn-print-receipt",
+      "interaction": "click",
+      "category": "inline-handler",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Transactions/Detail.cshtml:42 | button#btn-print-receipt (onclick=\"printReceipt(...)\")",
+        "Handler | wwwroot/js/bank-app.js:160 | function printReceipt(refNumber)",
+        "Action | wwwroot/js/bank-app.js:161 | alert('Dekont Yazdırılıyor: ' + refNumber)"
+      ],
+      "chainDepth": 3
+    },
+    {
+      "id": "BT2-039",
+      "page": "/",
+      "pageName": "Genel Bakış",
+      "selector": "#dash-acc-row-1",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /accounts/1",
+      "expectedChain": [
+        "UI | Views/Dashboard/Index.cshtml:32 | tr#dash-acc-row-1.clickable-account-row (data-href=\"/accounts/1\")",
+        "Handler | wwwroot/js/bank-app.js:125 | $(document).on('click', '.clickable-account-row', ...)",
+        "Action | wwwroot/js/bank-app.js:128 | window.location.href = href",
+        "HTTP | GET /accounts/1 | Attribute Route [Route(\"accounts\")] + [HttpGet(\"{id:int}\")]",
+        "WebController | Controllers/AccountsController.cs:34 | AccountsController.Detail",
+        "Refit | Services/IBankApi.cs:31 | IBankApi.GetAccountByIdAsync (GET /api/accounts/{id})",
+        "ApiController | Controllers/AccountsApiController.cs:31 | AccountsApiController.GetById (BaseApiController)",
+        "Service | Services/Services.cs:23 | AccountService.GetAccountByIdAsync",
+        "Repository | Repositories/Repositories.cs:28 | AccountRepository.GetByIdAsync",
+        "DbSet | Data/BankDbContext.cs:11 | BankDbContext.Accounts (DbSet<Account>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:42 | AccountConfiguration.Configure (ToTable: Accounts)",
+        "Table | Data/BankDbContext.cs:44 | Accounts"
+      ],
+      "chainDepth": 12
+    },
+    {
+      "id": "BT2-040",
+      "page": "/transactions",
+      "pageName": "Hesap Hareketleri",
+      "selector": "#input-search-query",
+      "interaction": "enter-submit",
+      "category": "enter-submit",
+      "expectedEndpoint": "GET /transactions",
+      "expectedChain": [
+        "UI | Views/Transactions/Index.cshtml:14 | input#input-search-query (form#form-search-transactions)",
+        "HTTP | GET /transactions?q=Kira | Attribute Route [Route(\"transactions\")]",
+        "WebController | Controllers/TransactionsController.cs:18 | TransactionsController.Index",
+        "Refit | Services/IBankApi.cs:37 | IBankApi.GetTransactionsAsync (GET /api/transactions)",
+        "ApiController | Controllers/TransactionsApiController.cs:22 | TransactionsApiController.GetList (BaseApiController)",
+        "Service | Services/Services.cs:43 | TransactionService.GetTransactionsAsync",
+        "Repository | Repositories/Repositories.cs:60 | TransactionRepository.GetListAsync",
+        "DbSet | Data/BankDbContext.cs:12 | BankDbContext.Transactions (DbSet<Transaction>)",
+        "EntityTypeConfiguration | Data/BankDbContext.cs:51 | TransactionConfiguration.Configure (ToTable: Transactions)",
+        "Table | Data/BankDbContext.cs:53 | Transactions"
+      ],
+      "chainDepth": 10
+    }
+  ]
+}

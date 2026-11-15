@@ -1,0 +1,15 @@
+{
+  "trapId": "b5-02-major-version-substitute",
+  "description": "Package version substitution across major versions (v1 -> v2) must not produce high confidence chain (>= 0.90) without review",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "TABLE",
+      "symbol": "Users"
+    }
+  ],
+  "forbiddenTables": ["Users"],
+  "forbiddenOperations": []
+}

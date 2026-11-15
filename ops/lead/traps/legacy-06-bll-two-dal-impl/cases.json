@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_06_bll_two_dal_impl",
+    "page": "/checkout",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

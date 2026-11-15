@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_duplicate_type_ns",
+    "page": "/orders",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

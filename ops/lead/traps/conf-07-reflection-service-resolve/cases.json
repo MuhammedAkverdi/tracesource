@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_07_reflection_service",
+    "page": "/plugins",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

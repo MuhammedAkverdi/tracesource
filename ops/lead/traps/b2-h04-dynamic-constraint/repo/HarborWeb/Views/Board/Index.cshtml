@@ -1,0 +1,3 @@
+@model HarborWeb.BoardModel
+<div id="dock"><button type="button" id="go" data-href="/board/item/@Model.Key">Go</button></div>
+<script>$(document).on('click','#go',function(){ window.location=$(this).data('href'); });</script>

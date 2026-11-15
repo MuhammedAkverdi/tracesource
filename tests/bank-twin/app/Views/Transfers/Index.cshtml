@@ -1,0 +1,95 @@
+@model TransferPageViewModel
+@{
+    ViewData["Title"] = "Para Transferi";
+    var successMessage = TempData["TransferMessage"] as string;
+}
+<section>
+    <h1>Para Transferi</h1>
+    @if (!string.IsNullOrEmpty(successMessage))
+    {
+        <div class="success" id="transfer-success">@successMessage</div>
+    }
+    <form asp-controller="Transfers" asp-action="Index" method="post" id="transfer-form" class="card form-grid">
+        <div asp-validation-summary="All" class="error"></div>
+        <div class="form-row">
+            <label for="source-account">Kaynak Hesap</label>
+            <select id="source-account" name="FromAccountId">
+                @foreach (var account in Model.SourceAccounts)
+                {
+                    <option value="@account.AccountId" selected="@(account.AccountId == Model.Command.FromAccountId)">
+                        @account.AccountNumber — @account.AccountType (@account.Currency @account.Balance.ToString("N2"))
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="form-row">
+            <label for="transfer-template">Şablon</label>
+            <select id="transfer-template" onchange="applyTransferTemplate()">
+                <option value="">Şablon seçiniz</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <label for="target-account-number">Hedef Hesap No</label>
+            <input type="text" id="target-account-number" name="TargetAccountNumber"
+                   value="@Model.Command.TargetAccountNumber" placeholder="10000000000012" />
+        </div>
+        <div class="form-row">
+            <label for="transfer-amount">Tutar</label>
+            <input type="text" id="transfer-amount" name="Amount" value="@Model.Command.Amount.ToString("0.00", CultureInfo.InvariantCulture)"
+                   onblur="updateFeePreview()" placeholder="0,00" />
+        </div>
+        <div class="form-row">
+            <label for="transfer-description">Açıklama</label>
+            <input type="text" id="transfer-description" name="Description" value="@Model.Command.Description"
+                   placeholder="Ödeme açıklaması" />
+        </div>
+        <div id="fee-preview" class="muted">Tahmini masraf: —</div>
+        <div class="form-row">
+            <button type="submit" class="btn primary">Transferi Gönder</button>
+        </div>
+    </form>
+</section>
+@section Scripts {
+<script>
+    var transferTemplates = [];
+
+    $(function () {
+        fetch('/transfers/templates')
+            .then(function (response) { return response.json(); })
+            .then(function (templates) {
+                transferTemplates = templates;
+                var select = $('#transfer-template');
+                templates.forEach(function (template) {
+                    select.append($('<option></option>')
+                        .val(template.templateId)
+                        .text(template.title + ' — ' + template.targetAccountNumber));
+                });
+            })
+            .catch(function () {
+                $('#fee-preview').text('Şablonlar yüklenemedi.');
+            });
+    });
+
+    function applyTransferTemplate() {
+        var templateId = parseInt($('#transfer-template').val(), 10);
+        var template = transferTemplates.find(function (item) { return item.templateId === templateId; });
+        if (!template) {
+            return;
+        }
+        $('#target-account-number').val(template.targetAccountNumber);
+        $('#transfer-amount').val(String(template.defaultAmount).replace('.', ','));
+        updateFeePreview();
+    }
+
+    function updateFeePreview() {
+        var raw = $('#transfer-amount').val().replace(',', '.');
+        var amount = parseFloat(raw);
+        if (isNaN(amount) || amount <= 0) {
+            $('#fee-preview').text('Tahmini masraf: —');
+            return;
+        }
+        var fee = Math.min(Math.max(amount * 0.001, 1.5), 25).toFixed(2).replace('.', ',');
+        $('#fee-preview').text('Tahmini masraf: ' + fee);
+    }
+</script>
+}

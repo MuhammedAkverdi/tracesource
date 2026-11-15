@@ -1,0 +1,10 @@
+{
+  "trapId": "cont3-03-nested-static-class-using-static-swallowed",
+  "description": "Application method in nested static class imported via using static colliding with Controller member (File) must not be swallowed as a framework action with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

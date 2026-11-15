@@ -1,0 +1,8 @@
+@model System.Collections.Generic.IEnumerable<App.Models.RowModel>
+@if (Model != null) {
+    foreach (var row in Model) {
+        // <div data-x="
+    }
+    "></div>
+    <a id="go" asp-controller="Dock" asp-action="Result" asp-route-id="@row.Id">Go</a>
+}

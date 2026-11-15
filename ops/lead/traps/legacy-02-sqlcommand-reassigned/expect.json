@@ -1,0 +1,37 @@
+{
+  "trapId": "legacy-02-sqlcommand-reassigned",
+  "description": "Overwritten SqlCommand.CommandText must not infer DELETE on CustomerSecrets table with high confidence",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "HANDLER"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION"
+    },
+    {
+      "kind": "SERVICE"
+    },
+    {
+      "kind": "TABLE",
+      "symbol": "SafeAuditLogs"
+    }
+  ],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "CustomerSecrets"
+  ],
+  "forbiddenOperations": [
+    "DELETE"
+  ]
+}

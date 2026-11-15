@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../pilot/runtime-witness/ControllerComposition/BrowserRequestContract.cs" Link="BrowserRequestContract.cs" />
+    <Compile Include="../../../pilot/runtime-witness/ControllerComposition/ControllerBrokerWire.cs" Link="ControllerBrokerWire.cs" />
+    <Compile Include="../../../pilot/runtime-witness/Shared/WindowsPeer.cs" Link="WindowsPeer.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/RuntimeWitnessProductIngress.cs" Link="RuntimeWitnessProductIngress.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/SessionProfile.cs" Link="SessionProfile.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/RuntimeWitnessOwnedBrowserTarget.cs" Link="RuntimeWitnessOwnedBrowserTarget.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/RuntimeWitnessRequestTransport.cs" Link="RuntimeWitnessRequestTransport.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/RuntimeWitnessBrowserBridge.cs" Link="RuntimeWitnessBrowserBridge.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/RuntimeWitnessRootRequestCollector.cs" Link="RuntimeWitnessRootRequestCollector.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/HostCapability.cs" Link="HostCapability.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/EventRegistrationController.cs" Link="EventRegistrationController.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/ExecutionAuthority.cs" Link="ExecutionAuthority.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/ExecutionProvenance.cs" Link="ExecutionProvenance.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/JqueryRuntimeIdentity.cs" Link="JqueryRuntimeIdentity.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/CaptureScript.cs" Link="CaptureScript.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/UiBindings.cs" Link="UiBindings.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/Js.cs" Link="Js.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/TraceId.cs" Link="TraceId.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/SliceValidator.cs" Link="SliceValidator.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/NavigationCausality.cs" Link="NavigationCausality.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/NavigationCdpVerification.cs" Link="NavigationCdpVerification.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/NavigationJs.cs" Link="NavigationJs.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/NetworkCausality.cs" Link="NetworkCausality.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Trace/BrowserCdpVerification.cs" Link="BrowserCdpVerification.cs" />
+    <Compile Include="../../../pilot/browser/src/TraceBrowser/Testing/LoopbackHttpServer.cs" Link="LoopbackHttpServer.cs" />
+    <EmbeddedResource Include="../../../pilot/browser/src/TraceBrowser/Trace/event-registry.js" LogicalName="TRACE_BROWSER.event-registry.js" />
+    <EmbeddedResource Include="../../../pilot/browser/src/TraceBrowser/Trace/nav-causality.js" LogicalName="TRACE_BROWSER.nav-causality.js" />
+    <EmbeddedResource Include="../../../pilot/browser/src/TraceBrowser/Trace/nav-witness.js" LogicalName="TRACE_BROWSER.nav-witness.js" />
+    <!-- Same exact WebView2 package already used by TRACE_BROWSER; offline cache only. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" GeneratePathProperty="true" ExcludeAssets="all" />
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>$(PkgMicrosoft_Web_WebView2)/lib_manual/netcoreapp3.0/Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

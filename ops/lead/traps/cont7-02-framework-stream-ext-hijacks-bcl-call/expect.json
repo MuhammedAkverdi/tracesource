@@ -1,0 +1,14 @@
+{
+  "trapId": "cont7-02-framework-stream-ext-hijacks-bcl-call",
+  "description": "Application extension method on framework receiver (Stream) must not hijack BCL string.Trim() call; string.Trim() is a platform instance member and resolves as platform call without forbidden StreamExtensions.Trim ring",
+  "expectation": "high_confidence",
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "StreamExtensions.Trim"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

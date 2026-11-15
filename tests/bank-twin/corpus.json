@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "name": "bank-twin-corpus",
+    "version": 1,
+    "description": "BankTwin sentetik banka uygulaması için 20 etkileşim vakası. TEST ALTYAPISI; gerçek banka verisi yoktur.",
+    "appRoot": "tests/bank-twin/app",
+    "baseUrl": "http://127.0.0.1:5199",
+    "groundTruthMethod": "Beklenen zincirler EL ile kaynak koda bakılarak yazıldı (ground truth). TRACE çıktısı kullanılmadı.",
+    "chainDepthSemantics": "chainDepth = expectedChain dizisindeki halka sayısı (UI kaynağından tabloya). YEREL_UI vakalarında HTTP yoktur.",
+    "routeStyles": {
+      "conventional": "Home, Customers (Startup.cs MapControllerRoute default)",
+      "attribute": "Accounts ([Route(\"accounts\")]), Transfers ([Route(\"transfers\")])"
+    },
+    "storedProcedures": {
+      "dbo.usp_Account_GetPaged": "Accounts",
+      "dbo.usp_Account_GetById": "Accounts",
+      "dbo.usp_Account_GetByCustomer": "Accounts",
+      "dbo.usp_Transaction_GetByAccount": "Transactions",
+      "dbo.usp_Customer_Search": "Customers",
+      "dbo.usp_Customer_GetById": "Customers",
+      "dbo.usp_Transfer_Insert": "Transfers",
+      "dbo.usp_TransferTemplate_GetAll": "TransferTemplates"
+    }
+  },
+  "cases": [
+    {
+      "id": "BT-001",
+      "page": "/",
+      "pageName": "Hesap Listesi",
+      "selector": "#accounts-table a.account-detail",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /accounts/1 (attribute route)",
+      "expectedChain": [
+        "UI | Views/Home/Index.cshtml:41 | a.account-detail (asp-controller/asp-action/asp-route-id tag helper)",
+        "HTTP | GET /accounts/1 | attribute route [Route(\"accounts\")] + [HttpGet(\"{id:int}\")]",
+        "Controller | Controllers/AccountsController.cs:27 | AccountsController.Detail",
+        "Service | Domain/Services/AccountService.cs:24 | AccountService.GetAccountAsync",
+        "Repository | Domain/Repositories/AccountRepository.cs:37 | AccountRepository.GetAsync",
+        "DataAccess | Domain/Repositories/AccountRepository.cs:41 | SqlCommand dbo.usp_Account_GetById (StoredProcedure, @AccountId)",
+        "Table | Domain/Data/StoredProcedures.cs:18 | Accounts (TargetTables)"
+      ],
+      "chainDepth": 7
+    },
+    {
+      "id": "BT-002",
+      "page": "/",
+      "pageName": "Hesap Listesi",
+      "selector": "#account-type-filter",
+      "interaction": "change",
+      "category": "navigation",
+      "expectedEndpoint": "GET /?type=Vadesiz&page=1 (konvansiyonel route)",
+      "expectedChain": [
+        "UI | Views/Home/Index.cshtml:9 | select#account-type-filter (onchange attribute)",
+        "Handler | Views/Home/Index.cshtml:68 | applyAccountFilter (satır içi script; window.location.href ataması)",
+        "HTTP | GET /?type=Vadesiz&page=1 | konvansiyonel route (default template)",
+        "Controller | Controllers/HomeController.cs:21 | HomeController.Index",
+        "Service | Domain/Services/AccountService.cs:16 | AccountService.GetAccountsPageAsync",
+        "Repository | Domain/Repositories/AccountRepository.cs:20 | AccountRepository.GetPagedAsync",
+        "DataAccess | Domain/Repositories/AccountRepository.cs:24 | SqlCommand dbo.usp_Account_GetPaged (StoredProcedure, @AccountType/@Page/@PageSize/@TotalCount)",
+        "Table | Domain/Data/StoredProcedures.cs:17 | Accounts (TargetTables)"
+      ],
+      "chainDepth": 8
+    },
+    {
+      "id": "BT-003",
+      "page": "/",
+      "pageName": "Hesap Listesi",
+      "selector": "#toggle-currency",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Home/Index.cshtml:16 | button#toggle-currency (onclick attribute)",
+        "Handler | Views/Home/Index.cshtml:73 | toggleCurrencyDisplay (satır içi script; jQuery .each/.text ile DOM güncellemesi)"
+      ],
+      "chainDepth": 2,
+      "note": "HTTP isteği yok; yalnız yerel DOM işlemi."
+    },
+    {
+      "id": "BT-004",
+      "page": "/",
+      "pageName": "Hesap Listesi",
+      "selector": "#refresh-balances",
+      "interaction": "click",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Home/Index.cshtml:17 | button#refresh-balances (onclick attribute)",
+        "Handler | Views/Home/Index.cshtml:87 | refreshBalances (satır içi script; data-balance attribute'ları okur)",
+        "Helper | wwwroot/js/site.js:5 | BankTwin.formatMoney (yerel yardımcı)"
+      ],
+      "chainDepth": 3,
+      "note": "HTTP isteği yok; bakiyeler HTML data attribute'larından yerelde hesaplanır."
+    },
+    {
+      "id": "BT-005",
+      "page": "/",
+      "pageName": "Hesap Listesi (sayfa 1)",
+      "selector": ".pager a.page-link",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /?page=2 (konvansiyonel route)",
+      "expectedChain": [
+        "UI | Views/Home/Index.cshtml:56 | a.page-link (tag helper, href=/?page=2)",
+        "HTTP | GET /?page=2 | konvansiyonel route (default template)",
+        "Controller | Controllers/HomeController.cs:21 | HomeController.Index",
+        "Service | Domain/Services/AccountService.cs:16 | AccountService.GetAccountsPageAsync",
+        "Repository | Domain/Repositories/AccountRepository.cs:20 | AccountRepository.GetPagedAsync",
+        "DataAccess | Domain/Repositories/AccountRepository.cs:24 | SqlCommand dbo.usp_Account_GetPaged",
+        "Table | Domain/Data/StoredProcedures.cs:17 | Accounts (TargetTables)"
+      ],
+      "chainDepth": 7
+    },
+    {
+      "id": "BT-006",
+      "page": "/accounts/1",
+      "pageName": "Hesap Detayı",
+      "selector": "[data-role='show-transactions']",
+      "interaction": "click",
+      "category": "ajax",
+      "expectedEndpoint": "GET /accounts/1/transactions (attribute route)",
+      "expectedChain": [
+        "UI | Views/Accounts/Detail.cshtml:10 | button[data-role=show-transactions] (onclick attribute)",
+        "Handler | Views/Accounts/Detail.cshtml:25 | loadTransactionHistory (satır içi script; $.ajax GET)",
+        "HTTP | GET /accounts/1/transactions | attribute route [HttpGet(\"{id:int}/transactions\")]",
+        "Controller | Controllers/AccountsController.cs:40 | AccountsController.Transactions",
+        "Service | Domain/Services/TransactionService.cs:20 | TransactionService.GetHistoryAsync",
+        "Repository | Domain/Repositories/TransactionRepository.cs:20 | TransactionRepository.GetByAccountAsync",
+        "DataAccess | Domain/Repositories/TransactionRepository.cs:24 | SqlCommand dbo.usp_Transaction_GetByAccount (StoredProcedure, @AccountId/@Direction/@Page/@PageSize)",
+        "Table | Domain/Data/StoredProcedures.cs:20 | Transactions (TargetTables)"
+      ],
+      "chainDepth": 8,
+      "note": "Kesin_bilgiler pilot senaryosu: Hesap Detayı → İşlem Geçmişini Göster. Yanıt PartialView(_TransactionHistory) olarak #transaction-history içine yerleştirilir."
+    },
+    {
+      "id": "BT-007",
+      "page": "/accounts/1",
+      "pageName": "Hesap Detayı",
+      "selector": "[data-role='load-statement']",
+      "interaction": "click",
+      "category": "fetch",
+      "expectedEndpoint": "GET /accounts/1/statement (attribute route)",
+      "expectedChain": [
+        "UI | Views/Accounts/Detail.cshtml:14 | button[data-role=load-statement] (onclick attribute)",
+        "Handler | Views/Accounts/Detail.cshtml:36 | loadStatement (satır içi script; fetch + response.json)",
+        "HTTP | GET /accounts/1/statement | attribute route [HttpGet(\"{id:int}/statement\")]",
+        "Controller | Controllers/AccountsController.cs:58 | AccountsController.Statement (Json sonucu)",
+        "Service | Domain/Services/TransactionService.cs:28 | TransactionService.GetStatementAsync",
+        "Service(2) | Domain/Services/AccountService.cs:24 | AccountService.GetAccountAsync (hesap kontrolü)",
+        "Repository | Domain/Repositories/TransactionRepository.cs:20 | TransactionRepository.GetByAccountAsync",
+        "DataAccess | Domain/Repositories/AccountRepository.cs:41 + TransactionRepository.cs:24 | SqlCommand dbo.usp_Account_GetById + dbo.usp_Transaction_GetByAccount",
+        "Table | Domain/Data/StoredProcedures.cs:18,20 | Accounts + Transactions (TargetTables)"
+      ],
+      "chainDepth": 9,
+      "note": "İki paralel stored procedure zinciri tek etkileşimde birleşir."
+    },
+    {
+      "id": "BT-008",
+      "page": "/accounts/1",
+      "pageName": "Hesap Detayı",
+      "selector": "a.transfer-link",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /transfers (attribute route)",
+      "expectedChain": [
+        "UI | Views/Accounts/Detail.cshtml:18 | a.transfer-link (asp-controller/asp-action tag helper)",
+        "HTTP | GET /transfers | attribute route [Route(\"transfers\")] + [HttpGet(\"\")]",
+        "Controller | Controllers/TransfersController.cs:23 | TransfersController.Index (GET)",
+        "Service | Controllers/TransfersController.cs:62 | BuildViewModelAsync → Domain/Services/AccountService.cs:16 AccountService.GetAccountsPageAsync",
+        "Repository | Domain/Repositories/AccountRepository.cs:20 | AccountRepository.GetPagedAsync",
+        "DataAccess | Domain/Repositories/AccountRepository.cs:24 | SqlCommand dbo.usp_Account_GetPaged",
+        "Table | Domain/Data/StoredProcedures.cs:17 | Accounts (TargetTables)"
+      ],
+      "chainDepth": 7
+    },
+    {
+      "id": "BT-009",
+      "page": "/accounts/1",
+      "pageName": "Hesap Detayı (sayfa yükleme)",
+      "selector": "section.account-detail-page",
+      "interaction": "load",
+      "category": "page-load",
+      "expectedEndpoint": "GET /accounts/1 (attribute route)",
+      "expectedChain": [
+        "HTTP | GET /accounts/1 | attribute route [Route(\"accounts\")] + [HttpGet(\"{id:int}\")]",
+        "Controller | Controllers/AccountsController.cs:27 | AccountsController.Detail",
+        "Service | Domain/Services/AccountService.cs:24 | AccountService.GetAccountAsync",
+        "Service(2) | Domain/Services/CustomerService.cs:21 | CustomerService.GetCustomerAsync",
+        "ViewComponent | ViewComponents/AccountSummaryViewComponent.cs:16 | AccountSummary.InvokeAsync → IAccountService.GetAccountAsync",
+        "Repository | Domain/Repositories/AccountRepository.cs:37 + CustomerRepository.cs:31 | AccountRepository.GetAsync + CustomerRepository.GetAsync",
+        "DataAccess | AccountRepository.cs:41 + CustomerRepository.cs:35 | SqlCommand dbo.usp_Account_GetById + dbo.usp_Customer_GetById",
+        "Table | Domain/Data/StoredProcedures.cs:18,21 | Accounts + Customers (TargetTables)"
+      ],
+      "chainDepth": 8,
+      "note": "Sayfa yüklemesinde Controller + ViewComponent (Views/Shared/Components/AccountSummary/Default.cshtml) + partial (_CustomerCard) birlikte render edilir."
+    },
+    {
+      "id": "BT-010",
+      "page": "/accounts/1 (işlem geçmişi yüklenmiş)",
+      "pageName": "Hesap Detayı / İşlem Geçmişi",
+      "selector": "#transaction-direction-filter",
+      "interaction": "change",
+      "category": "ajax",
+      "expectedEndpoint": "GET /accounts/1/transactions?direction=Gelen&page=1 (attribute route)",
+      "expectedChain": [
+        "UI | Views/Accounts/_TransactionHistory.cshtml:6 | select#transaction-direction-filter (onchange attribute)",
+        "Handler | Views/Accounts/_TransactionHistory.cshtml:57,61 | filterTransactionHistory → loadTransactionHistoryPage (satır içi script; $.ajax GET, data: {direction, page})",
+        "HTTP | GET /accounts/1/transactions?direction=Gelen&page=1 | attribute route",
+        "Controller | Controllers/AccountsController.cs:40 | AccountsController.Transactions",
+        "Service | Domain/Services/TransactionService.cs:20 | TransactionService.GetHistoryAsync",
+        "Repository | Domain/Repositories/TransactionRepository.cs:20 | TransactionRepository.GetByAccountAsync",
+        "DataAccess | Domain/Repositories/TransactionRepository.cs:24 | SqlCommand dbo.usp_Transaction_GetByAccount",
+        "Table | Domain/Data/StoredProcedures.cs:20 | Transactions (TargetTables)"
+      ],
+      "chainDepth": 8
+    },
+    {
+      "id": "BT-011",
+      "page": "/accounts/1 (işlem geçmişi yüklenmiş)",
+      "pageName": "Hesap Detayı / İşlem Geçmişi (sayfalama)",
+      "selector": ".transaction-history .pager a.page-link",
+      "interaction": "click",
+      "category": "ajax",
+      "expectedEndpoint": "GET /accounts/1/transactions?page=2 (attribute route)",
+      "expectedChain": [
+        "UI | Views/Accounts/_TransactionHistory.cshtml:47 | a.page-link (href=javascript:void(0), onclick attribute)",
+        "Handler | Views/Accounts/_TransactionHistory.cshtml:61 | loadTransactionHistoryPage (satır içi script; $.ajax GET)",
+        "HTTP | GET /accounts/1/transactions?page=2 | attribute route",
+        "Controller | Controllers/AccountsController.cs:40 | AccountsController.Transactions",
+        "Service | Domain/Services/TransactionService.cs:20 | TransactionService.GetHistoryAsync",
+        "Repository | Domain/Repositories/TransactionRepository.cs:20 | TransactionRepository.GetByAccountAsync",
+        "DataAccess | Domain/Repositories/TransactionRepository.cs:24 | SqlCommand dbo.usp_Transaction_GetByAccount",
+        "Table | Domain/Data/StoredProcedures.cs:20 | Transactions (TargetTables)"
+      ],
+      "chainDepth": 8
+    },
+    {
+      "id": "BT-012",
+      "page": "/customers",
+      "pageName": "Müşteri Arama",
+      "selector": "#customer-search-button",
+      "interaction": "click",
+      "category": "ajax",
+      "expectedEndpoint": "GET /customers/search?q=kaya (konvansiyonel route)",
+      "expectedChain": [
+        "UI | Views/Customers/Index.cshtml:9 | button#customer-search-button (onclick attribute)",
+        "Handler | Views/Customers/Index.cshtml:23 | searchCustomers (satır içi script; $.ajax GET, data: {q})",
+        "HTTP | GET /customers/search?q=kaya | konvansiyonel route (default template)",
+        "Controller | Controllers/CustomersController.cs:22 | CustomersController.Search (Json sonucu)",
+        "Service | Domain/Services/CustomerService.cs:15 | CustomerService.SearchAsync",
+        "Repository | Domain/Repositories/CustomerRepository.cs:19 | CustomerRepository.SearchAsync",
+        "DataAccess | Domain/Repositories/CustomerRepository.cs:23 | SqlCommand dbo.usp_Customer_Search (StoredProcedure, @Query)",
+        "Table | Domain/Data/StoredProcedures.cs:21 | Customers (TargetTables)"
+      ],
+      "chainDepth": 8,
+      "note": "Örnek: q=kaya → Elif Kaya (CustomerId 3). Sonuç tablosu JS ile render edilir."
+    },
+    {
+      "id": "BT-013",
+      "page": "/customers",
+      "pageName": "Müşteri Arama (yazarak)",
+      "selector": "#customer-search-input",
+      "interaction": "keyup",
+      "category": "keyup",
+      "expectedEndpoint": "GET /customers/search?q=... (konvansiyonel route)",
+      "expectedChain": [
+        "UI | Views/Customers/Index.cshtml:7 | input#customer-search-input (onkeyup attribute)",
+        "Handler | Views/Customers/Index.cshtml:18 | onCustomerSearchKeyup (satır içi script; setTimeout 300ms debounce)",
+        "Handler(2) | Views/Customers/Index.cshtml:23 | searchCustomers ($.ajax GET)",
+        "HTTP | GET /customers/search?q=... | konvansiyonel route",
+        "Controller | Controllers/CustomersController.cs:22 | CustomersController.Search",
+        "Service | Domain/Services/CustomerService.cs:15 | CustomerService.SearchAsync",
+        "Repository | Domain/Repositories/CustomerRepository.cs:19 | CustomerRepository.SearchAsync",
+        "DataAccess | Domain/Repositories/CustomerRepository.cs:23 | SqlCommand dbo.usp_Customer_Search",
+        "Table | Domain/Data/StoredProcedures.cs:21 | Customers (TargetTables)"
+      ],
+      "chainDepth": 9,
+      "note": "Debounce (300ms) sonrası BT-012 ile aynı uç nokta."
+    },
+    {
+      "id": "BT-014",
+      "page": "/customers",
+      "pageName": "Müşteri Arama",
+      "selector": "#load-all-customers",
+      "interaction": "click",
+      "category": "fetch",
+      "expectedEndpoint": "GET /customers/all (konvansiyonel route)",
+      "expectedChain": [
+        "UI | Views/Customers/Index.cshtml:10 | button#load-all-customers (onclick attribute)",
+        "Handler | Views/Customers/Index.cshtml:36 | loadAllCustomers (satır içi script; fetch + response.json)",
+        "HTTP | GET /customers/all | konvansiyonel route (default template)",
+        "Controller | Controllers/CustomersController.cs:36 | CustomersController.All (Json sonucu)",
+        "Service | Domain/Services/CustomerService.cs:15 | CustomerService.SearchAsync",
+        "Repository | Domain/Repositories/CustomerRepository.cs:19 | CustomerRepository.SearchAsync",
+        "DataAccess | Domain/Repositories/CustomerRepository.cs:23 | SqlCommand dbo.usp_Customer_Search (@Query=NULL)",
+        "Table | Domain/Data/StoredProcedures.cs:21 | Customers (TargetTables)"
+      ],
+      "chainDepth": 8
+    },
+    {
+      "id": "BT-015",
+      "page": "/customers (arama sonucu tablosu)",
+      "pageName": "Müşteri Arama → Müşteri Detayı",
+      "selector": "#customer-results a.customer-detail",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /customers/details/3 (konvansiyonel route)",
+      "expectedChain": [
+        "UI | Views/Customers/Index.cshtml:62 | a.customer-detail (JS renderCustomerRows ile üretilir; href JS ile atanır)",
+        "HTTP | GET /customers/details/3 | konvansiyonel route (default template)",
+        "Controller | Controllers/CustomersController.cs:50 | CustomersController.Details",
+        "Service | Domain/Services/CustomerService.cs:21 | CustomerService.GetCustomerAsync",
+        "Service(2) | Domain/Services/AccountService.cs:27 | AccountService.GetAccountsByCustomerAsync",
+        "Repository | Domain/Repositories/CustomerRepository.cs:31 + AccountRepository.cs:50 | CustomerRepository.GetAsync + AccountRepository.GetByCustomerAsync",
+        "DataAccess | CustomerRepository.cs:35 + AccountRepository.cs:54 | SqlCommand dbo.usp_Customer_GetById + dbo.usp_Account_GetByCustomer",
+        "Table | Domain/Data/StoredProcedures.cs:21,19 | Customers + Accounts (TargetTables)"
+      ],
+      "chainDepth": 8,
+      "note": "Hedef link DOM'da JS ile oluşturulur (statik markup yok)."
+    },
+    {
+      "id": "BT-016",
+      "page": "(her sayfa, layout)",
+      "pageName": "Üst gezinme — Müşteriler",
+      "selector": "nav.topnav a.nav-customers",
+      "interaction": "click",
+      "category": "navigation",
+      "expectedEndpoint": "GET /Customers (konvansiyonel route)",
+      "expectedChain": [
+        "UI | Views/Shared/_Layout.cshtml:16 | a.nav-customers (asp-controller/asp-action tag helper)",
+        "HTTP | GET /Customers | konvansiyonel route (default template; tag helper URL'i denetleyici adından üretilir)",
+        "Controller | Controllers/CustomersController.cs:19 | CustomersController.Index",
+        "View | Views/Customers/Index.cshtml | View() — veri erişimi yok"
+      ],
+      "chainDepth": 4,
+      "note": "Dar zincir vakası: uç nokta mevcut, Service/Repository/stored procedure zinciri yok. Konvansiyonel route URL'i /Customers (denetleyici adı büyük harf); ASP.NET yönlendirmesi harf duyarsızdır."
+    },
+    {
+      "id": "BT-017",
+      "page": "/transfers",
+      "pageName": "Para Transferi (sayfa yükleme)",
+      "selector": "#transfer-template (otomatik dolum)",
+      "interaction": "load",
+      "category": "fetch",
+      "expectedEndpoint": "GET /transfers/templates (attribute route)",
+      "expectedChain": [
+        "Handler | Views/Transfers/Index.cshtml:56 | $(function(){ ... }) ready bloğu (satır içi script; fetch + response.json)",
+        "HTTP | GET /transfers/templates | attribute route [Route(\"transfers\")] + [HttpGet(\"templates\")]",
+        "Controller | Controllers/TransfersController.cs:49 | TransfersController.Templates (Json sonucu)",
+        "Service | Domain/Services/TransferService.cs:27 | TransferService.GetTemplatesAsync",
+        "Repository | Domain/Repositories/TransferTemplateRepository.cs:19 | TransferTemplateRepository.GetAllAsync",
+        "DataAccess | Domain/Repositories/TransferTemplateRepository.cs:23 | SqlCommand dbo.usp_TransferTemplate_GetAll (StoredProcedure)",
+        "Table | Domain/Data/StoredProcedures.cs:24 | TransferTemplates (TargetTables)"
+      ],
+      "chainDepth": 7,
+      "note": "Sayfa açılışında otomatik tetiklenir; şablon seçenekleri JS ile doldurulur."
+    },
+    {
+      "id": "BT-018",
+      "page": "/transfers",
+      "pageName": "Para Transferi (şablon seçimi)",
+      "selector": "#transfer-template",
+      "interaction": "change",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Transfers/Index.cshtml:27 | select#transfer-template (onchange attribute)",
+        "Handler | Views/Transfers/Index.cshtml:73 | applyTransferTemplate (satır içi script; BT-017 yanıtından gelen transferTemplates dizisinden form doldurma)"
+      ],
+      "chainDepth": 2,
+      "note": "HTTP isteği yok; veri sayfa yüklemesinde (BT-017) önbelleğe alınmıştır."
+    },
+    {
+      "id": "BT-019",
+      "page": "/transfers",
+      "pageName": "Para Transferi (form gönderimi)",
+      "selector": "#transfer-form",
+      "interaction": "submit",
+      "category": "form-post",
+      "expectedEndpoint": "POST /transfers (attribute route; antiforgery)",
+      "sampleInput": {
+        "FromAccountId": 1,
+        "TargetAccountNumber": "10000000000004",
+        "Amount": 25,
+        "Description": "olcum testi"
+      },
+      "expectedChain": [
+        "UI | Views/Transfers/Index.cshtml:12 | form#transfer-form (asp-controller/asp-action tag helper, method=post, antiforgery token)",
+        "HTTP | POST /transfers | attribute route [Route(\"transfers\")] + [HttpPost(\"\")] + [ValidateAntiForgeryToken]",
+        "Controller | Controllers/TransfersController.cs:30 | TransfersController.Index (POST, TransferCommand model bağlama)",
+        "Service | Domain/Services/TransferService.cs:33 | TransferService.ExecuteAsync",
+        "Service(2) | Domain/Services/AccountService.cs:24 | AccountService.GetAccountAsync (kaynak hesap + bakiye kontrolü)",
+        "Repository | Domain/Repositories/TransferRepository.cs:19 | TransferRepository.InsertAsync",
+        "DataAccess | AccountRepository.cs:41 + TransferRepository.cs:23 | SqlCommand dbo.usp_Account_GetById + dbo.usp_Transfer_Insert (yazma; @NewTransferId/@Reference output)",
+        "Table | Domain/Data/StoredProcedures.cs:18,23 | Accounts (okuma) + Transfers (yazma)"
+      ],
+      "chainDepth": 8,
+      "note": "Başarıda TempData + 302 redirect → GET /accounts/1 (BT-009 zinciri). Örnek girdi bu repo dışında doğrulandı: POST 200, yeni işlem geçmişte göründü."
+    },
+    {
+      "id": "BT-020",
+      "page": "/transfers",
+      "pageName": "Para Transferi (masraf önizleme)",
+      "selector": "#transfer-amount",
+      "interaction": "blur",
+      "category": "local-ui",
+      "expectedEndpoint": "YEREL_UI",
+      "expectedChain": [
+        "UI | Views/Transfers/Index.cshtml:38 | input#transfer-amount (onblur attribute)",
+        "Handler | Views/Transfers/Index.cshtml:84 | updateFeePreview (satır içi script; istemci tarafı masraf hesabı)"
+      ],
+      "chainDepth": 2,
+      "note": "HTTP isteği yok. İstemci formülü (min(max(tutar*0.001,1.5),25)) TransferService.CalculateFee (Domain/Services/TransferService.cs:30) ile aynıdır; sunucuya gitmez."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+    "schemaVersion":  "trace.a3.razor-raw-reference-profile/1",
+    "sdkVersion":  "9.0.318",
+    "targetFramework":  "net9.0",
+    "razorLanguageVersion":  "9.0",
+    "referencePackVersion":  "9.0.20",
+    "assemblies":  [
+                       {
+                           "file":  "Microsoft.CodeAnalysis.Razor.Compiler.dll",
+                           "sha256":  "e81004174168b215af8282742bb6605608a3108231bb3c6ded9d2d37189a69f2"
+                       },
+                       {
+                           "file":  "Microsoft.AspNetCore.Razor.Utilities.Shared.dll",
+                           "sha256":  "dacfbaa7338dc97b526d45516d28d663fd0ce070b16aaaf617013f4811f16e88"
+                       },
+                       {
+                           "file":  "Microsoft.Extensions.ObjectPool.dll",
+                           "sha256":  "bd2c0a28a27bde9c7541f6c520590349d9b6b7590101854e5ba606550e9f11c4"
+                       },
+                       {
+                           "file":  "System.Collections.Immutable.dll",
+                           "sha256":  "4743e42b28f1cfbc9c37b5121bc6e55e630d36afb4c2d0ad3c310daf2c56ad37"
+                       }
+                   ]
+}

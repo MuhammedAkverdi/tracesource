@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2e_03_foreach_scope_escape",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

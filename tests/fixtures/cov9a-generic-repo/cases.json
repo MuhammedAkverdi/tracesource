@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov9a-kart-detay",
+    "page": "/kart",
+    "selector": "#detay-link",
+    "interaction": "click"
+  }
+]

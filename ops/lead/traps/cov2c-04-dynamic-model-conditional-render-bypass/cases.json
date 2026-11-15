@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2c_04_dynamic_model_conditional",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

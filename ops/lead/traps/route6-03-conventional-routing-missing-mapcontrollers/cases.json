@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route6_03_missing_mapcontrollers",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

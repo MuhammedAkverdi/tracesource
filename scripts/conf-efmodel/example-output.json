@@ -1,0 +1,1211 @@
+{
+  "version": "trace-efmodel/1",
+  "execution": "STATIC_OFFLINE",
+  "projects": [
+    {
+      "file": "src-external/Bank.Core/Bank.Core.csproj",
+      "status": "AVAILABLE",
+      "errors": 0,
+      "codes": []
+    },
+    {
+      "file": "src/Bank.Api/Bank.Api.csproj",
+      "status": "AVAILABLE",
+      "errors": 0,
+      "codes": []
+    },
+    {
+      "file": "src/Bank.UiKit/Bank.UiKit.csproj",
+      "status": "AVAILABLE",
+      "errors": 0,
+      "codes": []
+    },
+    {
+      "file": "src/Bank.Web/Bank.Web.csproj",
+      "status": "AVAILABLE",
+      "errors": 0,
+      "codes": []
+    }
+  ],
+  "contexts": [
+    {
+      "project": "src-external/Bank.Core/Bank.Core.csproj",
+      "name": "Bank.Core.Data.BaseDbContext",
+      "isAbstract": true,
+      "baseTypes": [
+        "Microsoft.EntityFrameworkCore.DbContext",
+        "object"
+      ],
+      "dbSets": [],
+      "status": "RESOLVED",
+      "reasons": []
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "name": "Bank.Api.Data.BankDbContext",
+      "isAbstract": false,
+      "baseTypes": [
+        "Bank.Core.Data.BaseDbContext",
+        "Microsoft.EntityFrameworkCore.DbContext",
+        "object"
+      ],
+      "dbSets": [
+        {
+          "property": "Customers",
+          "entity": "Bank.Api.Domain.Entities.Customer",
+          "evidence": {
+            "file": "src/Bank.Api/Data/BankDbContext.cs",
+            "line": 10,
+            "column": 231
+          }
+        },
+        {
+          "property": "Accounts",
+          "entity": "Bank.Api.Domain.Entities.Account",
+          "evidence": {
+            "file": "src/Bank.Api/Data/BankDbContext.cs",
+            "line": 11,
+            "column": 289
+          }
+        },
+        {
+          "property": "Transactions",
+          "entity": "Bank.Api.Domain.Entities.Transaction",
+          "evidence": {
+            "file": "src/Bank.Api/Data/BankDbContext.cs",
+            "line": 12,
+            "column": 344
+          }
+        },
+        {
+          "property": "Cards",
+          "entity": "Bank.Api.Domain.Entities.Card",
+          "evidence": {
+            "file": "src/Bank.Api/Data/BankDbContext.cs",
+            "line": 13,
+            "column": 411
+          }
+        },
+        {
+          "property": "TransferTemplates",
+          "entity": "Bank.Api.Domain.Entities.TransferTemplate",
+          "evidence": {
+            "file": "src/Bank.Api/Data/BankDbContext.cs",
+            "line": 14,
+            "column": 457
+          }
+        }
+      ],
+      "status": "RESOLVED",
+      "reasons": []
+    }
+  ],
+  "mappings": [
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "context": "Bank.Api.Data.BankDbContext",
+      "entity": "Bank.Api.Domain.Entities.Customer",
+      "table": "Customers",
+      "schema": null,
+      "schemaSource": "PROVIDER_DEFAULT_UNRESOLVED",
+      "strategy": "DEFAULT",
+      "owner": null,
+      "status": "RESOLVED",
+      "classification": "PROVEN",
+      "confidence": 0.95,
+      "reasons": [
+        "EF_FLUENT_TABLE"
+      ],
+      "evidence": [
+        {
+          "file": "src/Bank.Api/Data/BankDbContext.cs",
+          "line": 10,
+          "column": 231
+        },
+        {
+          "file": "src/Bank.Api/Data/BankDbContext.cs",
+          "line": 35,
+          "column": 1288
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "context": "Bank.Api.Data.BankDbContext",
+      "entity": "Bank.Api.Domain.Entities.Account",
+      "table": "Accounts",
+      "schema": null,
+      "schemaSource": "PROVIDER_DEFAULT_UNRESOLVED",
+      "strategy": "DEFAULT",
+      "owner": null,
+      "status": "RESOLVED",
+      "classification": "PROVEN",
+      "confidence": 0.95,
+      "reasons": [
+        "EF_FLUENT_TABLE"
+      ],
+      "evidence": [
+        {
+          "file": "src/Bank.Api/Data/BankDbContext.cs",
+          "line": 11,
+          "column": 289
+        },
+        {
+          "file": "src/Bank.Api/Data/BankDbContext.cs",
+          "line": 44,
+          "column": 1519
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "context": "Bank.Api.Data.BankDbContext",
+      "entity": "Bank.Api.Domain.Entities.Transaction",
+      "table": "Transactions",
+      "schema": null,
+      "schemaSource": "PROVIDER_DEFAULT_UNRESOLVED",
+      "strategy": "DEFAULT",
+      "owner": null,
+      "status": "RESOLVED",
+      "classification": "PROVEN",
+      "confidence": 0.95,
+      "reasons": [
+        "EF_FLUENT_TABLE"
+      ],
+      "evidence": [
+        {
+          "file": "src/Bank.Api/Data/BankDbContext.cs",
+          "line": 12,
+          "column": 344
+        },
+        {
+          "file": "src/Bank.Api/Data/BankDbContext.cs",
+          "line": 53,
+          "column": 1761
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "context": "Bank.Api.Data.BankDbContext",
+      "entity": "Bank.Api.Domain.Entities.Card",
+      "table": "Cards",
+      "schema": null,
+      "schemaSource": "PROVIDER_DEFAULT_UNRESOLVED",
+      "strategy": "DEFAULT",
+      "owner": null,
+      "status": "RESOLVED",
+      "classification": "PROVEN",
+      "confidence": 0.95,
+      "reasons": [
+        "EF_FLUENT_TABLE"
+      ],
+      "evidence": [
+        {
+          "file": "src/Bank.Api/Data/BankDbContext.cs",
+          "line": 13,
+          "column": 411
+        },
+        {
+          "file": "src/Bank.Api/Data/BankDbContext.cs",
+          "line": 62,
+          "column": 1986
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "context": "Bank.Api.Data.BankDbContext",
+      "entity": "Bank.Api.Domain.Entities.TransferTemplate",
+      "table": "TransferTemplates",
+      "schema": null,
+      "schemaSource": "PROVIDER_DEFAULT_UNRESOLVED",
+      "strategy": "DEFAULT",
+      "owner": null,
+      "status": "RESOLVED",
+      "classification": "PROVEN",
+      "confidence": 0.95,
+      "reasons": [
+        "EF_FLUENT_TABLE"
+      ],
+      "evidence": [
+        {
+          "file": "src/Bank.Api/Data/BankDbContext.cs",
+          "line": 14,
+          "column": 457
+        },
+        {
+          "file": "src/Bank.Api/Data/BankDbContext.cs",
+          "line": 71,
+          "column": 2240
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Data.DataSeeder",
+      "method": "Seed",
+      "parameterTypes": [
+        "Bank.Api.Data.BankDbContext"
+      ],
+      "file": "src/Bank.Api/Data/BankDbContext.cs",
+      "line": 78,
+      "column": 2366,
+      "status": "UNVERIFIED",
+      "saveChanges": true,
+      "reasons": [
+        "EF_SAVE_CHANGES_TRACKER_SCOPE_UNKNOWN"
+      ],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Account",
+          "table": "Accounts",
+          "schema": null,
+          "op": "INSERT",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_CHANGE_TRACKER_INTENT",
+            "EF_FLUENT_TABLE",
+            "EF_MULTIPLE_TABLES"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Data/BankDbContext.cs",
+              "line": 92,
+              "column": 4258
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Card",
+          "table": "Cards",
+          "schema": null,
+          "op": "INSERT",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_CHANGE_TRACKER_INTENT",
+            "EF_FLUENT_TABLE",
+            "EF_MULTIPLE_TABLES"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Data/BankDbContext.cs",
+              "line": 105,
+              "column": 6448
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Customer",
+          "table": "Customers",
+          "schema": null,
+          "op": "INSERT",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_CHANGE_TRACKER_INTENT",
+            "EF_FLUENT_TABLE",
+            "EF_MULTIPLE_TABLES"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Data/BankDbContext.cs",
+              "line": 85,
+              "column": 3146
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Customer",
+          "table": "Customers",
+          "schema": null,
+          "op": "READ",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_MULTIPLE_TABLES",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Data/BankDbContext.cs",
+              "line": 80,
+              "column": 2433
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Transaction",
+          "table": "Transactions",
+          "schema": null,
+          "op": "INSERT",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_CHANGE_TRACKER_INTENT",
+            "EF_FLUENT_TABLE",
+            "EF_MULTIPLE_TABLES"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Data/BankDbContext.cs",
+              "line": 100,
+              "column": 5783
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.TransferTemplate",
+          "table": "TransferTemplates",
+          "schema": null,
+          "op": "INSERT",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_CHANGE_TRACKER_INTENT",
+            "EF_FLUENT_TABLE",
+            "EF_MULTIPLE_TABLES"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Data/BankDbContext.cs",
+              "line": 110,
+              "column": 7057
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.AccountRepository",
+      "method": "GetAllAsync",
+      "parameterTypes": [],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 23,
+      "column": 522,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Account",
+          "table": "Accounts",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 25,
+              "column": 598
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.AccountRepository",
+      "method": "GetByIdAsync",
+      "parameterTypes": [
+        "int"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 28,
+      "column": 645,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Account",
+          "table": "Accounts",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 30,
+              "column": 723
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.AccountRepository",
+      "method": "UpdateStatusAsync",
+      "parameterTypes": [
+        "int",
+        "string"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 33,
+      "column": 770,
+      "status": "UNVERIFIED",
+      "saveChanges": true,
+      "reasons": [
+        "EF_SAVE_CHANGES_TRACKER_SCOPE_UNKNOWN"
+      ],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Account",
+          "table": "Accounts",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 35,
+              "column": 871
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Account",
+          "table": "Accounts",
+          "schema": null,
+          "op": "UPDATE",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_TRACKED_MUTATION_CANDIDATE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 37,
+              "column": 957
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.TransactionRepository",
+      "method": "GetListAsync",
+      "parameterTypes": [
+        "string?",
+        "string?"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 60,
+      "column": 1556,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Transaction",
+          "table": "Transactions",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 62,
+              "column": 1668
+            },
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 63,
+              "column": 1727
+            },
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 67,
+              "column": 1831
+            },
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 73,
+              "column": 2140
+            },
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 76,
+              "column": 2264
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.TransactionRepository",
+      "method": "GetByIdAsync",
+      "parameterTypes": [
+        "int"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 79,
+      "column": 2331,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Transaction",
+          "table": "Transactions",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 81,
+              "column": 2413
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.TransactionRepository",
+      "method": "GetByAccountIdAsync",
+      "parameterTypes": [
+        "int"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 84,
+      "column": 2464,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Transaction",
+          "table": "Transactions",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 86,
+              "column": 2569
+            },
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 87,
+              "column": 2622
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.TransactionRepository",
+      "method": "AddAsync",
+      "parameterTypes": [
+        "Bank.Api.Domain.Entities.Transaction"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 90,
+      "column": 2724,
+      "status": "UNVERIFIED",
+      "saveChanges": true,
+      "reasons": [
+        "EF_SAVE_CHANGES_TRACKER_SCOPE_UNKNOWN"
+      ],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Transaction",
+          "table": "Transactions",
+          "schema": null,
+          "op": "INSERT",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_CHANGE_TRACKER_INTENT",
+            "EF_FLUENT_TABLE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 92,
+              "column": 2792
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.CustomerRepository",
+      "method": "GetAllAsync",
+      "parameterTypes": [],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 112,
+      "column": 3228,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Customer",
+          "table": "Customers",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 114,
+              "column": 3305
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.CustomerRepository",
+      "method": "GetByIdAsync",
+      "parameterTypes": [
+        "int"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 117,
+      "column": 3353,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Customer",
+          "table": "Customers",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 119,
+              "column": 3432
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.CardRepository",
+      "method": "GetAllAsync",
+      "parameterTypes": [],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 140,
+      "column": 3895,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Card",
+          "table": "Cards",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 142,
+              "column": 3968
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.CardRepository",
+      "method": "GetByIdAsync",
+      "parameterTypes": [
+        "int"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 145,
+      "column": 4012,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Card",
+          "table": "Cards",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 147,
+              "column": 4087
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.CardRepository",
+      "method": "UpdateLimitAsync",
+      "parameterTypes": [
+        "int",
+        "decimal"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 150,
+      "column": 4131,
+      "status": "UNVERIFIED",
+      "saveChanges": true,
+      "reasons": [
+        "EF_SAVE_CHANGES_TRACKER_SCOPE_UNKNOWN"
+      ],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Card",
+          "table": "Cards",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 152,
+              "column": 4231
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Card",
+          "table": "Cards",
+          "schema": null,
+          "op": "UPDATE",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_TRACKED_MUTATION_CANDIDATE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 155,
+              "column": 4358
+            },
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 156,
+              "column": 4394
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.CardRepository",
+      "method": "FreezeCardAsync",
+      "parameterTypes": [
+        "int"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 161,
+      "column": 4503,
+      "status": "UNVERIFIED",
+      "saveChanges": true,
+      "reasons": [
+        "EF_SAVE_CHANGES_TRACKER_SCOPE_UNKNOWN"
+      ],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Card",
+          "table": "Cards",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 163,
+              "column": 4584
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Card",
+          "table": "Cards",
+          "schema": null,
+          "op": "UPDATE",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_TRACKED_MUTATION_CANDIDATE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 165,
+              "column": 4664
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.TransferRepository",
+      "method": "GetTemplatesAsync",
+      "parameterTypes": [],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 187,
+      "column": 5311,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.TransferTemplate",
+          "table": "TransferTemplates",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 189,
+              "column": 5402
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.TransferRepository",
+      "method": "GetTemplateByIdAsync",
+      "parameterTypes": [
+        "int"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 192,
+      "column": 5458,
+      "status": "RESOLVED",
+      "saveChanges": false,
+      "reasons": [],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.TransferTemplate",
+          "table": "TransferTemplates",
+          "schema": null,
+          "op": "READ",
+          "status": "RESOLVED",
+          "classification": "PROVEN",
+          "confidence": 0.9,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 194,
+              "column": 5553
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "src/Bank.Api/Bank.Api.csproj",
+      "type": "Bank.Api.Repositories.TransferRepository",
+      "method": "ExecuteTransferAsync",
+      "parameterTypes": [
+        "int",
+        "string",
+        "string",
+        "decimal",
+        "string"
+      ],
+      "file": "src/Bank.Api/Repositories/Repositories.cs",
+      "line": 197,
+      "column": 5609,
+      "status": "UNVERIFIED",
+      "saveChanges": true,
+      "reasons": [
+        "EF_SAVE_CHANGES_TRACKER_SCOPE_UNKNOWN"
+      ],
+      "effects": [
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Account",
+          "table": "Accounts",
+          "schema": null,
+          "op": "READ",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_MULTIPLE_TABLES",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 199,
+              "column": 5790
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Account",
+          "table": "Accounts",
+          "schema": null,
+          "op": "UPDATE",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_MULTIPLE_TABLES",
+            "EF_TRACKED_MUTATION_CANDIDATE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 202,
+              "column": 5919
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Transaction",
+          "table": "Transactions",
+          "schema": null,
+          "op": "INSERT",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_CHANGE_TRACKER_INTENT",
+            "EF_FLUENT_TABLE",
+            "EF_MULTIPLE_TABLES"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 215,
+              "column": 6444
+            }
+          ]
+        },
+        {
+          "project": "src/Bank.Api/Bank.Api.csproj",
+          "context": "Bank.Api.Data.BankDbContext",
+          "entity": "Bank.Api.Domain.Entities.Transaction",
+          "table": "Transactions",
+          "schema": null,
+          "op": "READ",
+          "status": "UNVERIFIED",
+          "classification": "OBSERVED",
+          "confidence": 0.45,
+          "reasons": [
+            "EF_FLUENT_TABLE",
+            "EF_MULTIPLE_TABLES",
+            "EF_QUERY_ROOT",
+            "EF_QUERY_SOURCE"
+          ],
+          "evidence": [
+            {
+              "file": "src/Bank.Api/Repositories/Repositories.cs",
+              "line": 206,
+              "column": 6018
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "sourcesSha256": "711b765a3c6a31f2fb7585ceb91c776cd0140b107b7ea0fc04f2e6fcbd5cc269",
+    "binariesSha256": "54761345f9c668ca63b6cdc4366597653039dbfb05410f5d542a6179a7513acc",
+    "semanticHostSha256": "9f632ca9761f4f0cbba4d0f0b3efbef41731144326e07848d1fceb0e4eaa2112",
+    "analyzerSha256": "2f2565764d14f4543fbeec9a0fc6984e959f40887b9a9d043777a29e92e26968",
+    "sdkVersion": "9.0.318",
+    "targetFramework": "net9.0"
+  }
+}

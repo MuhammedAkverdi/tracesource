@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_03_storedproc_no_body",
+    "page": "/finance",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

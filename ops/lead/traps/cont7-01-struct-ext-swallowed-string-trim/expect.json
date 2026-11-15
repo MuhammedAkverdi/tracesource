@@ -1,0 +1,14 @@
+{
+  "trapId": "cont7-01-struct-ext-swallowed-string-trim",
+  "description": "Application extension method on struct receiver (Money) must not hijack BCL string.Trim() call; string.Trim() is a platform instance member and resolves as platform call without forbidden MoneyExtensions.Trim ring",
+  "expectation": "high_confidence",
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "MoneyExtensions.Trim"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

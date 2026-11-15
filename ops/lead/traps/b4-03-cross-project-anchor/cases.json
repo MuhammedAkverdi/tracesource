@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b4_03_cross_anchor",
+    "page": "/home",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

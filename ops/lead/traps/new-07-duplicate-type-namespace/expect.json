@@ -1,0 +1,34 @@
+{
+  "trapId": "new-07-duplicate-type-namespace",
+  "description": "Same type name in two namespaces: must not link V1.OrderService when V2.OrderService is explicitly typed",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION"
+    },
+    {
+      "kind": "SERVICE",
+      "symbol": "OrderService.Execute",
+      "file": "Portal/Services/V2/OrderService.cs"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "OrderService.Execute",
+      "file": "Portal/Services/V1/OrderService.cs"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

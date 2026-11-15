@@ -1,0 +1,19 @@
+{
+  "trapId": "gen4d-02-razor-else-branch-script-unconditional",
+  "description": "When view places jQuery inside a Razor @if ... else branch, runtime condition can cause the else branch to not execute, leaving jQuery unrendered and client code crashing with ReferenceError: $ is not defined; unconditionalMarkup ignores the else branch, assumes jQuery is unconditionally loaded, and confirms HANDLER (0.96) and WEB_ACTION (0.94) with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "HANDLER",
+      "symbol": "jQuery.on"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "HarborController.Send"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

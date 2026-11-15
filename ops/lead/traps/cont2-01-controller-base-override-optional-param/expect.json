@@ -1,0 +1,10 @@
+{
+  "trapId": "cont2-01-controller-base-override-optional-param",
+  "description": "BaseController method overriding Controller framework action with optional parameters must not be silently skipped as platform action with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

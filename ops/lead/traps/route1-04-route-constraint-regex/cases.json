@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route1_04_route_constraint_regex",
+    "page": "/home",
+    "selector": "#link",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,7 @@
+@foreach(var item in new[]{1, 2}) {
+  <div class="card"><button class="btn" type="button">Buy</button></div>
+}
+<script src="/lib/jquery.js"></script>
+<script>
+$('.btn').on('click', function() { fetch('/dock/result'); });
+</script>

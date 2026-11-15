@@ -1,0 +1,3 @@
+@using (Ajax.BeginForm("PayInvoice", "Invoice", new AjaxOptions { HttpMethod = "POST" }, new { id = "payForm" })) {
+  <button type="submit" id="go">Submit Invoice</button>
+}

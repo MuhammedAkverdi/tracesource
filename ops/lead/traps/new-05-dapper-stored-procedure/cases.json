@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_dapper_sp",
+    "page": "/payment",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

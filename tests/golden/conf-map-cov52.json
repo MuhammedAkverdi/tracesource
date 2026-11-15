@@ -1,0 +1,1180 @@
+{
+  "package": "conf-map-cov52",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "HTTP/Refit",
+    "ROUTE",
+    "DATA/EF/Dapper",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "0c2f49dadf6b4f82dcc5f0eb16b1ec04f4dcaa7cbe8fdf697685f3a041dc2966",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov52-R50-S3",
+      "input": {
+        "page": "/Kumbara/Gise",
+        "selector": "#sube-expand",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #sube-expand",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$().prop(...)",
+          "reasons": [
+            "LOCAL_EFFECT_EXPRESSION",
+            "LOCAL_UI_EFFECT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov52-R50-S4",
+      "input": {
+        "page": "/Kumbara/Gise",
+        "selector": "#sube-reset",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #sube-reset",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$().val(...)",
+          "reasons": [
+            "LOCAL_EFFECT_EXPRESSION",
+            "LOCAL_UI_EFFECT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov52-R50-S10",
+      "input": {
+        "page": "/Kumbara/Gise",
+        "selector": "#sube-list",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #sube-list",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "location.href = ...",
+          "reasons": [
+            "LOCATION_ASSIGNMENT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /Kumbara/Gise/list",
+          "route": "/Kumbara/Gise/list",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "GiseController.Browse(CancellationToken ct)",
+          "route": "/Kumbara/Gise/list",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "GiseGateway.BrowseAsync(CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_18",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "IGiseApi.BrowseAsync(CancellationToken ct)",
+          "route": "/api/v1/KumbaraEmirleri",
+          "reasons": [
+            "CALL_SITE_LINE_9",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "KumbaraEmirleriController.Browse(CancellationToken ct)",
+          "route": "/api/v{version:apiVersion}/KumbaraEmirleri",
+          "reasons": [
+            "REFIT_API_ROUTE_UNIQUE",
+            "REFIT_CALL_BrowseAsync",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "BrowseQueryHandler.Handle(BrowseQuery request, CancellationToken ct)",
+          "reasons": [
+            "MEDIATOR_HANDLER_UNIQUE",
+            "MEDIATOR_REQUEST_HANDLER_CANDIDATE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "GiseRepository.ListAsync(CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_15",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.65,
+          "symbol": "GiseDbContext.Records: DbSet<KumbaraOrder>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "EF_INCLUDE_TARGET_UNVERIFIED",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.65,
+          "symbol": "RecordConfiguration.Configure(EntityTypeBuilder<KumbaraOrder> builder)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "EF_INCLUDE_TARGET_UNVERIFIED",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.65,
+          "symbol": "KumbaraEmirleri",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "EF_INCLUDE_TARGET_UNVERIFIED",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov52-R50-S11",
+      "input": {
+        "page": "/Kumbara/Gise",
+        "selector": "#sube-history",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #sube-history",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "location.href = ...",
+          "reasons": [
+            "LOCATION_ASSIGNMENT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /Kumbara/Gise/history",
+          "route": "/Kumbara/Gise/history",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "GiseController.History(HistoryClient client, CancellationToken ct)",
+          "route": "/Kumbara/Gise/history",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "HistoryClient.ReadAsync(CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_53",
+            "DECLARED_RECEIVER_TYPE",
+            "HTTPCLIENT_CONFIG_BASEADDRESS",
+            "HTTPCLIENT_ORIGIN_WORKSPACE_ROUTE_UNIQUE",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "KumbaraEmirleriController.History(CancellationToken ct)",
+          "route": "/api/v{version:apiVersion}/KumbaraEmirleri/history",
+          "reasons": [
+            "HTTPCLIENT_API_ROUTE_UNIQUE",
+            "HTTPCLIENT_ORIGIN_WORKSPACE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "GiseService.HistoryAsync(CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_26",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "GiseDbContext.Records: DbSet<KumbaraOrder>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "RecordConfiguration.Configure(EntityTypeBuilder<KumbaraOrder> builder)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "KumbaraEmirleri",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov52-R50-S12",
+      "input": {
+        "page": "/Kumbara/Gise",
+        "selector": "#sube-detail",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #sube-detail",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "location.href = ...",
+          "reasons": [
+            "LOCATION_ASSIGNMENT",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "GET /Kumbara/Inquiries/Detail/{id}",
+          "route": "/Kumbara/Inquiries/Detail/{id}",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "InquiriesController.Detail(int id, CancellationToken ct)",
+          "route": "/Kumbara/Inquiries/Detail/{id}",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "KumbaraDetailClient.ReadAsync(int id, CancellationToken ct)",
+          "reasons": [
+            "HTTPCLIENT_CONFIGURATION_AMBIGUOUS",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0,
+          "reasons": [
+            "HTTPCLIENT_CONFIGURATION_AMBIGUOUS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov52-R50-S22",
+      "input": {
+        "page": "/Kumbara/Gise",
+        "selector": "#sube-create",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #sube-create",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$.ajax(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "POST /Kumbara/Gise/create",
+          "route": "/Kumbara/Gise/create",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "GiseController.Create(SaveRequest input, CancellationToken ct)",
+          "route": "/Kumbara/Gise/create",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "IGiseApi.CreateAsync(SaveRequest input, CancellationToken ct)",
+          "route": "/api/v1/KumbaraEmirleri",
+          "reasons": [
+            "CALL_SITE_LINE_28",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "KumbaraEmirleriController.Create(SaveRequest input, CancellationToken ct)",
+          "route": "/api/v{version:apiVersion}/KumbaraEmirleri",
+          "reasons": [
+            "REFIT_API_ROUTE_UNIQUE",
+            "REFIT_CALL_CreateAsync",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "CreateCommandHandler.Handle(CreateCommand request, CancellationToken ct)",
+          "reasons": [
+            "MEDIATOR_HANDLER_UNIQUE",
+            "MEDIATOR_REQUEST_HANDLER_CANDIDATE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "Repository<Sube.Domain.KumbaraOrder>.AddAsync(Sube.Domain.KumbaraOrder entity, CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_29",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_OPEN_GENERIC_BINDING_PROVEN",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "GiseDbContext.Records: DbSet<KumbaraOrder>",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "RecordConfiguration.Configure(EntityTypeBuilder<KumbaraOrder> builder)",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "KumbaraEmirleri",
+          "reasons": [
+            "CLOSED_GENERIC_SOURCE_BINDING",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "UnitOfWork.SaveAsync(CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_30",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov52-R50-S23",
+      "input": {
+        "page": "/Kumbara/Gise",
+        "selector": "#sube-release",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #sube-release",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$.ajax(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "POST /Kumbara/Gise/release/{id:int}",
+          "route": "/Kumbara/Gise/release/{id:int}",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "GiseController.Release(int id, CancellationToken ct)",
+          "route": "/Kumbara/Gise/release/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "IGiseApi.ReleaseAsync(int id, CancellationToken ct)",
+          "route": "/api/v1/KumbaraEmirleri/{id}/release",
+          "reasons": [
+            "CALL_SITE_LINE_33",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "KumbaraEmirleriController.Release(int id, CancellationToken ct)",
+          "route": "/api/v{version:apiVersion}/KumbaraEmirleri/{id:int}/release",
+          "reasons": [
+            "REFIT_API_ROUTE_UNIQUE",
+            "REFIT_CALL_ReleaseAsync",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "GiseService.ChangeAsync(int id, string status, CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_36",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "GiseRepository.ChangeAsync(int id, string status, CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_64",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "GiseDbContext.Records: DbSet<KumbaraOrder>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "RecordConfiguration.Configure(EntityTypeBuilder<KumbaraOrder> builder)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "KumbaraEmirleri",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov52-R50-S24",
+      "input": {
+        "page": "/Kumbara/Gise",
+        "selector": "#sube-status",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #sube-status",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$.ajax(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "PUT /Kumbara/Gise/status/{id:int}",
+          "route": "/Kumbara/Gise/status/{id:int}",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "GiseController.Update(int id, StatusRequest input, CancellationToken ct)",
+          "route": "/Kumbara/Gise/status/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "IGiseApi.UpdateAsync(int id, StatusRequest input, CancellationToken ct)",
+          "route": "/api/v1/KumbaraEmirleri/{id}/status",
+          "reasons": [
+            "CALL_SITE_LINE_38",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "KumbaraEmirleriController.Update(int id, StatusRequest input, CancellationToken ct)",
+          "route": "/api/v{version:apiVersion}/KumbaraEmirleri/{id:int}/status",
+          "reasons": [
+            "REFIT_API_ROUTE_UNIQUE",
+            "REFIT_CALL_UpdateAsync",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "GiseService.ChangeAsync(int id, string status, CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_42",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "GiseRepository.ChangeAsync(int id, string status, CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_64",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.92,
+          "symbol": "GiseDbContext.Records: DbSet<KumbaraOrder>",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.92,
+          "symbol": "RecordConfiguration.Configure(EntityTypeBuilder<KumbaraOrder> builder)",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "KumbaraEmirleri",
+          "reasons": [
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov52-R50-S25",
+      "input": {
+        "page": "/Kumbara/Gise",
+        "selector": "#sube-procedure",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.92,
+          "symbol": "button #sube-procedure",
+          "reasons": [
+            "COMPOSITION_DEPTH_1",
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.92,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "$.ajax(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.92,
+          "symbol": "POST /Kumbara/Gise/procedure/{id:int}",
+          "route": "/Kumbara/Gise/procedure/{id:int}",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.92,
+          "symbol": "GiseController.Procedure(int id, CancellationToken ct)",
+          "route": "/Kumbara/Gise/procedure/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "IGiseApi.ProcedureAsync(int id, CancellationToken ct)",
+          "route": "/api/v1/procedures/{id}",
+          "reasons": [
+            "CALL_SITE_LINE_48",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "ProceduresController.Execute(int id, CancellationToken ct)",
+          "route": "/api/v{version:apiVersion}/procedures/{id:int}",
+          "reasons": [
+            "REFIT_API_ROUTE_UNIQUE",
+            "REFIT_CALL_ProcedureAsync",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.65,
+          "symbol": "ProcedureService.ExecuteAsync(int id, CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_14",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "METHOD_SIGNATURE_MATCH",
+            "PACKAGE_PARTIAL_REJECTED_SYMBOL_CHAIN_ERROR",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DI_REGISTRATION_MUTATION_UNVERIFIED",
+            "HTTP_WRITE_TARGET_UNVERIFIED",
+            "SEMANTIC_CALL_BINDING_UNVERIFIED",
+            "SQL_METHOD_EFFECTS_UNVERIFIED",
+            "SQL_STATIC_TABLE_UNRESOLVED",
+            "TARGET_FRAMEWORK_SUBSTITUTED"
+          ]
+        }
+      ]
+    }
+  ]
+}

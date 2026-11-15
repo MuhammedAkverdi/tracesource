@@ -1,0 +1,15 @@
+{
+  "trapId": "route5-01-cross-project-http-forwarder-leak",
+  "description": "ASP.NET Core IHttpForwarder called for a specific route in Web (e.g. /specific-proxy) must not unconditionally prove cross-project proxy for unrelated routes (e.g. /api/unrelated-customers); conf-map incorrectly treats any IHttpForwarder call as a global proxy to Api and confirms Backend.Api CustomersController.Get() with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "CustomersController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

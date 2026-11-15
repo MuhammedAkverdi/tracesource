@@ -1,0 +1,32 @@
+{
+  "trapId": "b2-h03-local-method-shadow",
+  "description": "Custom JS function named hide() calling fetch must not be swallowed as terminal YEREL_UI",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "HANDLER"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "BoardController.Item"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "ENDPOINT",
+      "symbol": "YEREL_UI"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

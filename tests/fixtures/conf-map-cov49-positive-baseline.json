@@ -1,0 +1,186 @@
+{
+  "base": "4e578a5c8f1b38e2049638f0e55caa6f1c27b571",
+  "cases": {
+    "ext_04": [
+      [
+        "UI",
+        "Web/Views/Account/Index.cshtml",
+        "button #submitRequest",
+        0.65
+      ],
+      [
+        "HANDLER",
+        "Web/wwwroot/js/account.js",
+        "jQuery.on",
+        0.96
+      ],
+      [
+        "ACTION",
+        "Web/wwwroot/js/account.js",
+        "$.post(...)",
+        0.92
+      ],
+      [
+        "ENDPOINT",
+        "Web/Views/Account/Index.cshtml",
+        "POST /Account/Close",
+        0.96
+      ],
+      [
+        "WEB_ACTION",
+        "Web/Controllers/AccountController.cs",
+        "AccountController.Close(int id)",
+        0.94
+      ],
+      [
+        "SERVICE",
+        "Web/Services/AccountApi.cs",
+        "AccountService.CloseAsync(int id)",
+        0.92
+      ],
+      [
+        "REFIT",
+        "Web/Services/AccountApi.cs",
+        "IAccountApi.CloseAsync(int id)",
+        0.92
+      ],
+      [
+        "API_ACTION",
+        "Api/AccountsController.cs",
+        "AccountsController.CloseV2(int id)",
+        0.9
+      ],
+      [
+        "DBSET",
+        "Api/AccountsController.cs",
+        "AccountDb.V2Closures: DbSet<V2Closure>",
+        0.92
+      ],
+      [
+        "TABLE",
+        "Api/AccountsController.cs",
+        "V2Closures",
+        0.9
+      ]
+    ],
+    "ext_02": [
+      [
+        "UI",
+        "Web/Views/Credit/Index.cshtml",
+        "button #submitRequest",
+        0.65
+      ],
+      [
+        "HANDLER",
+        "Web/wwwroot/js/credit.js",
+        "jQuery.on",
+        0.96
+      ],
+      [
+        "ACTION",
+        "Web/wwwroot/js/credit.js",
+        "$.post(...)",
+        0.92
+      ],
+      [
+        "ENDPOINT",
+        "Web/Views/Credit/Index.cshtml",
+        "POST /Credit/Approve",
+        0.96
+      ],
+      [
+        "WEB_ACTION",
+        "Web/Controllers/CreditController.cs",
+        "CreditController.Approve(int id)",
+        0.94
+      ],
+      [
+        "SERVICE",
+        "Web/Services/CreditService.cs",
+        "CreditService.ApproveAsync(int id)",
+        0.65
+      ],
+      [
+        "REPOSITORY",
+        "Web/Services/CreditService.cs",
+        "CreditRepository.SaveAsync(int id)",
+        0.65
+      ],
+      [
+        "DBSET",
+        "Web/Data/BankDbContext.cs",
+        "BankDbContext.CreditLimits: DbSet<CreditLimit>",
+        0.65
+      ],
+      [
+        "ENTITY_CONFIG",
+        "Web/Data/BankDbContext.cs",
+        "[Table] CreditLimit",
+        0.65
+      ],
+      [
+        "TABLE",
+        "Web/Data/BankDbContext.cs",
+        "CreditLimits",
+        0.65
+      ]
+    ],
+    "ext_06": [
+      [
+        "UI",
+        "Web/Areas/Retail/Views/Transfer/Index.cshtml",
+        "button #submitRequest",
+        0.88
+      ],
+      [
+        "HANDLER",
+        "Web/wwwroot/js/transfer.js",
+        "jQuery.on",
+        0.96
+      ],
+      [
+        "ACTION",
+        "Web/wwwroot/js/transfer.js",
+        "$.post(...)",
+        0.92
+      ],
+      [
+        "ENDPOINT",
+        "Web/Areas/Retail/Views/Transfer/Index.cshtml",
+        "POST /Transfer/Approve",
+        0.96
+      ],
+      [
+        "WEB_ACTION",
+        "Web/Areas/Retail/Controllers/TransferController.cs",
+        "TransferController.Approve(int id)",
+        0.88
+      ],
+      [
+        "REPOSITORY",
+        "Web/Services/TransferRepository.cs",
+        "TransferRepository.RetailAsync(int id)",
+        0.65
+      ],
+      [
+        "DBSET",
+        "Web/Data/BankDbContext.cs",
+        "BankDbContext.RetailTransfers: DbSet<RetailTransfer>",
+        0.65
+      ],
+      [
+        "ENTITY_CONFIG",
+        "Web/Data/BankDbContext.cs",
+        "[Table] RetailTransfer",
+        0.65
+      ],
+      [
+        "TABLE",
+        "Web/Data/BankDbContext.cs",
+        "RetailTransfers",
+        0.65
+      ]
+    ]
+  },
+  "integrationBase": "c432497b26bea82bdba758fff8da916f10c6116a"
+}

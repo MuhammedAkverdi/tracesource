@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "Web": {
+      "applicationUrl": "http://localhost:5000"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+@model List<Bank.Web.Models.CardViewModel>
+@{
+    ViewBag.ActiveMenu = "Cards";
+}
+
+<div class="cards-page-container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2>Banka ve Kredi Kartlarım</h2>
+        <div>
+            <button type="button" class="btn btn-outline" id="btn-toggle-card-security-accordion">Kart Güvenlik İpuçları</button>
+        </div>
+    </div>
+
+    <div class="accordion-panel" id="card-security-accordion-panel" style="display:none; margin-bottom:16px; background:#fff; padding:16px; border-radius:6px; border:1px solid #e2e8f0;">
+        <h4>Kart Güvenliği</h4>
+        <p>Kart şifrenizi kimseyle paylaşmayınız. İnternet alışverişlerinde 3D Secure onay kodunu kontrol ediniz.</p>
+        <div>@Html.Raw("<span class='badge badge-info'>3D Secure 2.0 Aktif</span>")</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:20px;">
+        @foreach (var card in Model)
+        {
+            <bank-card title="@($"{card.CardType} Kartı")" variant="default" card-id="card-box-@card.Id">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                    <div style="font-size:18px; font-weight:bold; letter-spacing:2px;" class="card-number-display">@card.CardNumber</div>
+                    <div>@Html.Raw(card.FormattedStatusHtml)</div>
+                </div>
+
+                <div style="background:#f8fafc; padding:12px; border-radius:6px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <span style="font-size:13px; color:#64748b;">Kart Limiti:</span>
+                        <span style="font-weight:600;">@card.FormattedLimit</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <span style="font-size:13px; color:#64748b;">Kullanılabilir Limit:</span>
+                        <span style="font-weight:600; color:#137333;">@card.FormattedAvailable</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between;">
+                        <span style="font-size:13px; color:#64748b;">Son Kullanma Tarihi:</span>
+                        <span>@card.ExpiryDate</span>
+                    </div>
+                </div>
+
+                <div style="text-align:right;">
+                    <a asp-controller="Cards" asp-action="Details" asp-route-id="@card.Id" class="btn btn-primary" id="btn-card-details-@card.Id">Kart Yönetimi &rarr;</a>
+                </div>
+            </bank-card>
+        }
+    </div>
+</div>

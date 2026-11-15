@@ -1,0 +1,52 @@
+{
+  "package": "conf-map-cov7b",
+  "mode": "confidence-mapper",
+  "families": [
+    "HTTP/Refit",
+    "ROUTE",
+    "JS"
+  ],
+  "fixtureHash": "4a8661c0b1ba245857bbbc9c1a8a2214000458d035849a272268c2af2bf4fcc0",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov7b",
+      "input": {
+        "page": "/dock",
+        "selector": "#btn-filtre-temizle",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #btn-filtre-temizle",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "addEventListener",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "VANILLA_EVENT_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "input.value = ...",
+          "reasons": [
+            "DOM_LOCAL_PROPERTY_ASSIGNMENT",
+            "LOCAL_UI_EFFECT"
+          ]
+        }
+      ]
+    }
+  ]
+}

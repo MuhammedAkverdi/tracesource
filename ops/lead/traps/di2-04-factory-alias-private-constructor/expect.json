@@ -1,0 +1,15 @@
+{
+  "trapId": "di2-04-factory-alias-private-constructor",
+  "description": "Provider factory alias targeting class with only private constructor must not produce chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "OtherStoreService.Read"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

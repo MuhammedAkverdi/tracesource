@@ -1,0 +1,21 @@
+@model Account
+
+<div class="card account-summary" data-account-id="@Model.AccountId">
+    <h2>Hesap Özeti</h2>
+    <dl class="summary-grid">
+        <dt>Hesap No</dt>
+        <dd>@Model.AccountNumber</dd>
+        <dt>Hesap Türü</dt>
+        <dd>@Model.AccountType</dd>
+        <dt>Döviz</dt>
+        <dd>@Model.Currency</dd>
+        <dt>Bakiye</dt>
+        <dd class="balance-cell">@Model.Balance.ToString("N2")</dd>
+        <dt>Durum</dt>
+        <dd>@Model.Status</dd>
+        <dt>Şube</dt>
+        <dd>@Model.BranchCode</dd>
+        <dt>Açılış</dt>
+        <dd>@Model.OpenedAt.ToString("dd.MM.yyyy")</dd>
+    </dl>
+</div>

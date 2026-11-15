@@ -1,0 +1,14 @@
+@model Bank.Web.Models.UnquotedModel
+<div class="unquoted-host">
+    <mark title=@Model.UnquotedTitle>Unquoted</mark>
+    <mark class="mark-literal" title="x">Literal twin</mark>
+    <kbd id=@Model.UnquotedId>Id</kbd>
+    <kbd class="kbd-literal" id="kbd-a">Id twin</kbd>
+    <samp title=@Model.UnquotedEmpty class="samp-swallowed">Empty</samp>
+    <samp title='class="samp-swallowed"'>Empty twin</samp>
+    <var data-x=@Model.UnquotedData aria-label="v">Data</var>
+    <var data-x="d" aria-hidden="true" aria-label="v">Data twin</var>
+    <span title=plain class="unquoted-safe">Safe literal</span>
+    <cite title="@Model.UnquotedTitle" class="quoted-razor">Quoted</cite>
+    <q title='@Model.UnquotedTitle' class="single-quoted-razor">Single quoted</q>
+</div>

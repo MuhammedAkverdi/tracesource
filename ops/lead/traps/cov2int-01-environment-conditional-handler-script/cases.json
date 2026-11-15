@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2int_01_env_handler",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

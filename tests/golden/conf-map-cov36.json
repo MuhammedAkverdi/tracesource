@@ -1,0 +1,102 @@
+{
+  "package": "conf-map-cov36",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "HTTP/Refit",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "5098629b721b9edb5234d9ccfdb4afd054a1c51589e6b5e75b90af2fba38effb",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov36",
+      "input": {
+        "page": "/risk",
+        "selector": "POST /risk",
+        "interaction": "request"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.94,
+          "symbol": "POST /risk",
+          "route": "/risk",
+          "reasons": [
+            "HTTP_ENTRY_INPUT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "RiskController.Save(int id, string tckn)",
+          "route": "/risk",
+          "reasons": [
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "HTTP_ENTRY_WEB_ACTION_SOURCE_BOUND",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "KrediRiskServisi.HesaplaRiskVeKaydetAsync(int id, string tckn)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_4",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "IKrediSkorlamaApi.GetSkorAsync(string tckn)",
+          "route": "/skor/{tckn}",
+          "reasons": [
+            "CALL_SITE_LINE_20",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "EXTERNAL_SERVICE",
+          "confidence": 0.92,
+          "symbol": "GET /skor/{tckn}",
+          "reasons": [
+            "API_ROUTE_ZERO_CANDIDATES",
+            "EXTERNAL_SERVICE_SOURCE_UNAVAILABLE"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "sp_KrediRiskHesapla",
+          "reasons": [
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "STORED_PROCEDURE_LITERAL_TARGET",
+            "STORED_PROCEDURE_TARGET",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

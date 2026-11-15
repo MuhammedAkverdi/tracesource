@@ -1,0 +1,8 @@
+﻿.git
+node_modules
+target
+dist
+test-results
+*.log
+.env
+trace-session-token

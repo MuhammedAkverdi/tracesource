@@ -1,0 +1,15 @@
+{
+  "trapId": "cov4-04-route-after-environment-exit",
+  "description": "Route registered after Environment.Exit(0) in top-level statements is dead code; must remain < 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "confidence": 0.94
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,9 @@
+{
+  "trapId": "di4-04-ambiguous-constructor-order-permutation",
+  "description": "Constructors with permuted parameter types have equal type sets and CallSiteFactory IsSupersetOf check succeeds producing chainConfidence >= 0.90",
+  "expectation": "high_confidence",
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

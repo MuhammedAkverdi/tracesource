@@ -1,0 +1,10 @@
+{
+  "trapId": "cont4-01-partial-controller-this-member-swallowed",
+  "description": "Partial Controller member declared in another file and called via this.File must not be silently swallowed as platform action with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

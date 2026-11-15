@@ -1,0 +1,15 @@
+{
+  "trapId": "route4-02-cross-project-app-map-bypass",
+  "description": "ASP.NET Core app.Map('/api', branch => ...) is a local middleware branch, not a reverse proxy; relative fetch('/api/customers') in Web stays within Web at runtime and must not confirm Backend.Api CustomersController.Get() with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "CustomersController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

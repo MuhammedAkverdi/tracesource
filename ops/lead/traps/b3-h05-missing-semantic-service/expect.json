@@ -1,0 +1,15 @@
+{
+  "trapId": "b3-h05-missing-semantic-service",
+  "description": "Concrete service invocation under missing package / incomplete semantics must be capped at 0.88 with reviewRequired",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.88,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "confidence": 0.94
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

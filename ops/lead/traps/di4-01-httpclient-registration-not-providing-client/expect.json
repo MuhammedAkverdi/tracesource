@@ -1,0 +1,9 @@
+{
+  "trapId": "di4-01-httpclient-registration-not-providing-client",
+  "description": "Non-typed AddHttpClient registers concrete HttpClient via TryAddTransient and satisfies constructor parameter producing chainConfidence >= 0.90",
+  "expectation": "high_confidence",
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,114 @@
+{
+  "package": "conf-map-cov45-fix3",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "ROUTE",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "38191555f5184febab9c6c7a5e00ad756885cce427b1db45b258bd251a9e8613",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "conf-map-cov45-fix3-#browse",
+      "input": {
+        "page": "/Desk",
+        "selector": "#browse",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.9,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #browse",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "onclick",
+          "reasons": [
+            "INLINE_EVENT"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /desk/browse",
+          "route": "/desk/browse",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "DeskController.Browse(CancellationToken ct)",
+          "route": "/desk/browse",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "DeskGateway.BrowseAsync(CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_20",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "IDeskApi.BrowseAsync(CancellationToken ct)",
+          "route": "/api/v1/Guarantees",
+          "reasons": [
+            "CALL_SITE_LINE_8",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.9,
+          "symbol": "GuaranteesController.Read()",
+          "route": "/api/v1/Guarantees",
+          "reasons": [
+            "REFIT_API_ROUTE_UNIQUE",
+            "REFIT_CALL_BrowseAsync",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        }
+      ]
+    }
+  ]
+}

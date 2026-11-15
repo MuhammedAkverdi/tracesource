@@ -1,0 +1,164 @@
+{
+  "package": "conf-map-cov48",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "HTTP/Refit",
+    "ROUTE",
+    "DATA/EF/Dapper",
+    "JS"
+  ],
+  "fixtureHash": "575b2f518d29cad55d901d44d99333caf38fbc861c2e0c2e3e17ac82124ca653",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "n1-limitler",
+      "input": {
+        "page": "/musteri-limit",
+        "selector": "#btn-limit-sorgula",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #btn-limit-sorgula",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /musteri-limit/sorgula/{id:int}",
+          "route": "/musteri-limit/sorgula/{id:int}",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "MusteriLimitController.Sorgula(int id)",
+          "route": "/musteri-limit/sorgula/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "ILimitRefitClient.GetirLimitAsync(int id)",
+          "route": "/api/limitler/{id}",
+          "reasons": [
+            "CALL_SITE_LINE_17",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "EXTERNAL_SERVICE",
+          "confidence": 0.65,
+          "symbol": "GET /api/limitler/{id}",
+          "reasons": [
+            "API_IN_WORKSPACE_ROUTE_UNRESOLVED",
+            "API_ROUTE_ZERO_CANDIDATES",
+            "EXTERNAL_SERVICE_SOURCE_UNAVAILABLE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1-talepler",
+      "input": {
+        "page": "/musteri-limit",
+        "selector": "#btn-talep-sorgula",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.65,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "a #btn-talep-sorgula",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.94,
+          "symbol": "anchor navigation",
+          "reasons": [
+            "ANCHOR_NAVIGATION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /musteri-limit/talep/{id:int}",
+          "route": "/musteri-limit/talep/{id:int}",
+          "reasons": [
+            "ANCHOR_NAVIGATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "MusteriLimitController.TalepSorgula(int id)",
+          "route": "/musteri-limit/talep/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "ITalepRefitClient.GetirTalepAsync(int id)",
+          "route": "/api/talepler/eksik-rota/{id}",
+          "reasons": [
+            "CALL_SITE_LINE_22",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "EXTERNAL_SERVICE",
+          "confidence": 0.65,
+          "symbol": "GET /api/talepler/eksik-rota/{id}",
+          "reasons": [
+            "API_IN_WORKSPACE_ROUTE_UNRESOLVED",
+            "API_ROUTE_ZERO_CANDIDATES",
+            "EXTERNAL_SERVICE_SOURCE_UNAVAILABLE"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "trapId": "gen4d-01-webapi-conventional-parameter-mismatch",
+  "description": "When Web API 2 controller defines conventional action Get(int id) requiring id, but client calls GET /api/Ledger without id, runtime returns 404; conf-map assigns /api/Ledger route to Get(int id) and confirms it with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "LedgerController.Get"
+    },
+    {
+      "kind": "ENDPOINT",
+      "symbol": "GET /api/Ledger"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

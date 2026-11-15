@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_12_minimal_mapgroup_prefix",
+    "page": "/health-ui",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

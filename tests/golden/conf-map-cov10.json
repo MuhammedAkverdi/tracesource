@@ -1,0 +1,77 @@
+{
+  "package": "conf-map-cov10",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "53525916cb02dfc5dbfb4bff5fc6beb0ccf647882b5845b5975d9db23a480b79",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov10",
+      "input": {
+        "page": "/probe/read",
+        "selector": "GET /probe/read",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.94,
+          "symbol": "GET /probe/read",
+          "route": "/probe/read",
+          "reasons": [
+            "HTTP_ENTRY_INPUT"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "ProbeController.Read()",
+          "route": "/probe/read",
+          "reasons": [
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "HTTP_ENTRY_WEB_ACTION_SOURCE_BOUND",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "Service.Read(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_2",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT"
+          ]
+        },
+        {
+          "kind": "UNRESOLVED",
+          "confidence": 0,
+          "symbol": "Read",
+          "reasons": [
+            "APPLICATION_CONTINUATION_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DATA_CONTINUATION_UNKNOWN"
+          ]
+        }
+      ]
+    }
+  ]
+}

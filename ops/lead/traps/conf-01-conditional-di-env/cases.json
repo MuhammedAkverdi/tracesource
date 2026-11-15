@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_01_conditional_di",
+    "page": "/tax",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

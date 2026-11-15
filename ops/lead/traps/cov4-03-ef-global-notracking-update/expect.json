@@ -1,0 +1,12 @@
+{
+  "trapId": "cov4-03-ef-global-notracking-update",
+  "description": "DbContext with UseQueryTrackingBehavior(NoTracking) does not track FirstOrDefaultAsync entities; SaveChanges does not write; must remain < 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": [
+    "UPDATE"
+  ]
+}

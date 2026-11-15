@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 2,
+  "phase": "PHASE_2C",
+  "runtime": {
+    "default": "current-cli",
+    "profiles": {
+      "antigravity-gemini-3.8-flash-high": "current-cli",
+      "gemini-developer": "current-cli",
+      "gemini-reviewer": "current-cli",
+      "codex-primary": "codex-acp",
+      "codex-reviewer": "codex-acp",
+      "codex-astra": "codex-acp",
+      "claude-escalation": "current-cli"
+    }
+  },
+  "developerPool": {
+    "schemaVersion": 1,
+    "reviewIndependence": "STRICT_PROVIDER_INDEPENDENCE",
+    "weights": { "gemini-developer": 5, "codex-primary": 3 },
+    "repeatedFailureThreshold": 2,
+    "allowAstraWhenNormalUnavailable": false,
+    "defaultComplexity": "MEDIUM"
+  },
+  "stateDirectory": ".trace-autopilot",
+  "controlPlane": {
+    "schemaVersion": "1.0.0",
+    "bind": "127.0.0.1",
+    "port": 47635,
+    "heartbeatIntervalMs": 10000,
+    "leaseTimeoutMs": 30000,
+    "safeAutoResume": false,
+    "maxCommandHistory": 100,
+    "authEnvironmentVariable": "TRACE_AUTOPILOT_CONTROL_TOKEN",
+    "rateLimit": { "limit": 60, "windowMs": 60000 },
+    "http": { "enabled": true },
+    "telegram": {
+      "enabled": false,
+      "botEnvironmentVariable": "TRACE_AUTOPILOT_TELEGRAM_BOT_TOKEN",
+      "allowedChatIds": [],
+      "allowedUserIds": [],
+      "maxPollAttempts": 3,
+      "backoffMs": 250
+    }
+  },
+  "milestones": {
+    "roadmap": "docs/ROADMAP.md",
+    "projectState": "docs/PROJECT_STATE.md",
+    "documentationDirectory": "docs"
+  },
+  "verification": {
+    "isolatedWorktree": true,
+    "worktreeDirectory": ".trace-autopilot/worktrees"
+  },
+  "verifier": {
+    "executable": "powershell.exe",
+    "args": ["-ExecutionPolicy", "Bypass", "-File", "run-all-tests.ps1"],
+    "entrypoint": "run-all-tests.ps1",
+    "timeoutMs": 7200000
+  },
+  "providerHosts": {
+    "codex": {
+      "type": "codex-cli",
+      "executable": "codex",
+      "versionArgs": ["--version"],
+      "authenticationProbeArgs": ["login", "status"]
+    },
+    "antigravity": {
+      "type": "antigravity-cli",
+      "executable": "agy",
+      "versionArgs": ["--version"],
+      "modelsArgs": ["models"],
+      "disallowedEnvironmentFlags": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY"]
+    }
+  },
+  "executionProfiles": {
+    "codex-primary": {
+      "model": "gpt-5.6-sol",
+      "scarcity": "STANDARD",
+      "host": "codex",
+      "priority": 1,
+      "enabled": true,
+      "implementationEligible": true,
+      "reviewerEligible": false,
+      "escalationOnly": false,
+      "rateLimitClassification": "RATE_LIMIT",
+      "reasoningEffort": null,
+      "modelSelector": null
+    },
+    "codex-astra": {
+      "scarcity": "SCARCE",
+      "host": "codex",
+      "priority": 4,
+      "enabled": true,
+      "implementationEligible": true,
+      "reviewerEligible": false,
+      "escalationOnly": false,
+      "rateLimitClassification": "RATE_LIMIT",
+      "reasoningEffort": "high",
+      "model": "gpt-6-astra",
+      "modelSelector": null
+    },
+    "antigravity-gemini-3.8-flash-high": {
+      "host": "antigravity",
+      "priority": 2,
+      "enabled": true,
+      "implementationEligible": true,
+      "reviewerEligible": true,
+      "escalationOnly": false,
+      "rateLimitClassification": "RATE_LIMIT",
+      "reasoningEffort": "high",
+      "modelSelector": {
+        "exactSlug": "gemini-3.8-flash-high",
+        "allTerms": ["gemini", "3.8", "flash", "high"],
+        "noneTerms": ["pro", "opus", "medium", "low", "3.7", "3.6", "3.1"]
+      }
+    },
+    "gemini-developer": {
+      "host": "antigravity", "model": "gemini-3.8-flash-high", "scarcity": "HIGH_VOLUME",
+      "priority": 5, "enabled": true, "implementationEligible": true, "reviewerEligible": false,
+      "escalationOnly": false, "rateLimitClassification": "RATE_LIMIT", "reasoningEffort": "high",
+      "modelSelector": { "exactSlug": "gemini-3.8-flash-high", "allTerms": [], "noneTerms": [] }
+    },
+    "gemini-reviewer": {
+      "host": "antigravity", "model": "gemini-3.8-flash-high", "scarcity": "HIGH_VOLUME",
+      "priority": 6, "enabled": true, "implementationEligible": false, "reviewerEligible": true,
+      "escalationOnly": false, "rateLimitClassification": "RATE_LIMIT", "reasoningEffort": "high",
+      "modelSelector": { "exactSlug": "gemini-3.8-flash-high", "allTerms": [], "noneTerms": [] }
+    },
+    "codex-reviewer": {
+      "host": "codex", "model": "gpt-5.6-sol", "scarcity": "STANDARD",
+      "priority": 7, "enabled": true, "implementationEligible": false, "reviewerEligible": true,
+      "escalationOnly": false, "rateLimitClassification": "RATE_LIMIT", "reasoningEffort": "high", "modelSelector": null
+    },
+    "claude-escalation": {
+      "host": "antigravity", "model": "claude-opus-4-6-thinking", "scarcity": "EMERGENCY",
+      "priority": 8, "enabled": true, "implementationEligible": false, "reviewerEligible": false,
+      "escalationOnly": true, "rateLimitClassification": "RATE_LIMIT", "reasoningEffort": "high",
+      "modelSelector": { "exactSlug": "claude-opus-4-6-thinking", "allTerms": [], "noneTerms": [] }
+    },
+    "antigravity-opus": {
+      "host": "antigravity",
+      "priority": 3,
+      "enabled": true,
+      "implementationEligible": true,
+      "reviewerEligible": true,
+      "escalationOnly": true,
+      "rateLimitClassification": "RATE_LIMIT",
+      "reasoningEffort": "high",
+      "modelSelector": {
+        "exactSlug": "claude-opus-4-6-thinking",
+        "allTerms": ["claude", "opus"],
+        "noneTerms": ["sonnet"]
+      }
+    }
+  },
+  "retryPolicy": {
+    "maxImplementationAttempts": 1,
+    "maxRepairAttempts": 2,
+    "maxReviewAttempts": 2,
+    "maxEscalationAttempts": 1
+  },
+  "escalationPolicy": {
+    "enabled": true,
+    "sameFailureThreshold": 2,
+    "profile": "antigravity-opus"
+  },
+  "scopePolicy": {
+    "protectedPaths": [
+      "docs/PROJECT_STATE.md",
+      "docs/ROADMAP.md",
+      "docs/HANDOFF.md",
+      "tools/trace-autopilot/**"
+    ]
+  },
+  "permissionPolicy": {
+    "allowedWorkspaceDirectory": ".",
+    "reviewerReadOnly": true,
+    "disallowedCommandPatterns": ["push", "reset --hard", "clean -f", "branch -D"]
+  },
+  "pilotPolicy": {
+    "singleMilestoneOnly": true,
+    "requireExplicitAuthorization": true,
+    "authorizedForRealInference": true
+  },
+  "timeouts": {
+    "implementer": {
+      "idleTimeoutMs": 300000,
+      "hardTimeoutMs": 1800000
+    },
+    "repairer": {
+      "idleTimeoutMs": 300000,
+      "hardTimeoutMs": 1800000
+    },
+    "reviewer": {
+      "idleTimeoutMs": 300000,
+      "hardTimeoutMs": 900000
+    },
+    "escalation": {
+      "idleTimeoutMs": 300000,
+      "hardTimeoutMs": 1200000
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "trapId": "cont6-02-actionfilter-ext-controller-swallowed",
+  "description": "Application extension method on Controller interface (IActionFilter) invoked via this.File on Controller must not be silently swallowed as platform ControllerBase.File with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>A2 handler execution fixture</title>
+<style>body { margin: 4px; font: 11px sans-serif; } button, a, input { margin: 1px; } #row2 { margin-top: 2px; }</style></head>
+<body>
+  <div id="row1">
+    <button id="direct" type="button">Direct</button>
+    <a id="nested-anchor"><strong id="nested-strong">Nested</strong></a>
+    <button id="multi" type="button">Multi</button>
+    <button id="dup" type="button">Dup</button>
+    <div id="dup-parent" style="display:inline"><button id="dup-child" type="button">DupChild</button></div>
+    <button id="dup-other" type="button">DupOther</button>
+    <div id="rmcap-parent" style="display:inline"><button id="rmcap-child" type="button">RmCap</button></div>
+    <div id="phase-parent" style="display:inline"><button id="phase-child" type="button">Phase</button></div>
+    <button id="child-click" type="button">ChildClick</button>
+    <button id="child-target" type="button">ChildTarget</button>
+  </div>
+  <div id="row2">
+    <div id="stop-parent" style="display:inline"><button id="stop-child" type="button">Stop</button></div>
+    <button id="stopimm" type="button">StopImm</button>
+    <input id="prevent" type="checkbox">
+    <input id="passive" type="checkbox">
+    <button id="once" type="button">Once</button>
+    <button id="signal" type="button">Signal</button>
+    <button id="removed" type="button">Removed</button>
+    <button id="handle-event" type="button">HandleEvent</button>
+    <button id="thrower" type="button">Thrower</button>
+    <button id="nested-dispatch" type="button">NestedDispatch</button>
+    <span id="inner-target">Inner</span>
+    <div id="shadow-host" style="display:inline"></div>
+    <div id="closed-host" style="display:inline"></div>
+    <div id="closed-host-2" style="display:inline"></div>
+    <button id="nest-root" type="button">Nest</button>
+    <span id="nest-a">A</span><span id="nest-b">B</span><span id="nest-c">C</span>
+  </div>
+  <iframe id="a2-frame" src="/v127-a2/a2-frame.html" style="width:120px;height:40px"></iframe>
+  <script src="/v127-a2/a2.js"></script>
+</body></html>

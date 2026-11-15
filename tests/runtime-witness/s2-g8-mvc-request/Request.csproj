@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><AssemblyName>G8MvcRequestFixture</AssemblyName>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NuGetAudit>false</NuGetAudit><EnableNETAnalyzers>false</EnableNETAnalyzers>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../pilot/runtime-witness/CompilerEmitterSpike/*.cs" Link="Emitter/%(Filename)%(Extension)" />
+    <Compile Include="../../../pilot/runtime-witness/ReceivingRequestSpike/*.cs" Link="Receiver/%(Filename)%(Extension)" />
+    <Compile Include="../../../pilot/runtime-witness/G8ResponseSpike/*.cs" Link="G8/%(Filename)%(Extension)" />
+    <Compile Include="../../../pilot/runtime-witness/HostingStartup/MvcSourceChannel.cs" Link="G8/MvcSourceChannel.cs" />
+    <Compile Include="../../../pilot/runtime-witness/ControllerComposition/ControllerBrokerWire.cs" Link="G8/ControllerBrokerWire.cs" />
+    <Compile Include="../../../pilot/runtime-witness/Shared/WindowsPeer.cs" Link="G8/WindowsPeer.cs" />
+    <ProjectReference Include="../../bank-twin-v3/src/Bank.Web/Bank.Web.csproj" />
+    <Reference Include="Bank.Core" HintPath="../../bank-twin-v3/src/Bank.Web/bin/Release/net9.0/Bank.Core.dll" />
+    <Reference Include="Bank.UiKit" HintPath="../../bank-twin-v3/src/Bank.Web/bin/Release/net9.0/Bank.UiKit.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.Razor.Compiler" HintPath="$(MSBuildSDKsPath)/Microsoft.NET.Sdk.Razor/source-generators/Microsoft.CodeAnalysis.Razor.Compiler.dll" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" />
+  </ItemGroup>
+</Project>

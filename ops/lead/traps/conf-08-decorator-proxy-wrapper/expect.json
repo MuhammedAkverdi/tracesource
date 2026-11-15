@@ -1,0 +1,38 @@
+{
+  "trapId": "conf-08-decorator-proxy-wrapper",
+  "description": "Decorator/proxy wrapper redirects service call away from DirectDbOrderProcessor; must not bind LocalOrders with high confidence",
+  "expectation": "allowed_rings",
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "OrderController.Process"
+    },
+    {
+      "kind": "SERVICE",
+      "symbol": "DecoratorOrderProxy.ProcessOrder"
+    },
+    {
+      "kind": "SERVICE",
+      "symbol": "RemoteOrderForwarder.Forward"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "DirectDbOrderProcessor"
+    }
+  ],
+  "forbiddenTables": [
+    "LocalOrders"
+  ],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,53 @@
+{
+  "package": "conf-map-cov23",
+  "mode": "confidence-mapper",
+  "families": [
+    "HTTP/Refit",
+    "ROUTE",
+    "RAZOR/UI"
+  ],
+  "fixtureHash": "5d6581ae070b7386f3b6b4dd7674753918d9ed87a67c46915d46391d533807f5",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov23",
+      "input": {
+        "page": "/Probe",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "x.reset(...)",
+          "reasons": [
+            "LOCAL_FORM_RESET",
+            "LOCAL_UI_EFFECT"
+          ]
+        }
+      ]
+    }
+  ]
+}

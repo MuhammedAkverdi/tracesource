@@ -1,0 +1,19 @@
+{
+  "trapId": "cov2a-01-taghelper-prefix-unprefixed-bypass",
+  "description": "Anchor tag with asp-* attributes without tagHelperPrefix must not produce high confidence UI link or chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    },
+    {
+      "kind": "ACTION",
+      "symbol": "anchor navigation"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

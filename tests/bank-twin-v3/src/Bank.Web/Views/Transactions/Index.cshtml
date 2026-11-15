@@ -1,0 +1,62 @@
+@model List<Bank.Web.Models.TransactionViewModel>
+@{
+    ViewBag.ActiveMenu = "Transactions";
+}
+
+<div class="transactions-page-container">
+    <h2>Hesap Hareketleri</h2>
+
+    <bank-card title="Hareket Filtreleme & Arama" variant="default" card-id="card-tx-search">
+        <form method="get" asp-controller="Transactions" asp-action="Index" id="form-search-transactions">
+            <div style="display:flex; gap:16px; align-items:flex-end;">
+                <div class="form-group" style="flex:2; margin-bottom:0;">
+                    <label for="input-search-query" class="form-label">Arama (Açıklama / Referans No)</label>
+                    <input type="text" name="q" id="input-search-query" class="form-control" value="@ViewBag.SearchQuery" placeholder="Örn: Kira, Maaş, REF-..." />
+                </div>
+                <div class="form-group" style="flex:1; margin-bottom:0;">
+                    <label for="select-tx-type" class="form-label">İşlem Türü</label>
+                    <select name="type" id="select-tx-type" class="form-control" onchange="location.href='/transactions?type='+this.value">
+                        <option value="">Tümü</option>
+                        <option value="Deposit" selected="@(ViewBag.SelectedType == "Deposit")">Para Yatırma</option>
+                        <option value="TransferIn" selected="@(ViewBag.SelectedType == "TransferIn")">Gelen Transfer</option>
+                        <option value="TransferOut" selected="@(ViewBag.SelectedType == "TransferOut")">Giden Transfer</option>
+                        <option value="Payment" selected="@(ViewBag.SelectedType == "Payment")">Fatura / Ödeme</option>
+                    </select>
+                </div>
+                <div style="margin-bottom:0;">
+                    <button type="submit" class="btn btn-primary" id="btn-submit-tx-search">Ara</button>
+                    <a asp-controller="Transactions" asp-action="Index" class="btn btn-outline" id="btn-reset-tx-search" style="margin-left:4px;">Temizle</a>
+                </div>
+            </div>
+        </form>
+    </bank-card>
+
+    <bank-card title="İşlem Listesi" variant="default" card-id="card-tx-results">
+        <table class="table" id="transactions-full-table">
+            <thead>
+                <tr>
+                    <th>Tarih</th>
+                    <th>Açıklama</th>
+                    <th>Tür</th>
+                    <th>Tutar</th>
+                    <th>Detay</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" style="text-align:center; color:#64748b; padding:24px;">Kayıt bulunamadı.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var tx in Model)
+                    {
+                        <partial name="_TransactionRow" model="tx" />
+                    }
+                }
+            </tbody>
+        </table>
+    </bank-card>
+</div>

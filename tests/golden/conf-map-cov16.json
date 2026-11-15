@@ -1,0 +1,255 @@
+{
+  "package": "conf-map-cov16",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "DATA/EF/Dapper"
+  ],
+  "fixtureHash": "fb27f6eaa0a10dca3bf11e780bc8964f96c8675a3fc3ccc28b0f813b0aa24316",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "pos_gecmis",
+      "input": {
+        "page": "/api/v1/sayaclar/1/gecmis",
+        "selector": "GET /api/v1/sayaclar/{id}/gecmis",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.94,
+          "symbol": "GET /api/v1/sayaclar/{id:int}/gecmis",
+          "route": "/api/v1/sayaclar/{id:int}/gecmis",
+          "reasons": [
+            "HTTP_ENTRY_INPUT"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.94,
+          "symbol": "SayacApiController.GetSayacGecmisi(int id)",
+          "route": "/api/v1/sayaclar/{id:int}/gecmis",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.92,
+          "symbol": "DapperSayacRepository.GetByAboneIdAsync(int aboneId)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_84",
+            "DECLARED_RECEIVER_TYPE",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_CALL_TARGET_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SOURCE_CALL_REFERENCE_INDEPENDENT"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_sayac_gecmis",
+          "reasons": [
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "STATIC_SQL_SINGLE_TABLE",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pos_sayac",
+      "input": {
+        "page": "/api/v1/sayaclar/1",
+        "selector": "GET /api/v1/sayaclar/{id}",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.94,
+          "symbol": "GET /api/v1/sayaclar/{id:int}",
+          "route": "/api/v1/sayaclar/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_INPUT"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "MapGet lambda",
+          "route": "/api/v1/sayaclar/{id:int}",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "MINIMAL_API_LAMBDA_SOURCE",
+            "MINIMAL_API_SINGLE_DI_DELEGATION_PROVEN",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "KesintiServisi.GetSayacByIdAsync(int id)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_23",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_sayac_tanim",
+          "reasons": [
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "STATIC_SQL_SINGLE_TABLE",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pos_saglik",
+      "input": {
+        "page": "/api/v1/sayaclar/1/saglik",
+        "selector": "GET /api/v1/sayaclar/{id}/saglik",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.94,
+          "symbol": "GET /api/v1/sayaclar/{id:int}/saglik",
+          "route": "/api/v1/sayaclar/{id:int}/saglik",
+          "reasons": [
+            "HTTP_ENTRY_INPUT"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.94,
+          "symbol": "SayacApiController.GetSaglik(int id)",
+          "route": "/api/v1/sayaclar/{id:int}/saglik",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "SaglikServisi.SorgulaAsync(int id, string kod)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_90",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_saglik_kayit",
+          "reasons": [
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "STATIC_SQL_SINGLE_TABLE",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pos_mediatr",
+      "input": {
+        "page": "/api/v1/kesinti-bildir",
+        "selector": "POST /api/v1/kesinti-bildir",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.94,
+          "symbol": "POST /api/v1/kesinti-bildir",
+          "route": "/api/v1/kesinti-bildir",
+          "reasons": [
+            "HTTP_ENTRY_INPUT"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "MapPost lambda",
+          "route": "/api/v1/kesinti-bildir",
+          "reasons": [
+            "HTTP_ENTRY_API_ACTION_SOURCE_BOUND",
+            "HTTP_ENTRY_ROUTE_UNIQUE",
+            "MINIMAL_API_LAMBDA_SOURCE",
+            "MINIMAL_API_RECIPE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "KesintiBildirHandler.Handle(KesintiBildirCommand command)",
+          "reasons": [
+            "MEDIATOR_HANDLER_UNIQUE",
+            "MEDIATOR_REQUEST_HANDLER_CANDIDATE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.92,
+          "symbol": "tbl_kesinti_kayit",
+          "reasons": [
+            "KNOWN_API_MODEL",
+            "STATIC_DATA_PATH_RESOLVED",
+            "STATIC_SQL_SINGLE_TABLE",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

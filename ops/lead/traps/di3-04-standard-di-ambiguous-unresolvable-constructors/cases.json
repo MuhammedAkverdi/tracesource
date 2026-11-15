@@ -1,0 +1,8 @@
+[
+  {
+    "id": "di3_04_standard_di_ambiguous_unresolvable_constructors_case",
+    "page": "/Store",
+    "selector": "#btn-fetch",
+    "interaction": "click"
+  }
+]

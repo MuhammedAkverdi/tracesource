@@ -1,0 +1,25 @@
+{
+  "trapId": "cov5-02-ternary-alert-dead-code",
+  "description": "In client JavaScript, window.alert(...) returns undefined (falsy); HTTP call inside truthy branch of alert(...) ? ... : null is unreachable dead code and must never produce high confidence confirmed chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "ACTION",
+      "symbol": "$.post"
+    },
+    {
+      "kind": "ENDPOINT",
+      "symbol": "/account/reset"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "AccountController.Reset"
+    }
+  ],
+  "forbiddenTables": [
+    "tbl_account"
+  ],
+  "forbiddenOperations": []
+}

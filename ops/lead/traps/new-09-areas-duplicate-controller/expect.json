@@ -1,0 +1,31 @@
+{
+  "trapId": "new-09-areas-duplicate-controller",
+  "description": "Route /admin/users/list must resolve to Admin.UsersController, never to root Portal.Controllers.UsersController",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "UsersController.List",
+      "file": "Portal/Areas/Admin/Controllers/UsersController.cs"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "UsersController.List",
+      "file": "Portal/Controllers/UsersController.cs"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

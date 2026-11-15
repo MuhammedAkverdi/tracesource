@@ -1,0 +1,8 @@
+[
+  {
+    "id": "legacy_12_wcf_proxy_client",
+    "page": "/loan",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

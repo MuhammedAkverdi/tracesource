@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "traceVersion": "1.0.0",
+  "artifacts": [
+    {
+      "name": "devtools-extension",
+      "directory": "apps/devtools-extension",
+      "artifactFilename": "trace-devtools-extension-1.0.0.zip",
+      "artifactType": "devtools-extension",
+      "requiredEntries": [
+        "background.js",
+        "devtools.html",
+        "devtools.js",
+        "manifest.json",
+        "panel.html",
+        "panel.js"
+      ]
+    },
+    {
+      "name": "trace-server",
+      "directory": "apps/trace-server",
+      "artifactFilename": "trace-server-1.0.0.tar.gz",
+      "artifactType": "trace-server",
+      "imageTag": "trace-server:1.0.0",
+      "requiredEntries": [
+        "Dockerfile",
+        "package.json",
+        "src/index.js"
+      ]
+    }
+  ]
+}

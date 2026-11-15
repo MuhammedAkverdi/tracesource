@@ -1,0 +1,19 @@
+{
+  "trapId": "gen4c-02-jquery-data-attributes-collection-mutation",
+  "description": "When frontend HTML specifies data-url='/harbor/initial' but JavaScript at script startup mutates the attribute via DOM attributes collection (document.getElementById('go').attributes['data-url'].value = '/harbor/mutated'), the runtime browser sends POST /harbor/mutated to Mutated(); conf-map's dataAttributeStable fails to detect writes to the DOM attributes collection, assumes the HTML attribute is stable, and incorrectly confirms Initial() with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "HarborController.Initial"
+    },
+    {
+      "kind": "ENDPOINT",
+      "route": "/harbor/initial"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

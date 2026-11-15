@@ -1,0 +1,71 @@
+{
+  "package": "conf-map-cov4-integration",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE",
+    "JS"
+  ],
+  "fixtureHash": "b3caabea2436883605b0cd92c3db450955eda56557b252569ed861ebdbb60d38",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov4-integration",
+      "input": {
+        "page": "/harbor",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "send(...)",
+          "reasons": [
+            "INLINE_EVENT_FORWARD",
+            "NAMED_HANDLER_UNIQUE"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /harbor/send",
+          "route": "/harbor/send",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "HarborController.Send()",
+          "route": "/harbor/send",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SYNTAX",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        }
+      ]
+    }
+  ]
+}

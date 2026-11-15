@@ -1,0 +1,18 @@
+{
+  "trapId": "cov2b-02-viewcomponent-taghelper-body-content-bypass",
+  "description": "Elements inside <vc:...> ViewComponent body are suppressed and not rendered in DOM; must not produce high confidence chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    },
+    {
+      "kind": "ACTION"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

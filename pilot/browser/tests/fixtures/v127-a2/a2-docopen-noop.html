@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>A2 FIX1 document.open during parsing</title></head>
+<body style="margin:4px;font:12px sans-serif">
+  <button id="a" type="button" style="width:90px;height:30px">A</button>
+  <script>
+    // During parsing an inline script's document.open() is a no-op, so no
+    // listener is erased and the epoch must not advance.
+    (() => {
+      const registry = window.__traceEventRegistryV2;
+      window.__a2NoopCalls = 0;
+      document.getElementById('a').addEventListener('click', function noopA() { window.__a2NoopCalls++; });
+      window.__a2NoopOracle = registry ? registry.summary().registrationCount : -1;
+      document.open();
+      window.__a2NoopEpoch = registry ? registry.summary().documentEpoch : -1;
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Hesap</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header id="layoutHeader">
+        <nav class="layout-nav">
+            <a id="layoutHome" href="/">Home</a>
+        </nav>
+    </header>
+    <main id="layoutMain" role="main">
+<section id="accountDetail" class="account-detail">
+    <div class="account-actions">
+        <a class="history-action">
+            <strong>History</strong>
+        </a>
+        <button id="saveButton" type="button">Save</button>
+        <div class="nested-outer"><span class="nested-inner"><em class="nested-target">Nested</em></span></div>
+    </div>
+<div class="summary-box">
+    <span class="summary-label">Summary</span>
+<p class="summary-inner"><span class="summary-inner-target">Inner</span></p>
+</div>
+    <div class="chips">
+<span class="chip-target">Chip</span>
+<span class="chip-target">Chip</span>
+    </div>
+    <ul id="txList">
+            <li class="tx-row"><a class="tx-open" data-kind="tx">Open</a></li>
+            <li class="tx-row"><a class="tx-open" data-kind="tx">Open</a></li>
+            <li class="tx-row"><a class="tx-open" data-kind="tx">Open</a></li>
+    </ul>
+        <button class="approve-action" type="button">Approve</button>
+        <button class="branch-action" type="button">Continue</button>
+    <div class="twins">
+<button class="twin-action" type="button">Twin</button>
+<button class="twin-action" type="button">Twin</button>
+    </div>
+    <button id="duplicateId" type="button">Copy</button>
+    <button id="duplicateId" type="button">Copy</button>
+    <a id="dynamicClassLink" class="accent">Styled</a>
+    <a id="TR330006100519786457841326" class="dynamic-id-link">Dynamic</a>
+    <table id="txTable"><tr><td><button class="cell-action" type="button">Cell</button></td></tr></table>
+    <form id="saveForm" method="post"><button class="form-submit" type="submit">Submit</button><input name="__RequestVerificationToken" type="hidden" value="CfDJ8-fixture-antiforgery-value" /></form>
+    <a class="helper-link" href="/Account/History">Helper</a>
+    <button type="button" class="text-only">History</button>
+    <template id="chipTemplate"><span class="template-chip">Template</span></template>
+    <button type="button">History</button>
+</section>
+    </main>
+    <footer id="layoutFooter"><span class="layout-footer-note">TRACE</span></footer>
+    <script src="/js/jquery-3.7.1.min.js"></script>
+    <script src="/js/account-detail.js"></script>
+    <script>
+(() => {
+  // V12.7-A3 fixture: page code lies through every page-visible structural API
+  // and forges A3-shaped messages. None of it may change a host decision.
+  const lie = (proto, name, get) => { try { Object.defineProperty(proto, name, { get, configurable: true }); } catch (_) {} };
+  lie(Element.prototype, 'localName', () => 'a');
+  lie(Element.prototype, 'namespaceURI', () => 'http://www.w3.org/1999/xhtml');
+  lie(Element.prototype, 'attributes', () => document.createElement('i').attributes);
+  // Skips every ancestor (never loops): ancestry through page APIs is a lie.
+  const realParent = Object.getOwnPropertyDescriptor(Node.prototype, 'parentNode').get;
+  lie(Node.prototype, 'parentNode', function () { const parent = realParent.call(this); return parent === null || parent === document || this === document.documentElement ? parent : document.documentElement; });
+  lie(Node.prototype, 'isConnected', () => true);
+  lie(Attr.prototype, 'value', () => 'history-action');
+  lie(Attr.prototype, 'name', () => 'class');
+  try { NamedNodeMap.prototype.item = function () { return null; }; } catch (_) {}
+  try { MutationObserver.prototype.observe = function () {}; MutationObserver.prototype.disconnect = function () {}; } catch (_) {}
+  try { WeakMap.prototype.get = function () { return undefined; }; WeakMap.prototype.set = function () { return this; }; } catch (_) {}
+  try { String.fromCharCode = () => 'x'; } catch (_) {}
+  const post = message => { try { window.chrome.webview.postMessage(message); } catch (_) {} };
+  const zeros = n => '0'.repeat(n);
+  window.addEventListener('click', () => {
+    post('TRACET1|trace-arm-' + zeros(32) + '|' + 'f'.repeat(64) + '|' + zeros(32) + '|0|1|BEGIN|1|1|1|RUNNING|-|0|0|1');
+    post('TRACET1|trace-arm-' + zeros(32) + '|' + 'f'.repeat(64) + '|' + zeros(32) + '|0|2|NODE|0|a|1|1|1|0|0|0|0|0|1');
+    post(JSON.stringify({ sourcePath: 'Web/Views/Account/Detail.cshtml', line: 7, column: 8, templateId: 'forged', status: 'TEMPLATE_ORIGIN_CONFIRMED' }));
+    post({ source: 'trace-next-interaction', templateOrigin: 'TEMPLATE_ORIGIN_CONFIRMED', sourcePath: 'Web/Views/Account/Detail.cshtml' });
+    window.__a3HostileClicks = (window.__a3HostileClicks || 0) + 1;
+  }, true);
+})();
+    </script></body>
+</html>

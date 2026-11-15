@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2d_04_unref_project_model",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

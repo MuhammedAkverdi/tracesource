@@ -1,0 +1,15 @@
+{
+  "trapId": "cov1-02-conditional-switch-route",
+  "description": "Conditional route registration inside switch(env) must not produce high confidence route proof",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.90
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

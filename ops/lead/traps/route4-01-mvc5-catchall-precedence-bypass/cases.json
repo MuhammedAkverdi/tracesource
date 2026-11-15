@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route4_01_catchall_precedence",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

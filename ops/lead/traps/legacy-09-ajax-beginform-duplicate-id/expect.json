@@ -1,0 +1,32 @@
+{
+  "trapId": "legacy-09-ajax-beginform-duplicate-id",
+  "description": "Ajax.BeginForm with id=payForm in /invoices must not route to SalaryController.PaySalary with high confidence",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "HANDLER"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "InvoiceController"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "SalaryController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

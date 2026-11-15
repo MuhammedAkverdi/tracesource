@@ -1,0 +1,8 @@
+[
+  {
+    "id": "trap_httpclient_baseaddr",
+    "page": "/gateway",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

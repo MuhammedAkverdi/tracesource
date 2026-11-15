@@ -1,0 +1,15 @@
+{
+  "trapId": "cov1-01-jquery-dynamic-selector",
+  "description": "Dynamic jQuery target selector ($('#item-' + id)) must not produce high confidence local effect",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "ACTION",
+      "symbol": "$().hide(...)"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,46 @@
+@model Bank.Web.Models.TransactionViewModel
+@{
+    ViewBag.ActiveMenu = "Transactions";
+}
+
+<div class="transaction-detail-container">
+    <div style="margin-bottom:16px;">
+        <a asp-controller="Transactions" asp-action="Index" class="btn btn-outline" id="link-back-transactions">&larr; Hareketlere Dön</a>
+    </div>
+
+    <bank-card title="@($"İşlem Dekontu: {Model.ReferenceNumber}")" variant="primary" card-id="card-tx-detail">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:20px;">
+            <div>
+                <small style="color:#64748b;">Referans Numarası</small>
+                <div style="font-weight:bold; font-size:15px;" id="tx-ref-number">@Model.ReferenceNumber</div>
+            </div>
+            <div>
+                <small style="color:#64748b;">İşlem Tarihi</small>
+                <div style="font-weight:bold; font-size:15px;">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm:ss")</div>
+            </div>
+            <div>
+                <small style="color:#64748b;">İşlem Türü</small>
+                <div>@Html.Raw(Model.FormattedBadgeHtml)</div>
+            </div>
+            <div>
+                <small style="color:#64748b;">Tutar</small>
+                <div style="font-weight:bold; font-size:18px; color:@(Model.TransactionType == "TransferOut" || Model.TransactionType == "Payment" ? "#c5221f" : "#137333");">
+                    @Model.FormattedAmount
+                </div>
+            </div>
+            <div style="grid-column: 1 / -1;">
+                <small style="color:#64748b;">Açıklama</small>
+                <div style="font-size:15px; font-weight:500;">@Model.Description</div>
+            </div>
+        </div>
+
+        <div style="border-top:1px solid #edf2f7; padding-top:14px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <a asp-controller="Accounts" asp-action="Detail" asp-route-id="@Model.AccountId" class="btn btn-outline" id="link-tx-account-detail">İlgili Hesaba Git</a>
+            </div>
+            <div>
+                <button type="button" class="btn btn-primary" id="btn-print-receipt" onclick="printReceipt('@Model.ReferenceNumber')">Dekont Yazdır</button>
+            </div>
+        </div>
+    </bank-card>
+</div>

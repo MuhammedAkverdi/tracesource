@@ -1,0 +1,19 @@
+{
+  "trapId": "gen4b-02-jquery-unloaded-missing-script",
+  "description": "When view does not load or reference the jQuery library script, client code using $('#go').on('click', ...) throws ReferenceError: $ is not defined at runtime and event listener is never registered; conf-map confirms jQuery handler and action with >= 0.90 confidence without verifying that jQuery is loaded in the page",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "HANDLER",
+      "symbol": "jQuery.on"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "HomeController.Send"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "c_after_exit",
+    "page": "/Home/Index",
+    "selector": "#b_save",
+    "interaction": "submit"
+  }
+]

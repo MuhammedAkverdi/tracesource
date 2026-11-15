@@ -1,0 +1,10 @@
+{
+  "trapId": "di1-03-di-factory-lambda-override-ignored",
+  "description": "AddScoped lambda factory override must not be ignored producing chainConfidence >= 0.90 for overridden initial registration",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

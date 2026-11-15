@@ -1,0 +1,31 @@
+{
+  "name": "@trace/frontend-instrumenter",
+  "version": "1.0.0",
+  "description": "Deterministic TRACE instrumentation for Vite frontends",
+  "type": "module",
+  "main": "./src/public.js",
+  "exports": {
+    ".": "./src/public.js",
+    "./vite": "./src/vite-plugin.js"
+  },
+  "files": [
+    "src/index.js",
+    "src/public.js",
+    "src/vite-plugin.js"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test src/__tests__/instrumenter.test.js"
+  },
+  "peerDependencies": {
+    "vite": ">=5.0.0"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

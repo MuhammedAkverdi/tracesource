@@ -1,0 +1,10 @@
+{
+  "trapId": "cov3-03-ignoreroute-catchall-bypass",
+  "description": "Request matching IgnoreRoute catchall pattern (admin/{*pathInfo}) must remain low confidence (< 0.90)",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

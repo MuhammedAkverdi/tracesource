@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route3_01_area_duplicate_controller",
+    "page": "/Home/Index",
+    "selector": "#link",
+    "interaction": "click"
+  }
+]

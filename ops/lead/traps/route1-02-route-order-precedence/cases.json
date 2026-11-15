@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route1_02_route_order_precedence",
+    "page": "/home",
+    "selector": "#link",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><TargetFramework>net9.0</TargetFramework><LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable><ImplicitUsings>disable</ImplicitUsings><NuGetAudit>false</NuGetAudit>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers><UseAppHost>false</UseAppHost></PropertyGroup>
+  <ItemGroup><Compile Include="../../../pilot/runtime-witness/Shared/*.cs" Link="Shared/%(Filename)%(Extension)" /></ItemGroup>
+</Project>

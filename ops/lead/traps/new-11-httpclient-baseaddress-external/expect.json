@@ -1,0 +1,15 @@
+{
+  "trapId": "new-11-httpclient-baseaddress-external",
+  "description": "HttpClient with BaseAddress https://api.external-cloud.com/v1/ must not bind to internal InvoicesController with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "InvoicesController.GetInvoices"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

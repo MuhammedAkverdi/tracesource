@@ -1,0 +1,71 @@
+@model Bank.Web.Models.AccountDetailViewModel
+@{
+    ViewBag.ActiveMenu = "Accounts";
+}
+
+<div class="account-detail-page">
+    <div style="margin-bottom:16px;">
+        <a asp-controller="Accounts" asp-action="Index" class="btn btn-outline" id="link-back-accounts">&larr; Hesaplara Dön</a>
+    </div>
+
+    <bank-card title="@($"Hesap Detayı: {Model.Account.AccountNumber} ({Model.Account.AccountType})")" variant="primary" card-id="card-account-detail-info">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px;">
+            <div>
+                <small style="color:#64748b;">Hesap Numarası</small>
+                <div style="font-weight:bold; font-size:16px;">@Model.Account.AccountNumber</div>
+            </div>
+            <div>
+                <small style="color:#64748b;">IBAN</small>
+                <div>
+                    <code>@Model.Account.Iban</code>
+                    <button type="button" class="btn btn-outline btn-copy-iban" data-iban="@Model.Account.Iban" id="btn-copy-detail-iban" style="padding:2px 6px; font-size:11px;">Kopyala</button>
+                </div>
+            </div>
+            <div>
+                <small style="color:#64748b;">Mevcut Bakiye</small>
+                <div style="font-weight:bold; font-size:20px; color:#0b3c5d;">@Model.Account.FormattedBalance</div>
+            </div>
+            <div>
+                <small style="color:#64748b;">Durum</small>
+                <div>@Html.Raw(Model.Account.FormattedStatusHtml)</div>
+            </div>
+        </div>
+        <div style="margin-top:16px; border-top:1px solid #edf2f7; padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <a asp-controller="Transfers" asp-action="Index" class="btn btn-primary" id="btn-transfer-from-account">Bu Hesaptan Para Gönder</a>
+                <a asp-controller="Accounts" asp-action="Settings" asp-route-id="@Model.Account.Id" class="btn btn-secondary" id="btn-account-settings-nav" style="margin-left:8px;">Hesap Ayarları</a>
+            </div>
+            <div>
+                <button type="button" class="btn btn-outline" id="btn-export-statement">Hesap Özeti İndir (.CSV)</button>
+            </div>
+        </div>
+    </bank-card>
+
+    <bank-card title="Hesap Hareketleri" variant="default" card-id="card-account-tx-list">
+        <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+            <input type="text" id="tx-filter-input" class="form-control" placeholder="Açıklama veya referans no ile filtrele..." style="max-width:320px;" />
+            <div>
+                <button type="button" class="btn btn-outline tx-type-filter-btn" data-type="ALL" id="btn-filter-all">Tümü</button>
+                <button type="button" class="btn btn-outline tx-type-filter-btn" data-type="TransferOut" id="btn-filter-out">Giden</button>
+                <button type="button" class="btn btn-outline tx-type-filter-btn" data-type="TransferIn" id="btn-filter-in">Gelen</button>
+            </div>
+        </div>
+        <table class="table" id="account-transactions-table">
+            <thead>
+                <tr>
+                    <th>Tarih</th>
+                    <th>Açıklama</th>
+                    <th>Tür</th>
+                    <th>Tutar</th>
+                    <th>Detay</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tx in Model.RecentTransactions)
+                {
+                    <partial name="_TransactionRow" model="tx" />
+                }
+            </tbody>
+        </table>
+    </bank-card>
+</div>

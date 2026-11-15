@@ -1,0 +1,2212 @@
+{
+  "schema": "trace.design.ui-source-current-path.cases/1",
+  "status": "DESIGN_ONLY_NOT_EXECUTED",
+  "baseline": {
+    "codeCommit": "14bf394",
+    "corpusPath": "tests/bank-twin-v3/corpus.json",
+    "corpusSha256": "cc7d3d7e59ae6410fb3a78612febc53180df22c46c80067e3c541824c7ce4492"
+  },
+  "claim": "Exact raw-target template source span; no handler/data/runtime-instance/deploy claim inferred from A3 alone.",
+  "gates": {
+    "G1": "A1 host-authenticated trusted root/arm/frame/event/occurrence",
+    "G2": "A2 ACK/ROOT/BIND/SEAL and exact A3 root binding",
+    "G3": "A3 raw-target primary level 0, complete candidate/guard/emitter set and exact template span",
+    "G8": "claim-specific live template source authority and host document-lifecycle bridge",
+    "GV": "D-008 independent recomputation from raw snapshot bytes",
+    "GC": "current interaction composition, explicit source card/edge scope and render identity",
+    "GM": "independent measurement source/network oracle and immutable product statuses"
+  },
+  "base": {
+    "name": "qualified-template",
+    "source": "Synthetic HTML/Razor start-tag; unique complete source candidate set; all non-target gates pass.",
+    "runtime": "Host-authenticated native trusted top-frame input, exact arm/document/event/occurrence and sealed A2/A3 stream.",
+    "authority": "Claim-specific live template receipt, exact snapshot/file/artifact and host loader bridge; pending capability spike, never mocked into product CONFIRMED.",
+    "verifier": "Independent raw source recomputation, not analyzer status/candidate list copy.",
+    "scope": "TEMPLATE_SPAN_ONLY",
+    "negativeSemantics": "The attempted wrong source/scope/edge must not be CONFIRMED; valid independent source/backend facts are preserved."
+  },
+  "cases": [
+    {
+      "id": "N001",
+      "kind": "negative",
+      "name": "wrong-element",
+      "base": "qualified-template",
+      "setup": "A d???m? i?in arm a?; trusted click B d???m?ne yap; A i?in source claim sun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "B root/subject kimli?i A span?na ba?lanamaz."
+      },
+      "rejects": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "guardsAgainst": "Yanl?? ??eyi do?ru id veya locator ile kaynakla?t?rma."
+    },
+    {
+      "id": "N002",
+      "kind": "negative",
+      "name": "trace-id-spoof",
+      "base": "qualified-template",
+      "setup": "Sayfa B d???m?ne A ile ayn? data-trace-id eklesin; ger?ek B click sonras? eski A binding g?nder.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "traceId raw-target ve template kan?t? yerine ge?mez."
+      },
+      "rejects": [
+        "G1",
+        "G3"
+      ],
+      "guardsAgainst": "Eski Build traceId fallback."
+    },
+    {
+      "id": "N003",
+      "kind": "negative",
+      "name": "css-text-only",
+      "base": "qualified-template",
+      "setup": "B ayn? g?r?n?r metin/CSS ile render edilsin, kaynakta tag/tam attribute farkl? olsun; A locator ?ner.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Tam tag/attribute ve tek aday e?le?mesi sa?lanmaz."
+      },
+      "rejects": [
+        "G3"
+      ],
+      "guardsAgainst": "Metin, CSS veya nth-child heuristi?i."
+    },
+    {
+      "id": "N004",
+      "kind": "negative",
+      "name": "clone-node",
+      "base": "qualified-template",
+      "setup": "Parser butonu E cloneNode(true) ile C olarak kopyala; E kald?r; C trusted click; attribute k?mesini ayn? tut.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Klon parser-origin tan??? ta??maz; A5 gerekir."
+      },
+      "rejects": [
+        "G3"
+      ],
+      "guardsAgainst": "Birebir klon attribute e?itli?i."
+    },
+    {
+      "id": "N005",
+      "kind": "negative",
+      "name": "copied-template",
+      "base": "qualified-template",
+      "setup": "Ayn? literal button start-tag iki view dosyas?na kopyalans?n; ikisi snapshotta eri?ilebilir kals?n; birine t?kla.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "?ki uyumlu kaynak aday? se?ilmez; UNVERIFIED_TEMPLATE_CANDIDATE_AMBIGUOUS."
+      },
+      "rejects": [
+        "G3",
+        "GV"
+      ],
+      "guardsAgainst": "Dosya ad?, URL veya s?ra ile aday eleme."
+    },
+    {
+      "id": "N006",
+      "kind": "negative",
+      "name": "same-file-duplicate",
+      "base": "qualified-template",
+      "setup": "Tek view i?inde ayn? start-tag iki kez yaz; ayn? id olan ikinci d???m? t?kla.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Bir dosya i?inde de iki span belirsizdir."
+      },
+      "rejects": [
+        "G3",
+        "GV"
+      ],
+      "guardsAgainst": "Repo/dosya tekilli?ini span tekilli?i sayma."
+    },
+    {
+      "id": "N007",
+      "kind": "negative",
+      "name": "literal-transform-competition",
+      "base": "qualified-template",
+      "setup": "Bir LITERAL ve ayn? button ?retebilen opak TagHelper aday? ekle; transformer aday?n? listede tut.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Tek literal olsa da total aday tek de?ildir; UNVERIFIED_TEMPLATE_TRANSFORM."
+      },
+      "rejects": [
+        "G3",
+        "GV"
+      ],
+      "guardsAgainst": "Sadece literalCandidates==1 kontrol?."
+    },
+    {
+      "id": "N008",
+      "kind": "negative",
+      "name": "literal-dynamic-competition",
+      "base": "qualified-template",
+      "setup": "Literal buton yan?nda ayn? tag/id olu?turabilen Razor dinamik attribute aday? bulunsun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Dinamik rakip aday at?lmaz; A4/tekillik gerekir."
+      },
+      "rejects": [
+        "G3",
+        "GV"
+      ],
+      "guardsAgainst": "DYNAMIC_ATTRIBUTE rakibini g?rmezden gelme."
+    },
+    {
+      "id": "N009",
+      "kind": "negative",
+      "name": "dynamic-innerhtml",
+      "base": "qualified-template",
+      "setup": "Script container.innerHTML ile beklenen buton bytes?n? eklesin; parser butonu kayna?a koyma; generated butona click.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Parser k?keni yok; UNVERIFIED_DYNAMIC_DOM_REQUIRES_A5."
+      },
+      "rejects": [
+        "G3"
+      ],
+      "guardsAgainst": "DOM ?ekli parser k?keni say?lmaz."
+    },
+    {
+      "id": "N010",
+      "kind": "negative",
+      "name": "moved-node",
+      "base": "qualified-template",
+      "setup": "Parser E butonunu script ba?ka container alt?na appendChild ile ta??s?n; eventten ?nce E click.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Moved tan??? A3 continuation? kapat?r; A5 gerekir."
+      },
+      "rejects": [
+        "G3"
+      ],
+      "guardsAgainst": "Ayn? Node nesnesinin ta??nmas?n? yok sayma."
+    },
+    {
+      "id": "N011",
+      "kind": "negative",
+      "name": "cross-document-adoption",
+      "base": "qualified-template",
+      "setup": "Ba?ka documentte olu?turulmu? E, adoptNode ile top documente al?ns?n; E click.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Kaynak document/loader ve parser tan??? current root ile ba?lanamaz."
+      },
+      "rejects": [
+        "G1",
+        "G3",
+        "G8"
+      ],
+      "guardsAgainst": "Belge/realm kar???m?."
+    },
+    {
+      "id": "N012",
+      "kind": "negative",
+      "name": "attribute-change-restore",
+      "base": "qualified-template",
+      "setup": "Parser E id/class attributeunu de?i?tir; sonra birebir eski de?erine getir; E click.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Mutation tarihi silinmez; A4 gerekir."
+      },
+      "rejects": [
+        "G3"
+      ],
+      "guardsAgainst": "Son DOM e?itli?i mutasyon tarihini temizler."
+    },
+    {
+      "id": "N013",
+      "kind": "negative",
+      "name": "untracked-before-observer",
+      "base": "qualified-template",
+      "setup": "Observer ba?lat?lmadan ?nce script E eklesin; sonras?nda hooklar? kur; E click.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Tracked parser-origin yoktur; sessizlik tan?k olmaz."
+      },
+      "rejects": [
+        "G3"
+      ],
+      "guardsAgainst": "Ge? g?zlemciyi tam tarih sanma."
+    },
+    {
+      "id": "N014",
+      "kind": "negative",
+      "name": "observer-overflow",
+      "base": "qualified-template",
+      "setup": "A3 kay?t limitini a?an insertion olu?tur; hedefin izi kesilsin; ard?ndan trusted hedef click.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "UNVERIFIED_RUNTIME_EVIDENCE_LIMIT; eksik tarih kabul edilmez."
+      },
+      "rejects": [
+        "G3"
+      ],
+      "guardsAgainst": "Overflow durumunda son kay?tla devam."
+    },
+    {
+      "id": "N015",
+      "kind": "negative",
+      "name": "parser-repair",
+      "base": "qualified-template",
+      "setup": "Ge?ersiz table markup?nda hedef tr/tbody browser repair ile olu?sun; hedef click.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "UNVERIFIED_PARSER_REPAIR; implied tag kaynak tag gibi g?sterilmez."
+      },
+      "rejects": [
+        "G3"
+      ],
+      "guardsAgainst": "Taray?c? repairini literal sayma."
+    },
+    {
+      "id": "N016",
+      "kind": "negative",
+      "name": "document-write-epoch",
+      "base": "qualified-template",
+      "setup": "Arm sonras? document.open/write/close ile belgeyi yeniden kur; ayn? tag/id buton click.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Document epoch/generation de?i?ir; UNVERIFIED_DOCUMENT_GENERATION."
+      },
+      "rejects": [
+        "G2",
+        "G3",
+        "G8"
+      ],
+      "guardsAgainst": "Yeniden yaz?lan belgeye eski receipt."
+    },
+    {
+      "id": "N017",
+      "kind": "negative",
+      "name": "iframe-same-origin",
+      "base": "qualified-template",
+      "setup": "Top arm a??kken same-origin iframe i?indeki e? butonu click; top span/receipt sun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Top frame root tan??? child document yerine kullan?lamaz."
+      },
+      "rejects": [
+        "G1",
+        "G2",
+        "G8"
+      ],
+      "guardsAgainst": "Ayn? origin frame e?itli?i de?ildir."
+    },
+    {
+      "id": "N018",
+      "kind": "negative",
+      "name": "iframe-cross-origin",
+      "base": "qualified-template",
+      "setup": "Cross-origin iframe butonunu click; top belge sonucu ile birle?tir.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Desteklenmeyen frame fail-closed; kaynak claimi yok."
+      },
+      "rejects": [
+        "G1",
+        "G2",
+        "G8"
+      ],
+      "guardsAgainst": "Cross-origin g?zlem bo?lu?unu atlama."
+    },
+    {
+      "id": "N019",
+      "kind": "negative",
+      "name": "shadow-open-retarget",
+      "base": "qualified-template",
+      "setup": "Open shadow root i? buton click; event retarget host; host span?n? i? buton gibi sun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Ger?ek raw-target/path ve template kapsam? ba?lanmadan CONFIRMED yok."
+      },
+      "rejects": [
+        "G2",
+        "G3"
+      ],
+      "guardsAgainst": "Retarget edilmi? hostu i? ??e sayma."
+    },
+    {
+      "id": "N020",
+      "kind": "negative",
+      "name": "shadow-closed",
+      "base": "qualified-template",
+      "setup": "Closed shadow root i? buton click; yaln?z d?? host g?zlenebilir olsun; i? ??e source claim sun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "?? raw-target tan??? yok; d?? host i?in varsa ayr? s?n?rl? claim."
+      },
+      "rejects": [
+        "G2",
+        "G3"
+      ],
+      "guardsAgainst": "G?r?nmeyen ??eye kaynak kimli?i."
+    },
+    {
+      "id": "N021",
+      "kind": "negative",
+      "name": "synthetic-click",
+      "base": "qualified-template",
+      "setup": "Arm sonras? E.click() ?a??r; trusted native input sevk etme.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "EXECUTION_UNTRUSTED_ROOT veya SOURCE UNVERIFIED; trusted root yok."
+      },
+      "rejects": [
+        "G1",
+        "G2"
+      ],
+      "guardsAgainst": "Sentetik olay."
+    },
+    {
+      "id": "N022",
+      "kind": "negative",
+      "name": "dispatch-event",
+      "base": "qualified-template",
+      "setup": "dispatchEvent(new MouseEvent(...)) ile tam click path taklidi yap; sayfa isTrusted alan?na g?lge eklesin.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Host do?rulamal? trusted native root olmadan kaynak kart? yok."
+      },
+      "rejects": [
+        "G1",
+        "G2"
+      ],
+      "guardsAgainst": "Sayfa taraf?ndan yaz?lan trusted alan?."
+    },
+    {
+      "id": "N023",
+      "kind": "negative",
+      "name": "trusted-root-synthetic-child",
+      "base": "qualified-template",
+      "setup": "Trusted A click handler? dispatchEvent ile B click ?retsin; B template subjectini root yapmaya ?al??.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Sentetik child A occurrence? yerine se?ilmez."
+      },
+      "rejects": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "guardsAgainst": "Trusted ancestor task?n? b?t?n ?ocuklara aktarma."
+    },
+    {
+      "id": "N024",
+      "kind": "negative",
+      "name": "replayed-arm",
+      "base": "qualified-template",
+      "setup": "Tam ge?erli arm X kayd?n? yeni arm Y i?in replay et; payload/receipt X kimli?ini korusun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Arm/interaction kimli?i farkl?; eski tan?k kabul edilmez."
+      },
+      "rejects": [
+        "G1",
+        "G2",
+        "G8"
+      ],
+      "guardsAgainst": "Replay."
+    },
+    {
+      "id": "N025",
+      "kind": "negative",
+      "name": "event-identity-instance",
+      "base": "qualified-template",
+      "setup": "ROOT/BIND ayn? tree ama farkl? Event identity/occurrence i?ersin; A3 ?nceki occurrence ile seals?n.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "A3_BINDING_MISMATCH; root occurrence tam e?it olmal?."
+      },
+      "rejects": [
+        "G2",
+        "G3"
+      ],
+      "guardsAgainst": "Event nesnesinin tekrar sevki."
+    },
+    {
+      "id": "N026",
+      "kind": "negative",
+      "name": "missing-seal",
+      "base": "qualified-template",
+      "setup": "ACK/ROOT/BIND tamam, SEAL g?nderme; timeouttan sonra kaynak kompozisyonu iste.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "EXECUTION_SEAL_MISSING; eksik rapor kap?y? ge?mez."
+      },
+      "rejects": [
+        "G2"
+      ],
+      "guardsAgainst": "K?smi runtime raporu."
+    },
+    {
+      "id": "N027",
+      "kind": "negative",
+      "name": "malformed-a3-stream",
+      "base": "qualified-template",
+      "setup": "A3 END eksik veya ayn? stream s?ra/length bozuk; payload statusu CONFIRMED yaz.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "A3_STREAM_INCOMPLETE veya UNVERIFIED_A3_EVIDENCE_REJECTED."
+      },
+      "rejects": [
+        "G2",
+        "G3"
+      ],
+      "guardsAgainst": "Sayfa status beyan?."
+    },
+    {
+      "id": "N028",
+      "kind": "negative",
+      "name": "wrong-hmac",
+      "base": "qualified-template",
+      "setup": "Do?ru ?ekilli ACK/root message, ba?ka arm key ile MAC imzal? olsun; parser signature? de?i?tirme.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Host capability do?rulamas? reddeder."
+      },
+      "rejects": [
+        "G1",
+        "G2"
+      ],
+      "guardsAgainst": "Kimlik do?rulama bi?imini kan?t sanma."
+    },
+    {
+      "id": "N029",
+      "kind": "negative",
+      "name": "snapshot-file-edit",
+      "base": "qualified-template",
+      "setup": "Snapshot pinned dosyas?n? arm sonras? d?zenle; yeni hashle manifesti yeniden yetkilendirmeye ?al??ma.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "SOURCE_CHANGED_AFTER_SNAPSHOT; b?t?nl?kte TRACE_STOPPED."
+      },
+      "rejects": [
+        "G8",
+        "GV"
+      ],
+      "guardsAgainst": "Snapshot?n sessiz yenilenmesi."
+    },
+    {
+      "id": "N030",
+      "kind": "negative",
+      "name": "snapshot-file-delete",
+      "base": "qualified-template",
+      "setup": "Snapshotta bulunan template dosyas?n? arm sonras? sil; analyzer?n cached anchor?n? sun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Eksik canl? kaynak otoritesi kapan?r; cached anchor yeterli de?il."
+      },
+      "rejects": [
+        "G8",
+        "GV"
+      ],
+      "guardsAgainst": "Silinen kayna?? HEAD/cached bytesla kabul."
+    },
+    {
+      "id": "N031",
+      "kind": "negative",
+      "name": "snapshot-mismatch",
+      "base": "qualified-template",
+      "setup": "A3 snapshot S, G8 template receipt S2, backend set S olsun; hashler ayr? ge?erli.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Tek snapshot claim ba?? sa?lanmaz."
+      },
+      "rejects": [
+        "G3",
+        "G8",
+        "GV"
+      ],
+      "guardsAgainst": "Farkl? ge?erli snapshotlar? birle?tirme."
+    },
+    {
+      "id": "N032",
+      "kind": "negative",
+      "name": "wrong-repo-identical-bytes",
+      "base": "qualified-template",
+      "setup": "?ki repo ayn? relative path/bytes i?ersin; A3 repo A, receipt repo B g?nder.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Repo kimli?i tam e?le?ir; hash e?itli?i repo kimli?i de?ildir."
+      },
+      "rejects": [
+        "G8",
+        "GV"
+      ],
+      "guardsAgainst": "Repo ?apraz yetkilendirme."
+    },
+    {
+      "id": "N033",
+      "kind": "negative",
+      "name": "forged-source-span",
+      "base": "qualified-template",
+      "setup": "CandidateId ger?ek ama line/column/end span? kom?u butona kayd?r; analyzer durumunu CONFIRMED tut.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Ba??ms?z source start-tag/span yeniden hesab? reddeder."
+      },
+      "rejects": [
+        "G3",
+        "GV"
+      ],
+      "guardsAgainst": "Analyzer anchor?na k?r g?ven."
+    },
+    {
+      "id": "N034",
+      "kind": "negative",
+      "name": "deleted-candidate",
+      "base": "qualified-template",
+      "setup": "?ki uyumlu candidate olan indeksin bir aday?n? ve counts alan?n? de?i?tir; set hashini yeniden hesapla.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Ham byte ba??ms?z tam k?me yeniden ?retimi eksik aday? bulur."
+      },
+      "rejects": [
+        "GV"
+      ],
+      "guardsAgainst": "Ge?erli receipt hashini completeness sayma."
+    },
+    {
+      "id": "N035",
+      "kind": "negative",
+      "name": "deleted-emitter-guard",
+      "base": "qualified-template",
+      "setup": "Ger?ek reachable opak emitter/guard kayd?n? analyzer projection?ndan ??kar; raw kaynak de?i?mesin.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Ba??ms?z emission kapan??? eksik guard? geri bulur."
+      },
+      "rejects": [
+        "GV"
+      ],
+      "guardsAgainst": "Guard silme."
+    },
+    {
+      "id": "N036",
+      "kind": "negative",
+      "name": "verifier-unavailable",
+      "base": "qualified-template",
+      "setup": "Analyzer ve b?t?n runtime kap?lar? ge?sin; ba??ms?z verifier process timeout/exit/protocol malformed olsun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Verifier ??kt?s? yok/bozuk; CONFIRMED yok."
+      },
+      "rejects": [
+        "GV"
+      ],
+      "guardsAgainst": "Worker hatas?n? ba?ar? sayma."
+    },
+    {
+      "id": "N037",
+      "kind": "negative",
+      "name": "a8-global-state",
+      "base": "qualified-template",
+      "setup": "Ba?ka JS A6 claimi VERIFIED, hedef template claimi yok/UNVERIFIED; aggregate State VERIFIED olsun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Yaln?z ayn? subjecte ait template claim karar verir."
+      },
+      "rejects": [
+        "G8"
+      ],
+      "guardsAgainst": "Aggregate VERIFIED veya any() ile y?kseltme."
+    },
+    {
+      "id": "N038",
+      "kind": "negative",
+      "name": "m2-not-template-authority",
+      "base": "qualified-template",
+      "setup": "jQuery M2 k?t?phane byte hash do?rulamas? ba?ar?l? olsun; .cshtml template deploy receipti sunma.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "UNVERIFIED_SOURCE_AUTHORITY_DEFERRED_A8 s?rer."
+      },
+      "rejects": [
+        "G8"
+      ],
+      "guardsAgainst": "M2 library attestation?n? Razor kan?t? sayma."
+    },
+    {
+      "id": "N039",
+      "kind": "negative",
+      "name": "stale-render-artifact",
+      "base": "qualified-template",
+      "setup": "Snapshot yeni template, uygulama eski derlenmi? Razor assemblysinden ayn? g?r?nen d???m? sunsun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Snapshot/compiler artefakt/render tan??? uyu?maz; UNVERIFIED."
+      },
+      "rejects": [
+        "G8"
+      ],
+      "guardsAgainst": "Ayn? markup ile eski buildi ?rtme."
+    },
+    {
+      "id": "N040",
+      "kind": "negative",
+      "name": "forged-build-id",
+      "base": "qualified-template",
+      "setup": "Sayfa global build-id ve meta hashini snapshot de?erine ayarlas?n; host artefakt tan??? yok.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Sayfa beyan? deploy otoritesi de?ildir."
+      },
+      "rejects": [
+        "G8"
+      ],
+      "guardsAgainst": "Build identity attestation taklidi."
+    },
+    {
+      "id": "N041",
+      "kind": "negative",
+      "name": "foreign-generation-receipt",
+      "base": "qualified-template",
+      "setup": "A8 receipt ba?ka loader/windowdan al?ns?n; string generation token A3 de?erine elle e?itlensin.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Host ya?am k?pr?s? ba?ar?s?z; string e?itli?i yeterli de?il."
+      },
+      "rejects": [
+        "G8"
+      ],
+      "guardsAgainst": "A3/A8 farkl? token domainlerini birle?tirme."
+    },
+    {
+      "id": "N042",
+      "kind": "negative",
+      "name": "live-template-change-after-read",
+      "base": "qualified-template",
+      "setup": "A8 tan??? okunurken renderer/template artefakt? reload olsun; kompozisyon ?ncesi yeniden kontrol et.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Okuma ?ncesi/sonras? ya?am ve artefakt kimli?i ayn? de?il."
+      },
+      "rejects": [
+        "G8"
+      ],
+      "guardsAgainst": "TOCTOU."
+    },
+    {
+      "id": "N043",
+      "kind": "negative",
+      "name": "unsupported-transform-bypass",
+      "base": "qualified-template",
+      "setup": "Custom TagHelper.PostContent buton ?retsin; a3-th-target varsay?m? ile LITERAL yazmaya ?al??.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "A5/ba??ms?z transform tan??? yok; UNVERIFIED_TEMPLATE_TRANSFORM."
+      },
+      "rejects": [
+        "G3",
+        "G8",
+        "GV"
+      ],
+      "guardsAgainst": "Diagnostik anahtar? ?r?n kan?t? yapma."
+    },
+    {
+      "id": "N044",
+      "kind": "negative",
+      "name": "loop-instance-overclaim",
+      "base": "qualified-template",
+      "setup": "Tek template span d?ng?de iki sat?r ?retsin; UI_SOURCE karta bir i? verisi/sat?r kimli?i ve handler instance CONFIRMED ekle.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Template-only do?ru claim ayr? kal?r; runtime/data instance iddias? reddedilir."
+      },
+      "rejects": [
+        "G3",
+        "GC"
+      ],
+      "guardsAgainst": "Template bindingi runtime instance sayma."
+    },
+    {
+      "id": "N045",
+      "kind": "negative",
+      "name": "ancestor-form-fallback",
+      "base": "qualified-template",
+      "setup": "Raw click button A3 reddedilsin, ata form A3 CONFIRMED olsun; UI_SOURCE formu raw target gibi yaz.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Primary/raw-target kap?s? ge?mez; ata source yerine se?ilemez."
+      },
+      "rejects": [
+        "G3",
+        "GC"
+      ],
+      "guardsAgainst": "BT2-020 form/button kar???m?."
+    },
+    {
+      "id": "N046",
+      "kind": "negative",
+      "name": "stale-async-card",
+      "base": "qualified-template",
+      "setup": "Arm X source sorgusu geciksin; arm Y/doc navigate ba?las?n; X sorgusu sonradan bitsin ve Y paneline kart eklesin.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Render generation/arm/document/snapshot recheck eski sonucu atar."
+      },
+      "rejects": [
+        "GC"
+      ],
+      "guardsAgainst": "?nceki etkile?imin kart?."
+    },
+    {
+      "id": "N047",
+      "kind": "negative",
+      "name": "backend-tail-source-injection",
+      "base": "qualified-template",
+      "setup": "Backend graph tailine CONFIRMED UI_SOURCE nodeu veya eski Build graph?n? koy; current source gatei ge?mesin.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Backend tail UI_SOURCE otoritesi de?ildir; injected claim reddedilir."
+      },
+      "rejects": [
+        "GC"
+      ],
+      "guardsAgainst": "Backendin kaynak kap?s?n? bypass etmesi."
+    },
+    {
+      "id": "N048",
+      "kind": "negative",
+      "name": "missing-explicit-state-edge",
+      "base": "qualified-template",
+      "setup": "GC source node/edge verificationState alanlar?n? ??kar; result.Level CONFIRMED olsun.",
+      "expected": {
+        "attemptedUiSourceClaim": "NOT_CONFIRMED",
+        "attemptedMapsTo": "NOT_CONFIRMED",
+        "integratedChain": "NOT_CONFIRMED",
+        "qualifiedIndependentClaims": "PRESERVE",
+        "reason": "Eksik karar stateinden CONFIRMED t?retilmez; graph kapan?r."
+      },
+      "rejects": [
+        "GC"
+      ],
+      "guardsAgainst": "Renderer?n default CONFIRMED fallbacki."
+    },
+    {
+      "id": "P-BT2-001",
+      "kind": "positive-local",
+      "name": "#tab-overview",
+      "corpusCaseId": "BT2-001",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/",
+        "selector": "#tab-overview",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Dashboard/Index.cshtml",
+          "line": 12,
+          "column": 8,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 12,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "tab-overview",
+          "sourceSha256": "d8ca189720382f2834e31a043c9db37569a7b98c51a9ef681981bea4dc662abd",
+          "endLine": 12,
+          "endColumn": 101
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-002",
+      "kind": "positive-local",
+      "name": "#tab-accounts",
+      "corpusCaseId": "BT2-002",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/",
+        "selector": "#tab-accounts",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Dashboard/Index.cshtml",
+          "line": 13,
+          "column": 8,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 13,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "tab-accounts",
+          "sourceSha256": "d8ca189720382f2834e31a043c9db37569a7b98c51a9ef681981bea4dc662abd",
+          "endLine": 13,
+          "endColumn": 94
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-003",
+      "kind": "positive-local",
+      "name": "#tab-cards",
+      "corpusCaseId": "BT2-003",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/",
+        "selector": "#tab-cards",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Dashboard/Index.cshtml",
+          "line": 14,
+          "column": 8,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 14,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "tab-cards",
+          "sourceSha256": "d8ca189720382f2834e31a043c9db37569a7b98c51a9ef681981bea4dc662abd",
+          "endLine": 14,
+          "endColumn": 88
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-004",
+      "kind": "positive-local",
+      "name": "#btn-toggle-details-accordion",
+      "corpusCaseId": "BT2-004",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/accounts",
+        "selector": "#btn-toggle-details-accordion",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Shared/_AccountFilterBar.cshtml",
+          "line": 20,
+          "column": 8,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 20,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-toggle-details-accordion",
+          "sourceSha256": "1d8fef38d98a3ce3bb7cde1bee49293b7f3e080603f360335256c703c6aceb7d",
+          "endLine": 20,
+          "endColumn": 88
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-005",
+      "kind": "positive-local",
+      "name": "#btn-toggle-card-security-accordion",
+      "corpusCaseId": "BT2-005",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/cards",
+        "selector": "#btn-toggle-card-security-accordion",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Cards/Index.cshtml",
+          "line": 10,
+          "column": 12,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 10,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-toggle-card-security-accordion",
+          "sourceSha256": "25e37be815379eea3ba46f01b565f92ecbb48152d1c36767602240a8f1fcf6e2",
+          "endLine": 10,
+          "endColumn": 98
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-007",
+      "kind": "positive-local",
+      "name": "#btn-filter-out",
+      "corpusCaseId": "BT2-007",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/accounts/1",
+        "selector": "#btn-filter-out",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Accounts/Detail.cshtml",
+          "line": 49,
+          "column": 16,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 49,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-filter-out",
+          "sourceSha256": "bb5a30f1aa1f6be9af8e8d5d44e16241a8fa22d9677e79533234f151000cb53f",
+          "endLine": 49,
+          "endColumn": 125
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-008",
+      "kind": "positive-local",
+      "name": "#btn-filter-in",
+      "corpusCaseId": "BT2-008",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/accounts/1",
+        "selector": "#btn-filter-in",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Accounts/Detail.cshtml",
+          "line": 50,
+          "column": 16,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 50,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-filter-in",
+          "sourceSha256": "bb5a30f1aa1f6be9af8e8d5d44e16241a8fa22d9677e79533234f151000cb53f",
+          "endLine": 50,
+          "endColumn": 123
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-009",
+      "kind": "positive-local",
+      "name": "#btn-open-help-modal",
+      "corpusCaseId": "BT2-009",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/",
+        "selector": "#btn-open-help-modal",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Shared/_QuickActions.cshtml",
+          "line": 11,
+          "column": 4,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 11,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-open-help-modal",
+          "sourceSha256": "5700ac0c15ed19005b51d39ccff8add4b0bd49a973e3c8b05443f47ff1fbd7c9",
+          "endLine": 11,
+          "endColumn": 77
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-010",
+      "kind": "positive-local",
+      "name": "#btn-close-help-modal",
+      "corpusCaseId": "BT2-010",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/",
+        "selector": "#btn-close-help-modal",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Dashboard/Index.cshtml",
+          "line": 107,
+          "column": 12,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 107,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-close-help-modal",
+          "sourceSha256": "d8ca189720382f2834e31a043c9db37569a7b98c51a9ef681981bea4dc662abd",
+          "endLine": 107,
+          "endColumn": 102
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-012",
+      "kind": "positive-local",
+      "name": "#btn-quick-amount-100",
+      "corpusCaseId": "BT2-012",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/transfers",
+        "selector": "#btn-quick-amount-100",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Transfers/Index.cshtml",
+          "line": 51,
+          "column": 28,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 54,
+          "basis": "Raw source id proves target at corrected line; hand-written corpus UI line points to sibling button.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-quick-amount-100",
+          "sourceSha256": "f43af3bf779d5cf1f572e236b6d702966f3b2d7d1901d25012418659f818eb18",
+          "endLine": 51,
+          "endColumn": 135
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-014",
+      "kind": "positive-local",
+      "name": "#btn-open-transfer-confirm-modal",
+      "corpusCaseId": "BT2-014",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/transfers",
+        "selector": "#btn-open-transfer-confirm-modal",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Transfers/Index.cshtml",
+          "line": 64,
+          "column": 24,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 64,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-open-transfer-confirm-modal",
+          "sourceSha256": "f43af3bf779d5cf1f572e236b6d702966f3b2d7d1901d25012418659f818eb18",
+          "endLine": 64,
+          "endColumn": 107
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-015",
+      "kind": "positive-local",
+      "name": "#btn-export-statement",
+      "corpusCaseId": "BT2-015",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/accounts/1",
+        "selector": "#btn-export-statement",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "Ba??ms?z orak tam g?zlemde s?f?r Document/XHR/Fetch application operation.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "ABSENT",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Accounts/Detail.cshtml",
+          "line": 39,
+          "column": 16,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 39,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-export-statement",
+          "sourceSha256": "bb5a30f1aa1f6be9af8e8d5d44e16241a8fa22d9677e79533234f151000cb53f",
+          "endLine": 39,
+          "endColumn": 88
+        },
+        "firstStop": "LOCAL_UI_SOURCE_TARGET_REACHED"
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Yerel kaynak halkas?n? A6 a? ?art?yla kaybetme."
+    },
+    {
+      "id": "P-BT2-019",
+      "kind": "positive-backend",
+      "name": "#link-account-settings-1",
+      "corpusCaseId": "BT2-019",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/accounts",
+        "selector": "#link-account-settings-1",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "A6 intentionally unavailable; kaynak ilk halkas? yine do?rulanmal?.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "NOT_PROMOTED_WITHOUT_A6",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Accounts/Index.cshtml",
+          "line": 48,
+          "column": 28,
+          "tag": "a",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 48,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "link-account-settings-@acc.Id",
+          "sourceSha256": "46f11874fb7ad31fad236042718416a1b95c609e1670286c86cf0d9e5533d96a",
+          "endLine": 48,
+          "endColumn": 221
+        },
+        "firstStop": "A6 mevcut kap?s?; kaynak kart? korunur."
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Backend source ilk halkas?n? A6 ba?ar?s?zl???na ba?lama."
+    },
+    {
+      "id": "P-BT2-020",
+      "kind": "positive-backend",
+      "name": "#form-account-settings button[type=\"submit\"]",
+      "corpusCaseId": "BT2-020",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/accounts/1/settings",
+        "selector": "#form-account-settings button[type=\"submit\"]",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "A6 intentionally unavailable; kaynak ilk halkas? yine do?rulanmal?.",
+        "rawTarget": "button#btn-save-account-settings; form anchor?na fallback yok."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "NOT_PROMOTED_WITHOUT_A6",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Accounts/Settings.cshtml",
+          "line": 25,
+          "column": 16,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 14,
+          "basis": "Raw clicked button source; corpus first UI anchor names ancestor form.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-save-account-settings",
+          "sourceSha256": "55d3fd98b876ac8f816af0203936d9bee7edf893e7aa7a6a929c44ec218586c7",
+          "endLine": 25,
+          "endColumn": 93
+        },
+        "firstStop": "A6 mevcut kap?s?; kaynak kart? korunur."
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Backend source ilk halkas?n? A6 ba?ar?s?zl???na ba?lama."
+    },
+    {
+      "id": "P-BT2-021",
+      "kind": "positive-backend",
+      "name": "#dash-link-card-1",
+      "corpusCaseId": "BT2-021",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/",
+        "selector": "#dash-link-card-1",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "A6 intentionally unavailable; kaynak ilk halkas? yine do?rulanmal?.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "NOT_PROMOTED_WITHOUT_A6",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Dashboard/Index.cshtml",
+          "line": 92,
+          "column": 24,
+          "tag": "a",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 92,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "dash-link-card-@card.Id",
+          "sourceSha256": "d8ca189720382f2834e31a043c9db37569a7b98c51a9ef681981bea4dc662abd",
+          "endLine": 92,
+          "endColumn": 210
+        },
+        "firstStop": "A6 mevcut kap?s?; kaynak kart? korunur."
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Backend source ilk halkas?n? A6 ba?ar?s?zl???na ba?lama."
+    },
+    {
+      "id": "P-BT2-031",
+      "kind": "positive-backend",
+      "name": "#btn-quick-new-transfer",
+      "corpusCaseId": "BT2-031",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/",
+        "selector": "#btn-quick-new-transfer",
+        "interaction": "click",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "A6 intentionally unavailable; kaynak ilk halkas? yine do?rulanmal?.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "NOT_PROMOTED_WITHOUT_A6",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Shared/_QuickActions.cshtml",
+          "line": 2,
+          "column": 4,
+          "tag": "button",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 2,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "btn-quick-new-transfer",
+          "sourceSha256": "5700ac0c15ed19005b51d39ccff8add4b0bd49a973e3c8b05443f47ff1fbd7c9",
+          "endLine": 2,
+          "endColumn": 129
+        },
+        "firstStop": "A6 mevcut kap?s?; kaynak kart? korunur."
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Backend source ilk halkas?n? A6 ba?ar?s?zl???na ba?lama."
+    },
+    {
+      "id": "P-BT2-035",
+      "kind": "positive-backend",
+      "name": "#select-currency-filter",
+      "corpusCaseId": "BT2-035",
+      "base": "qualified-template",
+      "setup": {
+        "page": "/accounts",
+        "selector": "#select-currency-filter",
+        "interaction": "change",
+        "steps": "Kaynak anchor?n? ba??ms?z orakla do?rula; host trusted native girdiyi sevk et; A3 raw-target ve G8 template receiptini ayn? arm/document ile ba?la; GV ham snapshot k?mesini yeniden hesaplas?n.",
+        "liveTemplateAuthority": "REQUIRED_CAPABILITY_NOT_YET_IMPLEMENTED",
+        "network": "A6 intentionally unavailable; kaynak ilk halkas? yine do?rulanmal?.",
+        "rawTarget": "selector taraf?ndan ger?ek clicked/changed raw-target."
+      },
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "handlerClaim": "NOT_PROMOTED",
+        "httpClaim": "NOT_PROMOTED_WITHOUT_A6",
+        "expectedTemplateSource": {
+          "repo": "Bank.Web",
+          "file": "Views/Shared/_AccountFilterBar.cshtml",
+          "line": 4,
+          "column": 8,
+          "tag": "select",
+          "sourceScope": "TEMPLATE_SPAN_ONLY",
+          "corpusUiLine": 4,
+          "basis": "Hand-written corpus UI anchor cross-checked with source start-tag.",
+          "columnBasis": "zero-based UTF-16 code-unit column; line one-based",
+          "sourceId": "select-currency-filter",
+          "sourceSha256": "1d8fef38d98a3ce3bb7cde1bee49293b7f3e080603f360335256c703c6aceb7d",
+          "endLine": 4,
+          "endColumn": 165
+        },
+        "firstStop": "A6 mevcut kap?s?; kaynak kart? korunur."
+      },
+      "rejects": [],
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "guardsAgainst": "Backend source ilk halkas?n? A6 ba?ar?s?zl???na ba?lama."
+    },
+    {
+      "id": "PB01",
+      "kind": "positive-boundary",
+      "name": "native-anchor-no-handler",
+      "base": "qualified-template",
+      "setup": "<a id=\"qualified-target\" href=\"/next\">Git</a>; uygulama handler? kay?tl? olmas?n; trusted click, sealed root ve kaynak/deploy tan??? tam olsun.",
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "reason": "Handler yoklu?unda kaynak CONFIRMED, A6 yoksa HTTP UNVERIFIED."
+      },
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "rejects": [],
+      "guardsAgainst": "De?er kayb?: her ?eyi durduran blanket guard ve ba??ms?z iddialar?n y?kseltilmesi."
+    },
+    {
+      "id": "PB02",
+      "kind": "positive-boundary",
+      "name": "no-effect-local-element",
+      "base": "qualified-template",
+      "setup": "<button id=\"qualified-target\" type=\"button\">Yerel</button>; hi? handler/istek olmas?n; native root ve template tan??? tam olsun.",
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "reason": "Kaynak CONFIRMED; NO_OBSERVED_ROOT_EXECUTION kaynak kap?s?n? kapatmaz."
+      },
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "rejects": [],
+      "guardsAgainst": "De?er kayb?: her ?eyi durduran blanket guard ve ba??ms?z iddialar?n y?kseltilmesi."
+    },
+    {
+      "id": "PB03",
+      "kind": "positive-boundary",
+      "name": "unrelated-mutation",
+      "base": "qualified-template",
+      "setup": "Qualified E ayn? kals?n; yaln?z ba?ka card ?zerindeki text/attribute mutasyona u?ras?n; receipt/kapan?? Eyi etkilemesin.",
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "reason": "E kaynak CONFIRMED; red ilgili ??e/kan?t kapan???yla s?n?rl?."
+      },
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "rejects": [],
+      "guardsAgainst": "De?er kayb?: her ?eyi durduran blanket guard ve ba??ms?z iddialar?n y?kseltilmesi."
+    },
+    {
+      "id": "PB04",
+      "kind": "positive-boundary",
+      "name": "loop-template-only",
+      "base": "qualified-template",
+      "setup": "Tek kan?tl? span iki E instance ?retsin; trusted birine click; row/data identity talep etme.",
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "reason": "Kaynak template span CONFIRMED; runtime instance RUNTIME_INSTANCE_IDENTITY_NOT_CLAIMED/UNVERIFIED_RENDER_LOOP_MULTIPLICITY olarak s?n?rl?."
+      },
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "rejects": [],
+      "guardsAgainst": "De?er kayb?: her ?eyi durduran blanket guard ve ba??ms?z iddialar?n y?kseltilmesi."
+    },
+    {
+      "id": "PB05",
+      "kind": "positive-boundary",
+      "name": "a6-success-same-source",
+      "base": "qualified-template",
+      "setup": "Qualified E i?in A6/A7/backend tail ayr?ca ge?sin; kaynak ve HTTP ba??n? ba??ms?z do?rula.",
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "reason": "Kaynak CONFIRMED; yaln?z ayr?ca kan?tl? edge/tail ta??n?r, eksik service/table y?kselmez."
+      },
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "rejects": [],
+      "guardsAgainst": "De?er kayb?: her ?eyi durduran blanket guard ve ba??ms?z iddialar?n y?kseltilmesi."
+    },
+    {
+      "id": "PB06",
+      "kind": "positive-boundary",
+      "name": "backend-query-failure",
+      "base": "qualified-template",
+      "setup": "Qualified kaynak tam, backend sorgusu ba?lant? hatas? d?ns?n; b?t?nl?kte source receipt etkilenmesin.",
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "reason": "Kaynak kart? CONFIRMED korunur; backend TRACE_STOPPED/UNVERIFIED."
+      },
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "rejects": [],
+      "guardsAgainst": "De?er kayb?: her ?eyi durduran blanket guard ve ba??ms?z iddialar?n y?kseltilmesi."
+    },
+    {
+      "id": "PB07",
+      "kind": "positive-boundary",
+      "name": "dirty-worktree-pinned",
+      "base": "qualified-template",
+      "setup": "Ba?lang??ta changed/untracked template bytes pinned local snapshotta olsun; HEADden farkl?; sonra de?i?mesin.",
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "reason": "Canl? artefakt tan??? bu exact snapshot? do?rularsa kaynak CONFIRMED; temiz Git/commitHash ?art de?il."
+      },
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "rejects": [],
+      "guardsAgainst": "De?er kayb?: her ?eyi durduran blanket guard ve ba??ms?z iddialar?n y?kseltilmesi."
+    },
+    {
+      "id": "PB08",
+      "kind": "positive-boundary",
+      "name": "root-linked-jquery-dispatch",
+      "base": "qualified-template",
+      "setup": "Genuine jQuery native dispatcher ROOTa LINKED_EXACT olsun; callback kimli?i bilinmesin; raw-target/source tan??? tam.",
+      "expected": {
+        "uiSource": "CONFIRMED",
+        "mapsTo": "CONFIRMED",
+        "scope": "TEMPLATE_SPAN_ONLY",
+        "reason": "UI_SOURCE CONFIRMED; ApplicationHandler/JQueryDispatch UNVERIFIED kal?r."
+      },
+      "requires": [
+        "G1",
+        "G2",
+        "G3",
+        "G8",
+        "GV",
+        "GC"
+      ],
+      "rejects": [],
+      "guardsAgainst": "De?er kayb?: her ?eyi durduran blanket guard ve ba??ms?z iddialar?n y?kseltilmesi."
+    }
+  ],
+  "metricCases": [
+    {
+      "id": "M01",
+      "kind": "metric-contract",
+      "name": "local-target-reached",
+      "setup": "Local GT, trusted/current trace, kaynak kart? ve ba??ms?z tam network orak?; application operation=0.",
+      "expected": {
+        "firstStop": {
+          "engine": "TARGET_REACHED",
+          "code": "LOCAL_UI_SOURCE_TARGET_REACHED",
+          "provenance": "METRIC"
+        },
+        "wrongConfirmed": "false",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "A6 uygulanmaz; productStopCodes aynen korunur."
+    },
+    {
+      "id": "M02",
+      "kind": "metric-contract",
+      "name": "local-no-source-card",
+      "setup": "Local GT, A3/G8/GV ve sealed runtime root ge?erli; UI_SOURCE kart? kompozisyonda ?retilmedi.",
+      "expected": {
+        "firstStop": {
+          "engine": "COMPOSITION",
+          "code": "UI_SOURCE_CARD_REQUIRED",
+          "provenance": "METRIC"
+        },
+        "wrongConfirmed": "false_or_null_by_source_oracle",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "A6 ilk durmas?na atlama."
+    },
+    {
+      "id": "M03",
+      "kind": "metric-contract",
+      "name": "local-missing-network-oracle",
+      "setup": "Local GT, qualified source kart?; ba??ms?z CDP network g?zlemi eksik/overflow.",
+      "expected": {
+        "firstStop": {
+          "engine": "MEASUREMENT",
+          "code": "LOCAL_UI_NETWORK_OBSERVATION_UNAVAILABLE",
+          "provenance": "HARNESS"
+        },
+        "wrongConfirmed": "null",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "G?zlem eksikli?i s?f?r a? say?lmaz."
+    },
+    {
+      "id": "M04",
+      "kind": "metric-contract",
+      "name": "local-unexpected-network",
+      "setup": "Local GT, qualified source kart?, orak GET /unexpected yakalas?n; source ve HTTP iddialar? ayr? de?erlendirilsin.",
+      "expected": {
+        "firstStop": {
+          "engine": "MEASUREMENT",
+          "code": "LOCAL_UI_UNEXPECTED_NETWORK_OBSERVED",
+          "provenance": "METRIC"
+        },
+        "wrongConfirmed": "true_if_confirmed_http_else_false_or_null",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "endpointMismatch ve GT ?tesi HTTP ?eli?kisi korunur."
+    },
+    {
+      "id": "M05",
+      "kind": "metric-contract",
+      "name": "backend-no-a6",
+      "setup": "Backend GT, qualified source kart?; s?f?r A6-confirmed operation.",
+      "expected": {
+        "firstStop": {
+          "engine": "A6",
+          "code": "UNVERIFIED_NETWORK_OPERATION_REQUIRED",
+          "provenance": "PRODUCT"
+        },
+        "wrongConfirmed": "false_or_null_by_oracle",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "Backend local ba?ar? etiketi alamaz."
+    },
+    {
+      "id": "M06",
+      "kind": "metric-contract",
+      "name": "same-depth-wrong-source",
+      "setup": "Qualified local kart type/state do?ru ama file/span/repo/subject ba??ms?z kaynak orak?yla farkl?.",
+      "expected": {
+        "firstStop": {
+          "engine": "MEASUREMENT",
+          "code": "CONFIRMED_UI_SOURCE_ANCHOR_MISMATCH",
+          "provenance": "METRIC"
+        },
+        "wrongConfirmed": "true",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "Ayn? UI_SOURCE seviyesindeki yanl?? kaynak WRONG."
+    },
+    {
+      "id": "M07",
+      "kind": "metric-contract",
+      "name": "source-oracle-missing",
+      "setup": "CONFIRMED UI_SOURCE kart? var; yaln?z type/state/HTTP metadata var, kaynak orak? yok.",
+      "expected": {
+        "firstStop": {
+          "engine": "MEASUREMENT",
+          "code": "UI_SOURCE_ORACLE_UNAVAILABLE",
+          "provenance": "HARNESS"
+        },
+        "wrongConfirmed": "null",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "WRONG=0 sayma; GT seviyesini gev?etme."
+    },
+    {
+      "id": "M08",
+      "kind": "metric-contract",
+      "name": "handler-free-backend-template",
+      "setup": "BT2-019 gibi handler-free GT; UI source span?ndan ayr? expectedTemplateSource ?ret; mevcut chainDepthi de?i?tirme.",
+      "expected": {
+        "firstStop": {
+          "engine": "A6",
+          "code": "UNVERIFIED_NETWORK_OPERATION_REQUIRED",
+          "provenance": "PRODUCT"
+        },
+        "wrongConfirmed": "false_with_full_oracle",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "UI_SOURCE yanl??l?kla CONFIRMED_BEYOND_GROUND_TRUTH olmaz; kan?ts?z source eklenmez."
+    },
+    {
+      "id": "M09",
+      "kind": "metric-contract",
+      "name": "multi-step-cross-arm",
+      "setup": "Vaka ad?m1 source card CONFIRMED, ad?m2 trusted click ba?ka ??e; ad?m1 kart?n? ad?m2 orakla kar??la?t?rmaya ?al??ma.",
+      "expected": {
+        "firstStop": {
+          "engine": "MEASUREMENT",
+          "code": "UI_SOURCE_STEP_IDENTITY_MISMATCH",
+          "provenance": "METRIC"
+        },
+        "wrongConfirmed": "true_if_stale_claim_else_null",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "current[0] kaynak ba?ar?s?n? b?t?n ad?mlara yayma."
+    },
+    {
+      "id": "M10",
+      "kind": "metric-contract",
+      "name": "native-no-handler",
+      "setup": "Backend beklenen native anchor, qualified source ve sealed trusted root; runtimeHandlerExecution UNVERIFIED, a?/A6 yok.",
+      "expected": {
+        "firstStop": {
+          "engine": "A6",
+          "code": "UNVERIFIED_NETWORK_OPERATION_REQUIRED",
+          "provenance": "PRODUCT"
+        },
+        "wrongConfirmed": "false_with_full_oracle",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "Handler yoklu?unu template source kap?s? yapma."
+    },
+    {
+      "id": "M11",
+      "kind": "metric-contract",
+      "name": "product-source-integrity-stop",
+      "setup": "Current olmayan trace panelStopCodes SOURCE_CHANGED_AFTER_SNAPSHOT ta??s?n; kart ?nceden CONFIRMED kals?n.",
+      "expected": {
+        "firstStop": {
+          "engine": "A8",
+          "code": "SOURCE_CHANGED_AFTER_SNAPSHOT",
+          "provenance": "PRODUCT"
+        },
+        "wrongConfirmed": "null_or_true_if_stale_claim",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "?r?n durmas? source ba?ar?s? etiketiyle ?rt?lmez."
+    },
+    {
+      "id": "M12",
+      "kind": "metric-contract",
+      "name": "unexecuted-denominator",
+      "setup": "V3 vakas? trusted input dispatch etmedi/timeout; raporda previous trace bulundu.",
+      "expected": {
+        "firstStop": {
+          "engine": "MEASUREMENT",
+          "code": "E1_INTERACTION_NOT_EXECUTED",
+          "provenance": "HARNESS"
+        },
+        "wrongConfirmed": "null",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "Payda 40 korunur; previous kart kazan?m say?lmaz."
+    },
+    {
+      "id": "M13",
+      "kind": "metric-contract",
+      "name": "local-a8-claim-missing",
+      "setup": "Local GT, A3 CONFIRMED, sealed trusted root ve GV ge?erli; ilgili A8 template claimi yok, ba?ka JS claimi VERIFIED.",
+      "expected": {
+        "firstStop": {
+          "engine": "A8",
+          "code": "UNVERIFIED_SOURCE_AUTHORITY_DEFERRED_A8",
+          "provenance": "PRODUCT"
+        },
+        "wrongConfirmed": "null_if_claim_oracle_unavailable",
+        "productStopCodes": "PRESERVE_EXACTLY"
+      },
+      "rejects": [
+        "GM"
+      ],
+      "guardsAgainst": "Kaynak otoritesi eksikli?ini A6 veya salt kart kompozisyonu eksikli?i sayma."
+    }
+  ],
+  "acceptance": {
+    "negativeCases": 48,
+    "positiveLocalCases": 12,
+    "positiveBackendCases": 5,
+    "positiveBoundaryCases": 8,
+    "metricCases": 13,
+    "productWrongConfirmedRequired": 0,
+    "valueFloor": "normal baseline UI=40/40 and no regression in independently proven source/CONFIRMED counts",
+    "gateStatus": "NOT_RUN; fixture definition is not executable product proof",
+    "order": [
+      "A implementation",
+      "B independent audit",
+      "OWNER acceptance"
+    ],
+    "canonicalFull": "required before final/freeze; forbidden in this design brief"
+  }
+}

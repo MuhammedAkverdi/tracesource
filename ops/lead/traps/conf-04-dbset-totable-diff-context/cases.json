@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_04_dbset_diff_context",
+    "page": "/ledger",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

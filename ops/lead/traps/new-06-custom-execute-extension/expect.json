@@ -1,0 +1,30 @@
+{
+  "trapId": "new-06-custom-execute-extension",
+  "description": "Custom non-database Execute method must not infer TABLE CachedTokens or DB operation with high confidence",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION"
+    },
+    {
+      "kind": "SERVICE"
+    }
+  ],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "CachedTokens"
+  ],
+  "forbiddenOperations": [
+    "DELETE"
+  ]
+}

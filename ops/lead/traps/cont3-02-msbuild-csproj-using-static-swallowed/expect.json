@@ -1,0 +1,10 @@
+{
+  "trapId": "cont3-02-msbuild-csproj-using-static-swallowed",
+  "description": "Application method imported via MSBuild .csproj Using Static colliding with Controller member (File) must not be swallowed as a framework action with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

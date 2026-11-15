@@ -1,0 +1,15 @@
+{
+  "trapId": "new-04-dapper-dynamic-sql",
+  "description": "Dynamic SQL concatenation in repository must not produce high-confidence static TABLE mapping",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [
+    "DynamicLogs",
+    "tableName"
+  ],
+  "forbiddenOperations": [
+    "UPDATE"
+  ]
+}

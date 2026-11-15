@@ -1,0 +1,20 @@
+{
+  "trapId": "route1-02-route-order-precedence",
+  "description": "ASP.NET Route Order property overrides template specificity; route with higher Order (ById) must not be confirmed over lower Order (BySlug)",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    { "kind": "UI" },
+    { "kind": "ACTION" },
+    { "kind": "ENDPOINT" },
+    { "kind": "WEB_ACTION", "symbol": "BySlug" }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "ById"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

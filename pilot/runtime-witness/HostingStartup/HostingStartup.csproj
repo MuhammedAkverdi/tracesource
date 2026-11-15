@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><AssemblyName>TraceRuntimeWitnessS2Hook</AssemblyName>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NuGetAudit>false</NuGetAudit><EnableNETAnalyzers>false</EnableNETAnalyzers>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Include="../ReceivingRequestSpike/*.cs" Link="Receiving/%(Filename)%(Extension)" />
+    <Compile Include="../CompilerEmitterSpike/*.cs" Link="Emitter/%(Filename)%(Extension)" />
+    <Compile Include="../G8ResponseSpike/*.cs" Link="G8/%(Filename)%(Extension)" />
+    <Compile Include="../ControllerComposition/*.cs" Link="Composition/%(Filename)%(Extension)" />
+    <Compile Include="../Shared/WindowsPeer.cs" Link="Shared/WindowsPeer.cs" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.Razor.Compiler" HintPath="$(MSBuildSDKsPath)/Microsoft.NET.Sdk.Razor/source-generators/Microsoft.CodeAnalysis.Razor.Compiler.dll" />
+  </ItemGroup>
+</Project>

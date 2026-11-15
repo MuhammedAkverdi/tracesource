@@ -1,0 +1,12 @@
+{
+  "name": "@trace/kotlin-jvm-adapter",
+  "version": "1.0.0",
+  "description": "Local K2/FIR Kotlin semantic adapter and independent verifier for TRACE",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["README.md", "src", "engine/TraceKotlinEngine.kt"],
+  "engines": { "node": ">=18.0.0" },
+  "scripts": { "test": "node --test ../../tests/kotlin-jvm-adapter/kotlin-jvm-adapter.test.js" },
+  "dependencies": { "@trace/language-adapter-sdk": "1.0.0", "evidence-model": "1.0.0" }
+}

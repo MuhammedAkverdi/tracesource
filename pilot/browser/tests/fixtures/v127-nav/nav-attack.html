@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta charset="utf-8" /><title>NAV negative controls</title></head>
+<body>
+<main id="navAttack">
+  <a id="atk-link" href="/v127-nav/nav-target">link</a>
+  <a id="atk-prevent" href="/v127-nav/nav-target">prevent</a>
+  <a id="atk-stopimm" href="/v127-nav/nav-target">stopimm</a>
+  <a id="atk-blank" target="_blank" href="/v127-nav/nav-target">blank</a>
+  <a id="atk-sim" href="/v127-nav/nav-target">simultaneous</a>
+  <a id="atk-open" href="/v127-nav/nav-target">open</a>
+  <div id="atk-shadow">shadow host</div>
+  <button id="atk-delegated" type="button">Delegated navigation</button>
+  <form id="atk-form" method="post" action="/v127-nav/nav-target">
+    <button id="atk-form-submit" type="submit" name="T" value="1">timer</button>
+  </form>
+  <form id="atk-xform" method="post" action="/v127-nav/nav-target">
+    <button id="atk-xform-submit" type="submit" name="X" value="1"
+      formaction="http://127.0.0.1:1/x">cross</button>
+  </form>
+  <form id="atk-other-form" method="post" action="/v127-nav/nav-target"><button type="submit">Other</button></form>
+</main>
+<script src="nav-attack.js"></script>
+</body>
+</html>

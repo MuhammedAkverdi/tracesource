@@ -1,0 +1,39 @@
+{
+  "trapId": "cov2d-03-jquery-direct-ancestor-id-bypass",
+  "description": "Direct jQuery binding with ancestor ID selector ($('#panel .btn')) in isolated page view (Index.cshtml + dock.js) is unambiguous when Other.cshtml loads a disjoint script (other.js); must bind only dock.js -> /Dock/Result and never other.js or Other.cshtml",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI",
+      "file": "Index.cshtml"
+    },
+    {
+      "kind": "HANDLER",
+      "file": "dock.js"
+    },
+    {
+      "kind": "ACTION",
+      "file": "dock.js"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "DockController"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "file": "Other.cshtml"
+    },
+    {
+      "kind": "HANDLER",
+      "file": "other.js"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

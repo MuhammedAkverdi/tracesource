@@ -1,0 +1,15 @@
+{
+  "trapId": "route1-04-route-constraint-regex",
+  "description": "Route with regex constraint id=digits must not match non-digit URL (/users/not-digits) with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "UserController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

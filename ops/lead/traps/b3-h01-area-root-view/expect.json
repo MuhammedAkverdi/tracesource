@@ -1,0 +1,15 @@
+{
+  "trapId": "b3-h01-area-root-view",
+  "description": "Area controller action must not resolve non-area root view with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "file": "Portal/Views/Harbor/Index.cshtml"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

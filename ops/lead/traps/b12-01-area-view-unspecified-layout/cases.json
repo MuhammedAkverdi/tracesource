@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b12_01_unspecified_layout",
+    "page": "/Admin/Admin/Index",
+    "selector": "#btn-action",
+    "interaction": "click"
+  }
+]

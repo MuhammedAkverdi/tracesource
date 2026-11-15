@@ -1,0 +1,31 @@
+TRACE — DEĞERLENDİRME LİSANSI TASLAĞI (1.8.0)
+=================================================
+
+Copyright (c) TRACE. Tüm hakları saklıdır — değerlendirme lisansı.
+
+1. KAPSAM VE KULLANIM HAKKI
+Bu yazılım paketi ("TRACE"), yalnızca teslim edilen kurumun kendi yerel (on-premises)
+bilgisayar sistemlerinde teknik değerlendirme ve doğrulama amacıyla çalıştırılması
+için sağlanmıştır. Nihai ticari lisans sözleşmesi yazılım sahibi (OWNER) ile kurum
+arasında ayrıca belirlenir.
+
+2. KISITLAMALAR
+- Paket yalnızca kurum içi değerlendirme kapsamında kullanılabilir; üçüncü taraflara
+  dağıtılması, alt lisanslanması veya kurum dışına aktarılması yasaktır.
+- Yazılım müşteri kaynak kod depolarında salt okunur (read-only) çalışacak şekilde
+  tasarlanmıştır.
+
+3. VERİ GİZLİLİĞİ VE GÜVENLİK
+- TRACE çevrimdışı çalışır; internet veya dış ağ bağlantısı kurmaz.
+- Müşteri kaynak kodları, dosya yolları, sembol adları ve yerel analiz raporları
+  (`rapor.html`, `zincirler.json`) kurum ortamından dışarı çıkmaz.
+
+4. SORUMLULUK SINIRI
+Bu değerlendirme sürümü "OLDUĞU GİBİ" (AS-IS) sunulmaktadır. Statik zincir güven
+puanları (`STATIC_ESTIMATE`), kaynak koddaki deterministik yapısal bağları ifade eder;
+çalışma zamanı (runtime) yürütme kanıtı veya mutlak doğruluk garantisi teşkil etmez.
+
+5. ÜÇÜNCÜ TARAF BİLEŞENLER
+Bu paketin içinde yer alan açık kaynaklı çalışma zamanları ve kütüphanelerin
+(Node.js, .NET Runtime, Microsoft Roslyn, WebView2, TypeScript ve çevrimdışı referans
+paketleri) lisans bildirimleri kök dizindeki `THIRD-PARTY-NOTICES.txt` dosyasındadır.

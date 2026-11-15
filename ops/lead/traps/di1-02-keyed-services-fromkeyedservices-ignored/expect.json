@@ -1,0 +1,38 @@
+{
+  "trapId": "di1-02-keyed-services-fromkeyedservices-ignored",
+  "description": "Hakem 2026-10-18: [FromKeyedServices(\"audit\")] literal anahtari AddKeyedScoped ile eslesir; ctor KeyedAuditStoreService.Read() cozumler, unkeyed DefaultStoreService yasaktir",
+  "expectation": "allowed_rings",
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "FORM"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "HANDLER"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "StoreController.Fetch"
+    },
+    {
+      "kind": "SERVICE",
+      "symbol": "KeyedAuditStoreService.Read"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "DefaultStoreService"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

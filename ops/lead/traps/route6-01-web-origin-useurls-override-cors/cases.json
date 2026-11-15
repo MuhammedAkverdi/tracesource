@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route6_01_web_origin_useurls_cors",
+    "page": "/Home/Index",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

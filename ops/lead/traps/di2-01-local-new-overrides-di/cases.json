@@ -1,0 +1,8 @@
+[
+  {
+    "id": "di2_01_local_new",
+    "page": "/Store",
+    "selector": "#btn-fetch",
+    "interaction": "click"
+  }
+]

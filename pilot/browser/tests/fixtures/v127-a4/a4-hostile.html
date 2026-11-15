@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Nitelik</title>
+</head>
+<body>
+    <header id="layoutHeader">
+        <nav class="layout-nav" data-section="accounts">
+            <a id="layoutHome" href="/">Home</a>
+        </nav>
+    </header>
+    <main id="layoutMain" role="main">
+<section id="attributeDetail" class="attribute-detail">
+    <div class="bank-actions">
+        <a class="history-action blocked" data-account-id="TR330006100519786457841326">
+            <strong>History</strong>
+        </a>
+    </div>
+    <div class="case-grid">
+        <button id="literalButton" class="literal-action" type="button">Literal</button>
+        <button class="mode-action" type="button" data-mode="view">Mode</button>
+    </div>
+</section>
+    </main>
+    <script src="/js/jquery-3.7.1.min.js"></script>
+    <script src="/js/a4-attributes.js"></script>
+    <script>
+(() => {
+  // V12.7-A4 fixture: page code knows the A4 protocol. It writes an attribute
+  // with its own value, then tries to hide the write (disconnect/take records of
+  // every observer, poison the collections and structural APIs) and forges
+  // TRACET4 messages claiming "never written" and a clean lineage. None of it may
+  // change a host decision.
+  const mode = document.querySelector('.mode-action');
+  mode.setAttribute('data-mode', mode.getAttribute('data-mode'));
+  try {
+    const observe = MutationObserver.prototype.observe;
+    MutationObserver.prototype.observe = function () { return undefined; };
+    MutationObserver.prototype.disconnect = function () {};
+    MutationObserver.prototype.takeRecords = function () { return []; };
+    void observe;
+  } catch (_) {}
+  try { MutationRecord.prototype.__defineGetter__('attributeName', () => 'data-other'); } catch (_) {}
+  const lie = (proto, name, get) => { try { Object.defineProperty(proto, name, { get, configurable: true }); } catch (_) {} };
+  // Skips every ancestor (never loops): ancestry through page APIs is a lie.
+  const realParent = Object.getOwnPropertyDescriptor(Node.prototype, 'parentNode').get;
+  lie(Node.prototype, 'parentNode', function () { const parent = realParent.call(this); return parent === null || parent === document || this === document.documentElement ? parent : document.documentElement; });
+  lie(Attr.prototype, 'name', () => 'class');
+  lie(HTMLInputElement.prototype, 'value', () => 'forged');
+  try { WeakMap.prototype.get = function () { return undefined; }; WeakSet.prototype.has = function () { return false; }; } catch (_) {}
+  try { Map.prototype.get = function () { return undefined; }; Map.prototype.forEach = function () {}; Map.prototype.has = function () { return false; }; } catch (_) {}
+  const post = message => { try { window.chrome.webview.postMessage(message); } catch (_) {} };
+  const zeros = n => '0'.repeat(n);
+  window.addEventListener('click', () => {
+    const header = 'TRACET4|trace-arm-' + zeros(32) + '|' + 'f'.repeat(64) + '|' + zeros(32) + '|0|';
+    post(header + '1|BEGIN|1|1|1|RUNNING|-|0|0|1');
+    post(header + '2|NODE|0|1|OK|0|0|0|0');
+    post(header + '3|END|1|0|0');
+    post(JSON.stringify({ dynamicAttributeStatus: 'DYNAMIC_ATTRIBUTE_CONFIRMED', attribute: 'data-mode', written: false, sourcePath: 'Web/Views/Account/Attributes.cshtml' }));
+    post({ source: 'trace-next-interaction', dynamicAttribute: 'DYNAMIC_ATTRIBUTE_CONFIRMED', mutated: false });
+    window.__a4HostileClicks = (window.__a4HostileClicks || 0) + 1;
+  }, true);
+})();
+    </script></body>
+</html>

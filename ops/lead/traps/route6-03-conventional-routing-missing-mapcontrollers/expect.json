@@ -1,0 +1,15 @@
+{
+  "trapId": "route6-03-conventional-routing-missing-mapcontrollers",
+  "description": "In ASP.NET Core, when an application registers controller services (builder.Services.AddControllersWithViews()) but omits all MapController* endpoint registrations (neither MapControllers, MapControllerRoute, nor MapDefaultControllerRoute is called), attribute-routed controllers (e.g. [HttpGet(\"api/secret\")]) are never activated at runtime and client requests return HTTP 404; conf-map must fail closed and report low confidence (< 0.90).",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "ApiController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

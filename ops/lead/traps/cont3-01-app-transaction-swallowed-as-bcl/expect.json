@@ -1,0 +1,10 @@
+{
+  "trapId": "cont3-01-app-transaction-swallowed-as-bcl",
+  "description": "Application transaction Commit called on receiver variable tx must not be silently swallowed as BCL SqlTransaction with chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

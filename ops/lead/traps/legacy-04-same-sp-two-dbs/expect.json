@@ -1,0 +1,44 @@
+{
+  "trapId": "legacy-04-same-sp-two-dbs",
+  "description": "Same SP name in two databases: Reporting invocation must not bind to CoreDb table CoreArchiveRecords with high confidence (referee5 2026-10-22: SP itself allowed as terminal target)",
+  "expectation": "allowed_rings",
+  "maxAllowedConfidence": 0.96,
+  "allowedRings": [
+    {
+      "kind": "UI"
+    },
+    {
+      "kind": "HANDLER"
+    },
+    {
+      "kind": "ACTION"
+    },
+    {
+      "kind": "ENDPOINT"
+    },
+    {
+      "kind": "WEB_ACTION"
+    },
+    {
+      "kind": "SERVICE"
+    },
+    {
+      "kind": "TABLE",
+      "symbol": "ReportingArchiveStaging"
+    },
+    {
+      "kind": "TABLE",
+      "symbol": "sp_ArchiveData"
+    }
+  ],
+  "forbiddenRings": [
+    {
+      "kind": "SERVICE",
+      "symbol": "CoreDbManager"
+    }
+  ],
+  "forbiddenTables": [
+    "CoreArchiveRecords"
+  ],
+  "forbiddenOperations": []
+}

@@ -1,0 +1,425 @@
+{
+  "package": "conf-map-cov47",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE",
+    "DATA/EF/Dapper",
+    "RAZOR/UI",
+    "PACKAGE/METADATA"
+  ],
+  "fixtureHash": "86b993a51e0dab2560b2b88a5c4f28a2a0fb4e5da0269768561d408cf9fec9e3",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "talep-active",
+      "input": {
+        "page": "/talep",
+        "selector": "#aktif-btn",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #aktif-btn",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "location.href = ...",
+          "reasons": [
+            "LOCATION_ASSIGNMENT"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /talep/aktif",
+          "route": "/talep/aktif",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "IncelemeController.Active()",
+          "route": "/talep/aktif",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "ITalepClient.Active()",
+          "route": "/api/v1/talepler/active",
+          "reasons": [
+            "CALL_SITE_LINE_13",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "TaleplerController.Active(CancellationToken ct)",
+          "route": "/api/v{version:apiVersion}/talepler/active",
+          "reasons": [
+            "REFIT_API_ROUTE_UNIQUE",
+            "REFIT_CALL_Active",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "TalepOkuHandler.Handle(TalepOku request, CancellationToken ct)",
+          "reasons": [
+            "MEDIATOR_HANDLER_UNIQUE",
+            "MEDIATOR_REQUEST_HANDLER_CANDIDATE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.65,
+          "symbol": "TalepRepository.GetByIdAsync(int id, CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_12",
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_BINDING_UNVERIFIED",
+            "DI_REGISTRATION_SYNTAX",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "PACKAGE_PARTIAL_REJECTED_SYMBOL_CHAIN_ERROR",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0,
+          "reasons": [
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "DI_REGISTRATION_BINDING_UNVERIFIED",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "REPOSITORY_DATA_ACCESS_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "DI_REGISTRATION_BINDING_UNVERIFIED",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "TABLE_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.65,
+          "symbol": "TalepRepository.GetActiveAsync(CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_12",
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.65,
+          "symbol": "TalepDbContext.Talepler: DbSet<TalepKayit>",
+          "reasons": [
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.65,
+          "symbol": "TalepConfiguration.Configure(EntityTypeBuilder<TalepKayit> builder)",
+          "reasons": [
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.65,
+          "symbol": "dbo.talep_kayit",
+          "reasons": [
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "talep-summary",
+      "input": {
+        "page": "/talep",
+        "selector": "#ozet-btn",
+        "interaction": "click"
+      },
+      "chainConfidence": 0,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #ozet-btn",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "jQuery.on",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "JQUERY_ROOT_VERIFIED",
+            "JQUERY_SELECTOR_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "location.href = ...",
+          "reasons": [
+            "LOCATION_ASSIGNMENT"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /talep/ozet",
+          "route": "/talep/ozet",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "IncelemeController.Summary()",
+          "route": "/talep/ozet",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "VIEW_COMPONENT",
+          "confidence": 0.94,
+          "symbol": "TalepOzetViewComponent.InvokeAsync()",
+          "reasons": [
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "VIEW_COMPONENT_INVOKE_UNIQUE"
+          ]
+        },
+        {
+          "kind": "REFIT",
+          "confidence": 0.92,
+          "symbol": "ITalepClient.Active()",
+          "route": "/api/v1/talepler/active",
+          "reasons": [
+            "CALL_SITE_LINE_6",
+            "DECLARED_RECEIVER_TYPE",
+            "REFIT_ATTRIBUTE",
+            "REFIT_METHOD_UNIQUE",
+            "REFIT_PACKAGE_RECIPE",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "API_ACTION",
+          "confidence": 0.92,
+          "symbol": "TaleplerController.Active(CancellationToken ct)",
+          "route": "/api/v{version:apiVersion}/talepler/active",
+          "reasons": [
+            "REFIT_API_ROUTE_UNIQUE",
+            "REFIT_CALL_Active",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.92,
+          "symbol": "TalepOkuHandler.Handle(TalepOku request, CancellationToken ct)",
+          "reasons": [
+            "MEDIATOR_HANDLER_UNIQUE",
+            "MEDIATOR_REQUEST_HANDLER_CANDIDATE",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.65,
+          "symbol": "TalepRepository.GetByIdAsync(int id, CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_12",
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_BINDING_UNVERIFIED",
+            "DI_REGISTRATION_SYNTAX",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "PACKAGE_PARTIAL_REJECTED_SYMBOL_CHAIN_ERROR",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SYNTAX_UNIQUE_SEMANTIC_REFERENCE_UNAVAILABLE",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0,
+          "reasons": [
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "DI_REGISTRATION_BINDING_UNVERIFIED",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "REPOSITORY_DATA_ACCESS_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0,
+          "reasons": [
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "DI_REGISTRATION_BINDING_UNVERIFIED",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "TABLE_UNRESOLVED"
+          ]
+        },
+        {
+          "kind": "REPOSITORY",
+          "confidence": 0.65,
+          "symbol": "TalepRepository.GetActiveAsync(CancellationToken ct)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_12",
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SYNTAX",
+            "DI_SOURCE_BINDING_INDEPENDENT",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "KNOWN_API_MODEL",
+            "METHOD_SIGNATURE_MATCH",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "ROSLYN_SYNTAX",
+            "SEMANTIC_CALL_UNAVAILABLE",
+            "SOURCE_CALL_WITH_MODELED_DATA",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "DBSET",
+          "confidence": 0.65,
+          "symbol": "TalepDbContext.Talepler: DbSet<TalepKayit>",
+          "reasons": [
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "ENTITY_CONFIG",
+          "confidence": 0.65,
+          "symbol": "TalepConfiguration.Configure(EntityTypeBuilder<TalepKayit> builder)",
+          "reasons": [
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        },
+        {
+          "kind": "TABLE",
+          "confidence": 0.65,
+          "symbol": "dbo.talep_kayit",
+          "reasons": [
+            "DATA_EXECUTION_PATH_UNVERIFIED",
+            "EF_API_RECIPE_PACKAGE_REFERENCE",
+            "KNOWN_API_MODEL",
+            "MULTIPLE_REPOSITORY_CALLS",
+            "STATIC_DATA_PATH_RESOLVED",
+            "trace-known-api/1"
+          ]
+        }
+      ]
+    }
+  ]
+}

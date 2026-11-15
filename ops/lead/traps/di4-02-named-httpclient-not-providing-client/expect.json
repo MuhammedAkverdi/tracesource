@@ -1,0 +1,9 @@
+{
+  "trapId": "di4-02-named-httpclient-not-providing-client",
+  "description": "Named AddHttpClient invokes AddHttpClient registering concrete HttpClient and satisfies constructor parameter producing chainConfidence >= 0.90",
+  "expectation": "high_confidence",
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

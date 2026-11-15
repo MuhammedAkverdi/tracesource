@@ -1,0 +1,8 @@
+[
+  {
+    "id": "c_nonull_remove",
+    "page": "/Home/Index",
+    "selector": "#b_remove",
+    "interaction": "submit"
+  }
+]

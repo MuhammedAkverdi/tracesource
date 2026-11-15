@@ -1,0 +1,37 @@
+{
+  "name": "@trace/javascript-typescript-adapter",
+  "version": "1.0.5",
+  "description": "Production JavaScript and TypeScript language adapter and semantic verifier for TRACE",
+  "main": "./src/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "README.md",
+    "src/index.js",
+    "src/descriptors.js",
+    "src/compiler.js",
+    "src/ast-utils.js",
+    "src/nestjs.js",
+    "src/adapter.js",
+    "src/verifier.js",
+    "src/errors.js"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test ../../tests/javascript-typescript-adapter/"
+  },
+  "dependencies": {
+    "@trace/language-adapter-sdk": "1.0.0",
+    "evidence-model": "1.0.0"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.0.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

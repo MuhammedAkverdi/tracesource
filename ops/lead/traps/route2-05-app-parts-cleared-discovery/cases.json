@@ -1,0 +1,8 @@
+[
+  {
+    "id": "route2_05_app_parts_cleared",
+    "page": "/home",
+    "selector": "#btn",
+    "interaction": "click"
+  }
+]

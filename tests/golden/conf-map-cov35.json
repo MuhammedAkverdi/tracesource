@@ -1,0 +1,89 @@
+{
+  "package": "conf-map-cov35",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "ROUTE"
+  ],
+  "fixtureHash": "cd72fee589f96b39d03d1ad82fde419bac605c8165321662d9a9b6ff0b9cbfd8",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov35",
+      "input": {
+        "page": "/Bireysel/Kredi/Index",
+        "selector": "button.btn-risk-degerlendir",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.94,
+          "symbol": "button button.btn-risk-degerlendir",
+          "reasons": [
+            "DYNAMIC_SELECTOR_OR_LOOP",
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_TEMPLATE_SOURCE_UNIQUE",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "addEventListener",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "VANILLA_EVENT_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "POST /Bireysel/Kredi/RiskDegerlendir",
+          "route": "/Bireysel/Kredi/RiskDegerlendir",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "KrediController.RiskDegerlendir(int id, string tckn, decimal tutar)",
+          "route": "/Bireysel/Kredi/RiskDegerlendir",
+          "reasons": [
+            "CONVENTIONAL_ROUTE_UNIQUE",
+            "ROSLYN_SYNTAX",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        },
+        {
+          "kind": "SERVICE",
+          "confidence": 0.94,
+          "symbol": "RiskServisi.HesaplaRiskVeKaydetAsync(int id, string tckn, decimal tutar)",
+          "reasons": [
+            "CALL_ARGUMENT_TYPES_SYNTAX",
+            "CALL_SITE_LINE_1",
+            "DECLARED_RECEIVER_TYPE",
+            "DI_REGISTRATION_SEMANTIC",
+            "DI_REGISTRATION_SYNTAX",
+            "INTERFACE_METHOD_SIGNATURE_MATCH",
+            "METHOD_SIGNATURE_MATCH",
+            "ROSLYN_SYNTAX",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        }
+      ]
+    }
+  ]
+}

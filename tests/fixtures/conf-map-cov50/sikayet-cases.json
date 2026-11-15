@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "id": "R50-K1",
+      "page": "/sikayet",
+      "selector": "#help-toggle",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-K2",
+      "page": "/sikayet",
+      "selector": "#density-toggle",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-K6",
+      "page": "/sikayet",
+      "selector": "#talep-detail",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-K7",
+      "page": "/sikayet",
+      "selector": "#talep-active",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-K8",
+      "page": "/sikayet",
+      "selector": "#talep-docs",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-K9",
+      "page": "/sikayet",
+      "selector": "#talep-summary",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-K16",
+      "page": "/sikayet",
+      "selector": "#talep-create",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-K17",
+      "page": "/sikayet",
+      "selector": "#talep-approve",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-K18",
+      "page": "/sikayet",
+      "selector": "#talep-reject",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-K19",
+      "page": "/sikayet",
+      "selector": "#talep-register",
+      "interaction": "click"
+    },
+    {
+      "id": "R50-K20",
+      "page": "/sikayet",
+      "selector": "#talep-escalate",
+      "interaction": "click"
+    }
+  ]
+}

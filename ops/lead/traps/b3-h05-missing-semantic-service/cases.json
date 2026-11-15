@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b3_h05",
+    "page": "/test",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

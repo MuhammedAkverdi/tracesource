@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2e_01_vc_closure_collision",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "conf_02_scrutor_scan",
+    "page": "/audit",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

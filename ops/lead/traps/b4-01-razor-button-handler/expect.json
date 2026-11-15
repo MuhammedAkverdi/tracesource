@@ -1,0 +1,15 @@
+{
+  "trapId": "b4-01-razor-button-handler",
+  "description": "Button specifies asp-page-handler='Cancel' inside form; must not bind to default OnPost handler with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "WEB_ACTION",
+      "symbol": "OrdersModel.OnPost()"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

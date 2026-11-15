@@ -1,0 +1,15 @@
+{
+  "trapId": "route7-01-appsettings-urls-override-launchsettings",
+  "description": "In ASP.NET Core, launchSettings.json profile injects ASPNETCORE_URLS (http://localhost:5200) which overrides appsettings.json Urls (http://localhost:9000); at runtime server only listens on 5200 and client fetch to 9000 fails with ERR_CONNECTION_REFUSED, but getProjectListeningOrigins checks appsettings first, mapping port 9000 to Api and confirming DataController.PostData with >= 0.90 confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "API_ACTION",
+      "symbol": "DataController"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

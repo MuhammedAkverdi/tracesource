@@ -1,0 +1,10 @@
+{
+  "trapId": "di1-04-httpclient-missing-client-constructor",
+  "description": "AddHttpClient implementation lacking constructor accepting HttpClient must not produce chainConfidence >= 0.90",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

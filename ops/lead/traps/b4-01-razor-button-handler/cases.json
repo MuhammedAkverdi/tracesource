@@ -1,0 +1,8 @@
+[
+  {
+    "id": "b4_01_razor_button",
+    "page": "/Orders",
+    "selector": "#btnCancel",
+    "interaction": "click"
+  }
+]

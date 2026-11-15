@@ -1,0 +1,18 @@
+{
+  "trapId": "cov2e-01-viewcomponent-closure-collision-bypass",
+  "description": "When an unimported ViewComponent with the same short name exists in another project/namespace in sourceProjectClosure, <vc:status> imported from Shared still suppresses its child body at runtime; must not bypass VIEW_COMPONENT_BODY_SUPPRESSED or produce high confidence chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [
+    {
+      "kind": "UI",
+      "confidence": 0.98
+    },
+    {
+      "kind": "ACTION"
+    }
+  ],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

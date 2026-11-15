@@ -1,0 +1,56 @@
+{
+  "package": "trace-map",
+  "mode": "confidence-mapper",
+  "families": [
+    "DI",
+    "HTTP/Refit",
+    "ROUTE",
+    "DATA/EF/Dapper",
+    "RAZOR/UI",
+    "JS",
+    "PACKAGE/METADATA",
+    "CLI/IO"
+  ],
+  "fixtureHash": "371996360e24add0df1471fbf829eef88513297d5012b69e815e02b8a789597e",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "tm_e41bbb1a69a0e3f414cbda64",
+      "input": {
+        "page": "/orders",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "ROSLYN_SOURCE_DECLARATION_INDEPENDENT",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "onclick",
+          "reasons": [
+            "INLINE_EVENT"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "alert(...)",
+          "reasons": [
+            "LOCAL_EFFECT_EXPRESSION"
+          ]
+        }
+      ]
+    }
+  ]
+}

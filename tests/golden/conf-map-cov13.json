@@ -1,0 +1,71 @@
+{
+  "package": "conf-map-cov13",
+  "mode": "confidence-mapper",
+  "families": [
+    "ROUTE",
+    "JS"
+  ],
+  "fixtureHash": "6570ea64ccab3787198dba9bb1d54efc3d4465e6db259104b132a4bb18962155",
+  "engineHash": "05cb5b1e56473759bcad76a0958c8d0f8441c05319feded2e4e559ff7285ceae",
+  "recordedAt": "2026-10-31T00:00:00.000Z",
+  "cases": [
+    {
+      "id": "cov13",
+      "input": {
+        "page": "/probe",
+        "selector": "#go",
+        "interaction": "click"
+      },
+      "chainConfidence": 0.92,
+      "links": [
+        {
+          "kind": "UI",
+          "confidence": 0.98,
+          "symbol": "button #go",
+          "reasons": [
+            "PAGE_ROUTE_MATCH",
+            "SELECTOR_UNIQUE"
+          ]
+        },
+        {
+          "kind": "HANDLER",
+          "confidence": 0.96,
+          "symbol": "addEventListener",
+          "reasons": [
+            "JQUERY_REGISTRATION_ACTIVE",
+            "VANILLA_EVENT_BINDING"
+          ]
+        },
+        {
+          "kind": "ACTION",
+          "confidence": 0.92,
+          "symbol": "fetch(...)",
+          "reasons": [
+            "HTTP_CALL_EXPRESSION"
+          ]
+        },
+        {
+          "kind": "ENDPOINT",
+          "confidence": 0.96,
+          "symbol": "GET /probe/read/{id:int}",
+          "route": "/probe/read/{id:int}",
+          "reasons": [
+            "JAVASCRIPT_DESTINATION",
+            "LITERAL_ROUTE"
+          ]
+        },
+        {
+          "kind": "WEB_ACTION",
+          "confidence": 0.94,
+          "symbol": "ProbeController.Read(int id)",
+          "route": "/probe/read/{id:int}",
+          "reasons": [
+            "ATTRIBUTE_ROUTE_UNIQUE",
+            "ROSLYN_SYNTAX",
+            "TYPE_SEMANTICS_UNVERIFIED"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "cov2b_02_vc_body_content",
+    "page": "/Dock/Index",
+    "selector": "#go",
+    "interaction": "click"
+  }
+]

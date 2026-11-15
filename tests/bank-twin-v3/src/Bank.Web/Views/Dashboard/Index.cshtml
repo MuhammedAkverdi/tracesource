@@ -1,0 +1,110 @@
+@model Bank.Web.Models.DashboardViewModel
+@{
+    ViewBag.ActiveMenu = "Dashboard";
+}
+
+<div class="dashboard-container">
+    @await Component.InvokeAsync("AccountSummary")
+
+    <partial name="_QuickActions" />
+
+    <div class="tab-nav" id="dashboard-tab-navigation">
+        <button type="button" class="tab-btn active" id="tab-overview" data-target="#panel-overview">Genel Bakış</button>
+        <button type="button" class="tab-btn" id="tab-accounts" data-target="#panel-accounts">Hesaplar (@Model.Accounts.Count)</button>
+        <button type="button" class="tab-btn" id="tab-cards" data-target="#panel-cards">Kartlar (@Model.Cards.Count)</button>
+    </div>
+
+    <div id="panel-overview" class="tab-panel-content">
+        <bank-card title="Hesaplarım" variant="default" card-id="card-accounts-summary">
+            <table class="table" id="dashboard-accounts-table">
+                <thead>
+                    <tr>
+                        <th>Hesap No</th>
+                        <th>Tür</th>
+                        <th>Bakiye</th>
+                        <th>Durum</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var acc in Model.Accounts)
+                    {
+                        <tr class="clickable-account-row" data-href="/accounts/@acc.Id" id="dash-acc-row-@acc.Id">
+                            <td>
+                                <strong>@acc.AccountNumber</strong><br>
+                                <small class="text-muted copy-iban-btn" data-iban="@acc.Iban" id="copy-iban-@acc.Id" title="IBAN Kopyala">@acc.Iban</small>
+                            </td>
+                            <td>@acc.AccountType</td>
+                            <td style="font-weight:bold;">@acc.FormattedBalance</td>
+                            <td>@Html.Raw(acc.FormattedStatusHtml)</td>
+                            <td>
+                                <a asp-controller="Accounts" asp-action="Detail" asp-route-id="@acc.Id" class="btn btn-outline" id="dash-link-account-@acc.Id" style="font-size:12px; padding:4px 8px;">Detay</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </bank-card>
+
+        <bank-card title="Son Hesap Hareketleri" variant="default" card-id="card-recent-transactions">
+            <table class="table" id="dashboard-tx-table">
+                <thead>
+                    <tr>
+                        <th>Tarih</th>
+                        <th>Açıklama</th>
+                        <th>Tür</th>
+                        <th>Tutar</th>
+                        <th>Detay</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var tx in Model.RecentTransactions)
+                    {
+                        <partial name="_TransactionRow" model="tx" />
+                    }
+                </tbody>
+            </table>
+            <div style="margin-top:12px; text-align:right;">
+                <a asp-controller="Transactions" asp-action="Index" class="btn btn-outline" id="link-all-transactions">Tüm Hareketleri Gör &rarr;</a>
+            </div>
+        </bank-card>
+    </div>
+
+    <div id="panel-accounts" class="tab-panel-content" style="display:none;">
+        <bank-card title="Tüm Hesaplar">
+            <p>Tüm hesaplarınızı görüntülemek ve yönetmek için hesap listesi sayfasına gidebilirsiniz.</p>
+            <a asp-controller="Accounts" asp-action="Index" class="btn btn-primary" id="btn-go-to-accounts">Hesap Yönetimine Git</a>
+        </bank-card>
+    </div>
+
+    <div id="panel-cards" class="tab-panel-content" style="display:none;">
+        <bank-card title="Kartlarım">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
+                @foreach (var card in Model.Cards)
+                {
+                    <div class="card-item-box" id="dash-card-box-@card.Id" style="border:1px solid #cbd5e1; padding:16px; border-radius:8px; background:#f8fafc;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                            <strong>@card.CardType Kartı</strong>
+                            @Html.Raw(card.FormattedStatusHtml)
+                        </div>
+                        <div style="font-size:16px; font-weight:bold; letter-spacing:1px; margin-bottom:8px;">@card.CardNumber</div>
+                        <div style="font-size:12px; color:#64748b; margin-bottom:12px;">Limit: @card.FormattedLimit | Kullanılabilir: @card.FormattedAvailable</div>
+                        <a asp-controller="Cards" asp-action="Details" asp-route-id="@card.Id" class="btn btn-outline" id="dash-link-card-@card.Id" style="width:100%; text-align:center; box-sizing:border-box;">Kart Yönetimi</a>
+                    </div>
+                }
+            </div>
+        </bank-card>
+    </div>
+</div>
+
+<!-- Modal Yardım Penceresi -->
+<div class="modal-overlay" id="help-support-modal">
+    <div class="modal-box">
+        <h3>BankTwin Destek ve Yardım</h3>
+        <p>Sentetik banka sistemi üzerinden 7/24 havale, EFT, kart limit güncellemesi ve hesap yönetimi yapabilirsiniz.</p>
+        <p>Herhangi bir sorun için: <strong>0850 000 00 00</strong></p>
+        <div style="text-align:right; margin-top:20px;">
+            <button type="button" class="btn btn-secondary modal-close-btn" id="btn-close-help-modal">Kapat</button>
+        </div>
+    </div>
+</div>

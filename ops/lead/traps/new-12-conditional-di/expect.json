@@ -1,0 +1,10 @@
+{
+  "trapId": "new-12-conditional-di",
+  "description": "Conditional runtime DI registration cannot statically guarantee implementation with high confidence",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

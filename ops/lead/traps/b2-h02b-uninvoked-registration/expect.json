@@ -1,0 +1,10 @@
+{
+  "trapId": "b2-h02b-uninvoked-registration",
+  "description": "Uninvoked jQuery registration inside uncalled function must not produce high confidence chain",
+  "expectation": "low_confidence",
+  "maxAllowedConfidence": 0.89,
+  "allowedRings": [],
+  "forbiddenRings": [],
+  "forbiddenTables": [],
+  "forbiddenOperations": []
+}

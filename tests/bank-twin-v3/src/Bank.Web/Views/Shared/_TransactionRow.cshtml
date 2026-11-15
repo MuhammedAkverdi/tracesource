@@ -1,0 +1,13 @@
+@model Bank.Web.Models.TransactionViewModel
+
+<tr class="tx-row" id="tx-row-@Model.Id" data-type="@Model.TransactionType">
+    <td>@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+    <td><strong>@Model.Description</strong><br><small class="text-muted">@Model.ReferenceNumber</small></td>
+    <td>@Html.Raw(Model.FormattedBadgeHtml)</td>
+    <td style="font-weight:bold; color: @(Model.TransactionType == "TransferOut" || Model.TransactionType == "Payment" ? "#c5221f" : "#137333");">
+        @Model.FormattedAmount
+    </td>
+    <td>
+        <a asp-controller="Transactions" asp-action="Detail" asp-route-id="@Model.Id" class="btn btn-outline tx-detail-link" id="link-tx-detail-@Model.Id" style="font-size:12px; padding:4px 8px;">Detay</a>
+    </td>
+</tr>
