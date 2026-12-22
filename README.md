@@ -2,8 +2,9 @@
 
 **Bir butona tıklayın; hangi koddan geçip hangi veritabanı tablosuna yazdığını görün.**
 
-TRACE, kurumsal .NET uygulamalarında bir ekran etkileşimini kaynak koda ve veritabanına bağlayan,
-tamamen kurum içinde (internetsiz) çalışan bir izlenebilirlik aracıdır.
+TRACE, kurumsal .NET web uygulamalarında bir ekran etkileşimini kaynak koda ve veritabanı tablosuna
+bağlayan bir izlenebilirlik aracıdır. Değişiklik öncesi etki araştıran geliştiriciler ve test uzmanları
+içindir; kurumun kendi Windows bilgisayarında çalışır, internet bağlantısı gerektirmez.
 
 ```text
 UI butonu → JS handler → HTTP isteği → Controller action → Servis → Repository → DbSet → TABLO
@@ -11,14 +12,15 @@ UI butonu → JS handler → HTTP isteği → Controller action → Servis → R
 
 ![TRACE Browser: tıklamanın zinciri sağ panelde](docs/img/panel.png)
 
-*Açık kaynak Smartstore uygulamasında "sepete ekle" tıklaması: istek, controller, servis ve yazılan
-tablo (`ShoppingCartItem`, UPDATE) dosya ve satır numarasıyla sağ panelde.*
+*Açık kaynak Smartstore uygulamasında "sepete ekle" tıklaması. İstek, controller ve yazılan tablo
+(`ShoppingCartItem`, UPDATE) gözlenmiş; servis halkası kod okumasından gelmiş; buton halkası 0.88 güvenle
+"İncele" işaretli.*
 
 ## Hangi soruyu cevaplar
 
 - Bu ekrandaki buton hangi tablolara yazıyor, hangilerini okuyor?
 - Bu servisi ya da tabloyu değiştirirsem hangi ekranlar etkilenir?
-- Yeni gelen geliştirici, bir ekranın arkasındaki kodu dakikalar içinde nasıl bulur?
+- Bu ekranın arkasındaki kod hangi dosya ve satırlarda?
 
 ## Nasıl çalışır
 
@@ -26,47 +28,87 @@ TRACE iki kaynağı tek zincirde birleştirir ve her halkada hangisinin kullanı
 
 | Katman | Ne yapar | Panelde etiketi |
 |---|---|---|
-| **Kod okuma (statik)** | Bütün depoyu tarar (Razor, jQuery, Refit, ASP.NET Core, EF Core); her halkaya 0–1 arası güven verir. | `Kod okuma (güven 0.94)` |
-| **Gözlem (çalışma zamanı)** | Uygulamayı `127.0.0.1` üzerinde OpenTelemetry ile başlatır; TRACE Browser'da yapılan gerçek tıklamanın isteğini, action'ını ve SQL tablolarını yakalar. | `Gözlendi` |
+| **Kod okuma (statik)** | Kaynak klasörünü uygulamayı çalıştırmadan okur (Razor, JavaScript/jQuery, Refit, ASP.NET Core rotaları, bağımlılık kayıtları, EF Core); her halkaya 0–1 arası güven puanı verir. | `Kod okuma (güven 0.94)` |
+| **Gözlem (çalışma zamanı)** | Uygulamayı `127.0.0.1` üzerinde OpenTelemetry ile başlatır; TRACE Browser'da yapılan gerçek tıklamanın isteğini, action'ını ve SQL tablolarını yakalar. | `Gozlendi` |
 
-- Tıklamanın zinciri panelde yaklaşık 2–3 saniyede görünür; kod okuma ayrıntıları arkadan eklenir.
-- Güven 0.90'ın altındaysa halka **"İncele"** diye işaretlenir. Emin olunmayan yerde bağlantı
-  kurulmaz; nedeni yazılır.
-- Müşteri kodu değiştirilmez, sunucuya ajan kurulmaz, hiçbir veri makineden çıkmaz.
+- Gözlenen zincir tıklamadan yaklaşık 2–3 saniye sonra panele gelir; kod okuma ayrıntıları arkadan eklenir.
+- Güveni 0.90'ın altındaki kod okuma halkası **"İncele"** diye işaretlenir ve gerekçesi yazılır.
+  Çözülemeyen halka tahminle doldurulmaz.
+- Güven puanı kuralların verdiği bir puandır; olasılık ya da doğruluk garantisi değildir.
+
+Desteklenen ve kısmen desteklenen kod kalıplarının tam listesi:
+[doğruluk ve sınırlar belgesi](tools/bank-measure/DOGRULUK-VE-SINIRLAR.md).
 
 ## Temel ilke: yanlış yeşil yok
 
 Yanlış bir "doğrulandı", eksik bir zincirden daha zararlıdır. Bu yüzden:
 
-- Kendi test setlerimizde yüksek güvenle (≥0.90) verilmiş yanlış bağlama sayısı **0** olmak zorundadır;
-  bu koşul sağlanmadan hiçbir değişiklik birleştirilmez.
+- Kendi test setlerimizde yüksek güvenle (≥0.90) verilmiş yanlış bağlama için kabul edilen sayı **0**'dır;
+  tuzak koşucusu bir tane bile bulursa hatayla çıkar.
 - Yapay zekâ çıktısı kanıt sayılmaz; zincir yalnız kaynak koddan ve gözlenen çalışmadan kurulur.
+- Motor, test vakalarındaki beklenen cevapları okumaz; yalnız vaka kimliği, sayfa, seçici, etkileşim ve
+  kaynak konumu alanlarını alır.
 - Müşterinin kendi kodunda doğruluk ölçülemediği için, belirsiz her halka açıkça "İncele" kalır.
 
-## Kalite kapıları
+## Ölçümler
 
-Her değişiklik, birleştirilmeden önce aşağıdaki kapılardan geçer (v1.8 kaynağı + dalga 1 için sonuçlar):
+Sonuçlar 10 Kasım 2026 tarihli [1.8.0 belgesinden](tools/bank-measure/DOGRULUK-VE-SINIRLAR.md) alınmıştır
+ve geliştiricinin kendi ölçümüdür. Ham koşu çıktıları ve bağımsız bir doğrulama kaydı bu depoda yoktur.
+Bu kopya 1.8.0'dan sonraki ilk geliştirme dalgasını da içerir.
 
-| Kapı | Sonuç |
-|---|---|
-| Golden çıktı karşılaştırması | 102 / 102 aynı |
-| Sentetik banka ikizi (`tests/bank-twin-v3`, 40 etkileşim) | önceki sürümle bayt düzeyinde aynı |
-| Tuzak testleri (yanlış yeşile zorlayan küçük depolar: `ops/lead/traps` altında 174, ayrıca 14 ek tuzak) | hepsi geçti, yüksek güvenli yanlış 0 |
-| Bağımsız denetim regresyonu | 554 test, yeni hata 0 |
-| Gözlem demoları (açık kaynak uygulamalar) | Smartstore 8 / 8, eShopOnWeb 7 / 7 tıklama |
+| Ölçüm | Bu depodaki karşılığı | 1.8.0 sonucu |
+|---|---|---|
+| Golden çıktı karşılaştırması | `scripts/golden-check.mjs`, `tests/golden` (102 kayıt) | 102 / 102 aynı |
+| Sentetik banka ikizi | `tests/bank-twin-v3` (kurgusal uygulama, 40 etkileşim) | 40 / 40 zincir ≥0.90 |
+| Yanlış yeşile zorlayan tuzaklar | `ops/lead/traps` (174 tuzak) | 188 / 188 geçti, yüksek güvenli yanlış 0 (ek 14 tuzak bu kopyada yok) |
 
-Geliştirme, yapay zekâ kodlama ajanlarıyla yürütülür; her iş ayrı bir ajan tarafından bağımsız
-denetlenir ve ölçümü üçüncü bir taraf yapar. Kodlayan ajan test cevaplarını göremez.
+İlk dalgayla birlikte geliştiricinin bildirdiği, ama **koşu kaydı bu depoda bulunmayan** sonuçlar:
+
+- Bağımsız denetim regresyonu: 554 test, yeni hata 0
+- Gözlem demoları (`scripts/observe-demo.mjs`): Smartstore 8 / 8, eShopOnWeb 7 / 7 tıklama
+
+Geliştirme, yapay zekâ kodlama ajanlarıyla yürütülür.
 
 ## Bugünkü durum ve sınırlar
 
-- **Hazır:** `TRACE.cmd` ile tek pencereden çalışma, serbest tıklama gözlemi, SQL Server desteği,
-  statik tarama raporu, ters indeks (`trace.index/1`) ve IDE'ler için yerel servis (`trace.ide/1`).
-- **Geliştiriliyor:** VS Code ve Visual Studio eklentisi (bir metoda ya da tabloya tıklayıp zinciri
-  görmek), controller'dan aşağı zincir, .NET 10'a geçiş.
-- **Sınırlar:** Yalnız Windows. Gerçek büyük depolarda hiç tıklanmamış butonlar için statik zincir
-  çoğunlukla "İncele" kalır; gözlem bu boşluğu tıklanan etkileşimler için kapatır. Büyük bir deponun
-  ilk taraması 10–17 dakika sürer. Programlar henüz dijital imzalı değildir.
+**Bu depoda olanlar:** `TRACE.cmd` ile tek pencereden çalışma, serbest tıklama gözlemi, SQL Server
+ifadelerinden tablo çıkarma, statik tarama raporu, ters indeks (`trace.index/1`) ve IDE'ler için yerel
+servis (`trace.ide/1`).
+
+**Henüz olmayanlar:** VS Code ve Visual Studio eklentisi (yalnız bağlanacakları yerel servis var) ve
+.NET 10'a geçiş. 1.8.0 paketi, Microsoft desteği 10 Kasım 2026'da biten .NET 9 çalışma zamanını taşır.
+
+**Sınırlar:**
+
+- Yalnız Windows x64 (10, 11 veya Server 2019+). TRACE Browser için WebView2 Runtime gerekir.
+- Gerçek depolarda, hiç tıklanmamış butonlar için statik zincir çoğunlukla "İncele" kalır: 1.8.0 ölçümünde eShopOnWeb'deki 58 adayın ve
+  nopCommerce'teki 8626 adayın hiçbiri 0.90'a ulaşmadı; Smartstore taraması hatayla durdu. Gözlem bu
+  boşluğu yalnız tıklanan etkileşimler için kapatır.
+- Tarama süresi depoya göre değişir: aynı ölçümde eShopOnWeb 31–46 saniye, nopCommerce 105 saniye sürdü;
+  Smartstore yaklaşık 10 dakika sonra durdu.
+- Gözlem, uygulamanın önceden derlenmiş olmasını ister; belgelenen aralık .NET 5–9'dur. .NET Framework
+  uygulamaları yalnız `--exe` veya `--vs` ile başlatılır.
+- Gözlemde SQL testleri SQL Server ve SQLite ifadelerini kapsar; SQL Server testleri canlı sunucuyla
+  değil, hazır ifade metinleriyle yapılır.
+- iframe içi tıklama, çoklu sekme, çift tıklama ve geri/ileri gezinme doğrulanmamıştır.
+- TRACE'in kendi programları henüz dijital imzalı değildir.
+
+## Güvenlik ve gizlilik
+
+- **Gözlemde tıkladığınız işlem gerçekten çalışır.** Uygulama kendi bağlantı ayarıyla açılır; kayıt
+  silen veya para aktaran bir düğme veritabanını değiştirir. Yalnız test veritabanıyla kullanın.
+- Müşterinin kaynak klasörüne yazılmaz; paket veya çıktı klasörü bu klasörün içindeyse araç durur.
+- Sunucuya servis kurulmaz. OpenTelemetry yalnız TRACE'in başlattığı uygulama sürecine yüklenir; alıcı
+  yalnız `127.0.0.1` adresini dinler.
+- Raporlar bilgisayarda kalır. Dışarıya verilebilecek olanlar yalnız sayaç ve motor kimliği taşıyan özet
+  dosyalarıdır; TRACE bunları kendisi göndermez.
+- Ham gözlem dosyaları SQL metni içerebilir. Oturum sonunda silinir; pencere zorla kapatılırsa sonraki
+  açılışa kadar diskte kalabilir.
+- İki istisna: hazır derleme yokken kopyada derleme seçilirse NuGet erişimi gerekebilir; TRACE Browser
+  yazılan her http/https adresini açar ve uygulamanın kendi dış isteklerini engellemez.
+
+Kurumun bunu kendi ağında sınaması için [sıfır dış ağ test yöntemi](docs/kurumsal/sifir-ag-kanit-testi.md)
+vardır; belge yöntemi anlatır, sonuç içermez.
 
 ## Depo yapısı
 
@@ -78,32 +120,43 @@ denetlenir ve ölçümü üçüncü bir taraf yapar. Kodlayan ajan test cevaplar
 | `tools/` | Operatör paketi (`bank-measure`: `TRACE.cmd`, kılavuz), ölçüm ve paket araçları |
 | `tests/` | Birim ve uçtan uca testler, sentetik banka ikizleri (`bank-twin*`; gerçek kurum verisi içermez) |
 | `ops/lead/traps/` | Yanlış yeşile zorlayan tuzak depoları ve koşucusu |
+| `apps/`, `services/` | React ve Java/Spring demo uygulamaları, tarayıcı DevTools eklentisi, Java indeksleyici |
 | `docs/` | Kılavuzlar, kurumsal belgeler, indeks ve IDE protokolü |
 
 ## Belgeler
 
-- Operatör kılavuzları: [paket kılavuzu](tools/bank-measure/KILAVUZ.md), [statik tarama](docs/KILAVUZ-TRACE-MAP.md), [gözlem](docs/KILAVUZ-GOZLEM.md)
+- Operatör kılavuzları: [paket ve gözlem kılavuzu](tools/bank-measure/KILAVUZ.md), [statik tarama](docs/KILAVUZ-TRACE-MAP.md)
+- [Doğruluk ve sınırlar](tools/bank-measure/DOGRULUK-VE-SINIRLAR.md) · [Değişiklik günlüğü](tools/bank-measure/CHANGELOG.md)
 - [Yönetici özeti](docs/kurumsal/yonetici-ozeti.md) · [Güvenlik belgesi](docs/kurumsal/guvenlik-beyaz-kagidi.md) ·
-  [Rakip karşılaştırması](docs/kurumsal/rakip-karsilastirma.md)
+  [Rakip karşılaştırması](docs/kurumsal/rakip-karsilastirma.md) (kendi değerlendirmemiz; bazı kalemler "doğrulanmalı" etiketli)
 - Geliştirici: [ters indeks](docs/trace-index.md), [IDE protokolü](docs/trace-ide-protocol.md),
-  [kanıt modeli](docs/EVIDENCE_MODEL.md), [mimari RFC](docs/architecture/RFC-001-evidence-graph.md)
+  [mimari RFC](docs/architecture/RFC-001-evidence-graph.md),
+  [kanıt durumları](docs/EVIDENCE_MODEL.md) (İngilizce; JSX/Spring hattı için yazılmış, güven puanını anlatmaz)
 
 ## Çalıştırma
 
 Operatörün kullandığı yol pakettir: ZIP açılır, `TRACE.cmd` dosyasına çift tıklanır, kod klasörü ve
-proje seçilir, TRACE Browser açılır. Adımlar [paket kılavuzunda](tools/bank-measure/KILAVUZ.md) anlatılır.
+proje seçilir, TRACE Browser açılır. "Hazır — tıklayabilirsiniz" yazısından sonra uygulamadaki düğmelere
+tıklanır. Adımlar [paket kılavuzunda](tools/bank-measure/KILAVUZ.md) anlatılır. Paketin kendisi bu depoda yoktur.
 
-Bu depo inceleme amaçlı bir kaynak kopyasıdır. Kaynaktan çalıştırmak Node.js 20+, .NET SDK ve
-`node scripts/test-prepare.mjs` ile hazırlanan yerel önbellekleri gerektirir; tek komutluk kurulum
-henüz yoktur. Ana komutlar:
+Bu depo inceleme amaçlı bir kaynak kopyasıdır; tek komutluk kurulum yoktur. Statik taramayı kaynaktan
+çalıştırmak Node.js 18.16+, .NET SDK 8+ ve `packages/frontend-instrumenter` altında kurulu TypeScript
+(`npm ci`) gerektirir. Komutlar depo kökünden verilir; çıktı klasörü taranan kaynağın dışında olmalıdır:
 
 ```text
 node scripts/trace-map.mjs run --repo <kaynak-kökü> --out <yeni-boş-klasör>     statik tarama
 node scripts/trace-map.mjs index query --index <klasör> --table <tablo-adı>     ters sorgu
-node scripts/observe-demo.mjs --app eshop                                        gözlem demosu
+node scripts/trace-map.mjs serve --index <klasör> --repo <kaynak-kökü>          IDE servisi
 ```
+
+Gözlem ve testlerin bir kısmı bu kopyada olmayan yerel bileşenler ister: hazır bir `.nuget-cache` ve
+OpenTelemetry .NET Auto-Instrumentation 1.17.0. `scripts/test-prepare.mjs` bunları indirmez.
+`scripts/observe-demo.mjs` geliştiricinin bilgisayarındaki sabit yolları kullandığı için başka bir
+bilgisayarda olduğu gibi çalışmaz.
 
 ## Lisans
 
-© 2026 Muhammed Akverdi. Tüm hakları saklıdır. Kaynak kod inceleme ve değerlendirme amacıyla
-paylaşılmıştır; ayrıntı için [LICENSE](LICENSE). Üçüncü taraf bileşenler kendi lisanslarına tabidir.
+© 2026 Muhammed Akverdi. Tüm hakları saklıdır. Bu depo açık kaynak lisanslı değildir: kod ve belgeler
+yalnız inceleme ve değerlendirme amacıyla görüntülenebilir; yazılı izin olmadan kopyalanamaz,
+değiştirilemez, dağıtılamaz ve hiçbir ürün ya da hizmette kullanılamaz. Ayrıntı için [LICENSE](LICENSE).
+Üçüncü taraf bileşenler kendi lisanslarına tabidir.
